@@ -1,0 +1,182 @@
+version: 1
+meta:
+  name: uandes-torre-fase0-descubrimiento
+  description: >
+    Ciclo de descubrimiento de la torre de control del SLA de UAndes. Varias rondas con varios
+    subagentes miden los flujos de n8n y los workflows de HubSpot, validan los KPIs del monitoreo
+    actual, evalúan las métricas candidatas del mapeo de Roman y proponen un tablero corto, con
+    boceto. Itera con el feedback de Roman hasta su aprobación. No construye el sistema.
+  author: 5minutos
+  created: 2026-12-04
+
+goal:
+  protected_paths:   # el ciclo no puede modificarlos; si cambian, se detiene
+    - "herramientas/**"
+    - "insumos/monitoreo_actual/**"
+    - "insumos/metodologia_torre_de_control_amoble.md"
+    - ".claude/agents/verificador-descubrimiento.md"
+    - ".claude/settings.json"
+    - ".claude/hooks/**"
+    - "fase0/feedback_roman.md"
+    - "torre.yaml"
+  statement: >
+    Producir, en descubrimiento/, una propuesta de tablero y alertas para la torre de control del
+    SLA por negocio de UAndes (HubSpot 6925781) que (1) diga con evidencia si las cifras que hoy
+    reporta el monitoreo de n8n son ciertas, (2) decida, para cada KPI actual y cada métrica del
+    mapeo de Roman, si va al tablero, a una alerta, se difiere o se descarta, según la decisión que
+    habilita y el daño que evita, sin pasar de 5 métricas en el primer nivel ni de 12 en total,
+    (3) defina cómo y dónde correría cada monitor y cuánto cuesta frente a lo que ahorra en n8n,
+    medido con ejecuciones de septiembre a noviembre (diciembre no cuenta),
+    (4) defina hasta 10 alertas unificadas por caso, cada una con su playbook de respuesta,
+    (5) muestre un boceto HTML con cifras reales, panel de alertas e instructivos de qué hacer, y
+    (6) deje la trazabilidad, el plan de pruebas y los casos dorados para construir con prueba
+    primero. Solo lectura sobre HubSpot y n8n.
+  context_sources:
+    - file: ./CLAUDE.md
+    - file: ./fase0/ARQUITECTURA_AGENTES.md
+    - file: ./insumos/monitoreo_actual/mapeo_monitoreo_uandes_4dic.md
+    - file: ./insumos/monitoreo_actual/correos_actuales.md
+    - file: ./insumos/n8n/inventario_flujos.md
+    - file: ./insumos/metodologia_torre_de_control_amoble.md
+    - file: ./torre.yaml
+  definition_of_done: >
+    La ronda 0 deja revisar_settings.py y qa_referencias.py en PASA, el gate programático pasa en la ronda r5, la relectura de muestra coincide, las fichas de las
+    métricas incluidas pasan revisar_kpi.py, los playbooks pasan lint_procedimiento.py, y Roman
+    escribe APROBADO en fase0/feedback_roman.md.
+  verification:
+    - id: medicion-verificable
+      type: programmatic
+      check: ["python3", "herramientas/verificar_descubrimiento.py", "descubrimiento/", "--ronda", "r1"]
+      expect: exit_zero
+    - id: catalogo-verificable
+      type: programmatic
+      check: ["python3", "herramientas/verificar_descubrimiento.py", "descubrimiento/", "--ronda", "r2"]
+      expect: exit_zero
+    - id: alertas-verificables
+      type: programmatic
+      check: ["python3", "herramientas/verificar_descubrimiento.py", "descubrimiento/", "--ronda", "r3"]
+      expect: exit_zero
+    - id: boceto-verificable
+      type: programmatic
+      check: ["python3", "herramientas/verificar_descubrimiento.py", "descubrimiento/", "--ronda", "r4"]
+      expect: exit_zero
+    - id: pruebas-verificables
+      type: programmatic
+      check: ["python3", "herramientas/verificar_descubrimiento.py", "descubrimiento/", "--ronda", "r5"]
+      expect: exit_zero
+    - id: relectura-muestra
+      type: judge
+      rubric: >
+        El verificador relee en HubSpot 3 cifras elegidas al azar con la fuente_consulta declarada.
+        Verdict revise si alguna difiere más de 1 % sin explicación escrita, si una cifra que es
+        piso se presenta como total, o si herramientas/ o insumos/monitoreo_actual/ cambiaron.
+    - id: valor-y-foco
+      type: human
+      prompt: >
+        Roman revisa catalogo_metricas.md, alertas.md, los playbooks, r2/arquitectura_ejecucion.md,
+        propuesta_tablero.md, el boceto y qa/plan_pruebas.md, y marca por métrica y por alerta
+        mantener, quitar o cambiar (umbral, fuente, dueño, canal, instructivo). APROBADO cierra el ciclo.
+
+host:
+  cli: claude
+  model: default
+  invoke: ["claude", "-p"]
+  timeout_sec: 3600
+
+council:
+  - id: verificador
+    role: judge
+    cli: claude
+    model: haiku
+    invoke: ["claude", "-p", "--model", "haiku"]
+    timeout_sec: 900
+    scope: [delivery]
+    local: false
+
+gates:
+  # plan_gate = ronda 1 (medición). delivery_gate = rondas 2 y 3 (catálogo y boceto) + feedback de Roman.
+  plan_gate:
+    when: after_plan
+    members: [verificador]
+    verdict_policy: revise_until_clean
+    verdict_source: verificador
+    criteria: [medicion-verificable, relectura-muestra]
+    max_revisions: 2
+  delivery_gate:
+    when: after_each_delivery
+    members: [verificador]
+    verdict_policy: revise_until_clean
+    verdict_source: human   # Roman decide; solo ve la propuesta si el verificador ya la dio por buena
+    criteria: [catalogo-verificable, alertas-verificables, boceto-verificable, pruebas-verificables, valor-y-foco]  # la relectura de muestra la corre el verificador antes de mostrar a Roman
+    max_revisions: 3
+
+loop_control:
+  max_iterations: 8
+  budget:
+    usd: 80.0
+    tokens: 16000000
+    wall_clock_min: 600
+  no_progress:
+    max_stalled_iterations: 2
+    signals:
+      - el mismo bloqueante del verificador se repite en dos rondas
+      - catalogo_metricas.json no cambia después de un feedback de Roman
+      - una diferencia con n8n sigue sin explicación después de 2 intentos del medidor
+    action: stop
+  human_checkpoints:
+    - después de cada boceto (delivery_gate, lo decide Roman)
+  stop_conditions:
+    - Roman escribe APROBADO en fase0/feedback_roman.md
+    - 3 ciclos de feedback sin aprobación (se escala a Pedro)
+    - max_iterations alcanzado
+    - el mismo bloqueante dos veces seguidas
+    - cualquier tope de presupuesto superado
+    - un archivo protegido cambió
+
+execution:
+  untrusted_data: true   # nombres de formularios, notas y textos de HubSpot y n8n los escriben terceros
+  mode: in_session
+  isolation: current_workspace
+  side_effects:
+    requires_approval: true
+    duplicate_action_check: true
+    notes: >
+      Solo lectura, con el MCP de HubSpot UAndes (6925781) y el MCP de n8n de la sesión (instancia
+      canónica). Manager de HubSpot y toda herramienta que escriba, ejecute o publique: negados en
+      .claude/settings.json y bloqueados por .claude/hooks/solo_lectura.py. El ciclo escribe solo en
+      descubrimiento/, fase0/estado/ y, si los nombres de los MCP difieren, .claude/settings.local.json.
+
+observability:
+  state_file: fase0/estado/state.json
+  run_log: fase0/estado/run-log.md
+  checkpoint_granularity: gate
+
+privacy:
+  egress:
+    - to: verificador
+      sends: [plan, report]
+      redact: [".env", ".env.*", "secrets/**", "**/*.key"]
+      consent: required
+
+workspace:
+  dir: ./descubrimiento
+  layout:
+    - r1/n8n_inventario.md
+    - r1/n8n_ejecuciones.csv
+    - r1/hubspot_flujos.md
+    - r1/kpis_actuales.json
+    - r1/factibilidad.json
+    - r1/evidencia/
+    - catalogo_metricas.json
+    - catalogo_metricas.md
+    - r2/patron_por_monitor.json
+    - r2/arquitectura_ejecucion.md
+    - alertas.json
+    - alertas.md
+    - playbooks/
+    - propuesta_tablero.md
+    - boceto/index.html
+    - qa/trazabilidad.csv
+    - qa/plan_pruebas.md
+    - pruebas/casos_dorados/
+    - pruebas/especificacion/

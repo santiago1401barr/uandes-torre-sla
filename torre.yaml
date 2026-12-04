@@ -1,0 +1,54 @@
+# Ficha del cliente para la torre de control (formato de la metodología de Amoblé, §4).
+# Borrador: los valores salen del código de M1 y de «SLA-N configuración» al 4-dic-2026 (n8n canónico, vía MCP).
+# La Fase 0 los contrasta en la ronda 1; un cambio aquí lo hace una persona, no el ciclo (archivo protegido).
+# Los umbrales son hipótesis hasta calibrar con el cliente; no son SLA.
+cliente: uandes
+portal_id: 6925781                    # se verifica en cada corrida
+zona_horaria: America/Santiago
+calendario_habil: chile               # horario por régimen en insumos/monitoreo_actual/mapeo_monitoreo_uandes_4dic.md §4; sin feriados
+objeto_principal: tickets
+pipeline_tickets: "827192677"         # Asignación de Leads
+etapas_ticket: {abierto: "1224710731", cerrado: "1224888193"}
+pipelines_trial: ["914994974", "925691522", "934982401", "938986121", "953925444"]
+marca_de_prueba: es_caso_de_prueba
+dominios_de_prueba: ["@swellmedia.cl", "@tomas.seisdedos.cl", "@uablended.cl", "@5minutos.io"]
+usuarios_excluidos: []                # ids de 5minutos; los propone la ronda 1
+equipo_corporativo: "11352694"
+
+areas:                                # área → equipos de HubSpot (rotación y descanso) → jefatura (completar)
+  - {area: Derecho,          equipo_ciclo: "Equipo Derecho y Educaciòn",   equipos: ["57349034", "53333419"], jefatura: null}
+  - {area: ICOM,             equipo_ciclo: "Equipo ICOM",                  equipos: ["53333415", "57348998"], jefatura: null}
+  - {area: Salud,            equipo_ciclo: "Equipo Salud",                 equipos: ["52899523", "57349028"], jefatura: null}
+  - {area: Magíster,         equipo_ciclo: "Equipo Magister y Diplomados", equipos: ["87119400"],             jefatura: null}
+  - {area: Piura Perú,       equipo_ciclo: "Equipo Piura",                 equipos: ["44114097", "58454456"], jefatura: null}
+  - {area: Piura Ecuador,    equipo_ciclo: "Equipo Piura",                 equipos: ["44114097", "58454456"], jefatura: null}
+  - {area: Piura Diplomados, equipo_ciclo: "Equipo Piura",                 equipos: ["91784695"], duenos_extra: ["87400355", "1661807111"], jefatura: null}
+
+areas_abiertas_por_negocio:           # AREAS_BLANCAS de n8n; la torre avisa si difieren
+  ["Equipo Piura", "Equipo Derecho y Educaciòn", "Equipo ICOM", "Equipo Salud", "Equipo Magister y Diplomados"]
+
+equipos_descanso: {"57348998": Negocio, "57349028": Salud, "57349034": Derecho-Educación, "58454456": Perú, "87895393": Corporativo}
+
+reglas:
+  m1: {ventana_min: [30, 45], limite_asignacion_min: 30, tolerancia_min: 2}
+  sla: {plazo_horas_habiles: 7}
+  informe: {horas: ["13:00", "21:00"], dias: lun-sab}
+
+jobs:                                 # modo: sombra (no avisa) | activo
+  m1:           {cada: "15m",                         modo: sombra}
+  vigia:        {cada: "5m jornada / 30m fuera",      modo: sombra}
+  conciliacion: {cada: "1h",                          modo: sombra}
+  para_revisar: {cada: "30m",                         modo: sombra}
+  informe:      {cron: "0 13,21 * * 1-6",             modo: sombra}
+  motor:        {cada: "15m",                         modo: sombra}
+
+avisos:
+  interno: ["roman@5minutos.io"]
+  interno_m1_y_descanso: ["roman@5minutos.io", "moises@5minutos.io"]
+  cliente: null                       # al cliente, solo con OK de Pedro
+
+n8n:
+  instancia_canonica: https://cincominutos.app.n8n.cloud   # confirmada por Roman el 4-dic; la que se inventaría
+  huella: [7GykBQ4dw23dEJfQ, mLZQLeleA0I0bsus, q8uc0j1TGCPXkVUD]   # M1, Informe, Vigía: deben existir en el MCP
+  correos_de_diciembre_desde: https://n8n.5minutos.io   # hecho anotado; no se inventaría
+  flujos_motor: []                    # los lista la ronda 1

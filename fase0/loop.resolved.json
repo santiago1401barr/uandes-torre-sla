@@ -1,0 +1,368 @@
+{
+  "$schema": "https://github.com/ksimback/looper/schema/loop.resolved.v1.json",
+  "compiled_at": "2026-12-04T16:16:55+00:00",
+  "council": [
+    {
+      "cli": "claude",
+      "id": "verificador",
+      "invoke": [
+        "claude",
+        "-p",
+        "--model",
+        "haiku"
+      ],
+      "local": false,
+      "model": "haiku",
+      "role": "judge",
+      "scope": [
+        "delivery"
+      ],
+      "timeout_sec": 900
+    }
+  ],
+  "council_by_id": {
+    "verificador": {
+      "cli": "claude",
+      "id": "verificador",
+      "invoke": [
+        "claude",
+        "-p",
+        "--model",
+        "haiku"
+      ],
+      "local": false,
+      "model": "haiku",
+      "role": "judge",
+      "scope": [
+        "delivery"
+      ],
+      "timeout_sec": 900
+    }
+  },
+  "criteria_by_id": {
+    "alertas-verificables": {
+      "check": [
+        "python3",
+        "herramientas/verificar_descubrimiento.py",
+        "descubrimiento/",
+        "--ronda",
+        "r3"
+      ],
+      "expect": "exit_zero",
+      "id": "alertas-verificables",
+      "timeout_sec": 300,
+      "type": "programmatic"
+    },
+    "boceto-verificable": {
+      "check": [
+        "python3",
+        "herramientas/verificar_descubrimiento.py",
+        "descubrimiento/",
+        "--ronda",
+        "r4"
+      ],
+      "expect": "exit_zero",
+      "id": "boceto-verificable",
+      "timeout_sec": 300,
+      "type": "programmatic"
+    },
+    "catalogo-verificable": {
+      "check": [
+        "python3",
+        "herramientas/verificar_descubrimiento.py",
+        "descubrimiento/",
+        "--ronda",
+        "r2"
+      ],
+      "expect": "exit_zero",
+      "id": "catalogo-verificable",
+      "timeout_sec": 300,
+      "type": "programmatic"
+    },
+    "medicion-verificable": {
+      "check": [
+        "python3",
+        "herramientas/verificar_descubrimiento.py",
+        "descubrimiento/",
+        "--ronda",
+        "r1"
+      ],
+      "expect": "exit_zero",
+      "id": "medicion-verificable",
+      "timeout_sec": 300,
+      "type": "programmatic"
+    },
+    "pruebas-verificables": {
+      "check": [
+        "python3",
+        "herramientas/verificar_descubrimiento.py",
+        "descubrimiento/",
+        "--ronda",
+        "r5"
+      ],
+      "expect": "exit_zero",
+      "id": "pruebas-verificables",
+      "timeout_sec": 300,
+      "type": "programmatic"
+    },
+    "relectura-muestra": {
+      "id": "relectura-muestra",
+      "rubric": "El verificador relee en HubSpot 3 cifras elegidas al azar con la fuente_consulta declarada. Verdict revise si alguna difiere m\u00e1s de 1 % sin explicaci\u00f3n escrita, si una cifra que es piso se presenta como total, o si herramientas/ o insumos/monitoreo_actual/ cambiaron.\n",
+      "type": "judge"
+    },
+    "valor-y-foco": {
+      "id": "valor-y-foco",
+      "prompt": "Roman revisa catalogo_metricas.md, alertas.md, los playbooks, r2/arquitectura_ejecucion.md, propuesta_tablero.md, el boceto y qa/plan_pruebas.md, y marca por m\u00e9trica y por alerta mantener, quitar o cambiar (umbral, fuente, due\u00f1o, canal, instructivo). APROBADO cierra el ciclo.\n",
+      "type": "human"
+    }
+  },
+  "execution": {
+    "isolation": "current_workspace",
+    "mode": "in_session",
+    "side_effects": {
+      "duplicate_action_check": true,
+      "notes": "Solo lectura, con el MCP de HubSpot UAndes (6925781) y el MCP de n8n de la sesi\u00f3n (instancia can\u00f3nica). Manager de HubSpot y toda herramienta que escriba, ejecute o publique: negados en .claude/settings.json y bloqueados por .claude/hooks/solo_lectura.py. El ciclo escribe solo en descubrimiento/, fase0/estado/ y, si los nombres de los MCP difieren, .claude/settings.local.json.\n",
+      "requires_approval": true
+    },
+    "untrusted_data": true
+  },
+  "gates": {
+    "delivery_gate": {
+      "criteria": [
+        "catalogo-verificable",
+        "alertas-verificables",
+        "boceto-verificable",
+        "pruebas-verificables",
+        "valor-y-foco"
+      ],
+      "max_revisions": 3,
+      "members": [
+        "verificador"
+      ],
+      "verdict_policy": "revise_until_clean",
+      "verdict_source": "human",
+      "when": "after_each_delivery"
+    },
+    "plan_gate": {
+      "criteria": [
+        "medicion-verificable",
+        "relectura-muestra"
+      ],
+      "max_revisions": 2,
+      "members": [
+        "verificador"
+      ],
+      "verdict_policy": "revise_until_clean",
+      "verdict_source": "verificador",
+      "when": "after_plan"
+    }
+  },
+  "goal": {
+    "context_sources": [
+      {
+        "file": "./CLAUDE.md"
+      },
+      {
+        "file": "./fase0/ARQUITECTURA_AGENTES.md"
+      },
+      {
+        "file": "./insumos/monitoreo_actual/mapeo_monitoreo_uandes_4dic.md"
+      },
+      {
+        "file": "./insumos/monitoreo_actual/correos_actuales.md"
+      },
+      {
+        "file": "./insumos/n8n/inventario_flujos.md"
+      },
+      {
+        "file": "./insumos/metodologia_torre_de_control_amoble.md"
+      },
+      {
+        "file": "./torre.yaml"
+      }
+    ],
+    "definition_of_done": "La ronda 0 deja revisar_settings.py y qa_referencias.py en PASA, el gate program\u00e1tico pasa en la ronda r5, la relectura de muestra coincide, las fichas de las m\u00e9tricas incluidas pasan revisar_kpi.py, los playbooks pasan lint_procedimiento.py, y Roman escribe APROBADO en fase0/feedback_roman.md.\n",
+    "protected_paths": [
+      "herramientas/**",
+      "insumos/monitoreo_actual/**",
+      "insumos/metodologia_torre_de_control_amoble.md",
+      ".claude/agents/verificador-descubrimiento.md",
+      ".claude/settings.json",
+      ".claude/hooks/**",
+      "fase0/feedback_roman.md",
+      "torre.yaml"
+    ],
+    "statement": "Producir, en descubrimiento/, una propuesta de tablero y alertas para la torre de control del SLA por negocio de UAndes (HubSpot 6925781) que (1) diga con evidencia si las cifras que hoy reporta el monitoreo de n8n son ciertas, (2) decida, para cada KPI actual y cada m\u00e9trica del mapeo de Roman, si va al tablero, a una alerta, se difiere o se descarta, seg\u00fan la decisi\u00f3n que habilita y el da\u00f1o que evita, sin pasar de 5 m\u00e9tricas en el primer nivel ni de 12 en total, (3) defina c\u00f3mo y d\u00f3nde correr\u00eda cada monitor y cu\u00e1nto cuesta frente a lo que ahorra en n8n, medido con ejecuciones de septiembre a noviembre (diciembre no cuenta), (4) defina hasta 10 alertas unificadas por caso, cada una con su playbook de respuesta, (5) muestre un boceto HTML con cifras reales, panel de alertas e instructivos de qu\u00e9 hacer, y (6) deje la trazabilidad, el plan de pruebas y los casos dorados para construir con prueba primero. Solo lectura sobre HubSpot y n8n.\n",
+    "verification": [
+      {
+        "check": [
+          "python3",
+          "herramientas/verificar_descubrimiento.py",
+          "descubrimiento/",
+          "--ronda",
+          "r1"
+        ],
+        "expect": "exit_zero",
+        "id": "medicion-verificable",
+        "timeout_sec": 300,
+        "type": "programmatic"
+      },
+      {
+        "check": [
+          "python3",
+          "herramientas/verificar_descubrimiento.py",
+          "descubrimiento/",
+          "--ronda",
+          "r2"
+        ],
+        "expect": "exit_zero",
+        "id": "catalogo-verificable",
+        "timeout_sec": 300,
+        "type": "programmatic"
+      },
+      {
+        "check": [
+          "python3",
+          "herramientas/verificar_descubrimiento.py",
+          "descubrimiento/",
+          "--ronda",
+          "r3"
+        ],
+        "expect": "exit_zero",
+        "id": "alertas-verificables",
+        "timeout_sec": 300,
+        "type": "programmatic"
+      },
+      {
+        "check": [
+          "python3",
+          "herramientas/verificar_descubrimiento.py",
+          "descubrimiento/",
+          "--ronda",
+          "r4"
+        ],
+        "expect": "exit_zero",
+        "id": "boceto-verificable",
+        "timeout_sec": 300,
+        "type": "programmatic"
+      },
+      {
+        "check": [
+          "python3",
+          "herramientas/verificar_descubrimiento.py",
+          "descubrimiento/",
+          "--ronda",
+          "r5"
+        ],
+        "expect": "exit_zero",
+        "id": "pruebas-verificables",
+        "timeout_sec": 300,
+        "type": "programmatic"
+      },
+      {
+        "id": "relectura-muestra",
+        "rubric": "El verificador relee en HubSpot 3 cifras elegidas al azar con la fuente_consulta declarada. Verdict revise si alguna difiere m\u00e1s de 1 % sin explicaci\u00f3n escrita, si una cifra que es piso se presenta como total, o si herramientas/ o insumos/monitoreo_actual/ cambiaron.\n",
+        "type": "judge"
+      },
+      {
+        "id": "valor-y-foco",
+        "prompt": "Roman revisa catalogo_metricas.md, alertas.md, los playbooks, r2/arquitectura_ejecucion.md, propuesta_tablero.md, el boceto y qa/plan_pruebas.md, y marca por m\u00e9trica y por alerta mantener, quitar o cambiar (umbral, fuente, due\u00f1o, canal, instructivo). APROBADO cierra el ciclo.\n",
+        "type": "human"
+      }
+    ]
+  },
+  "host": {
+    "cli": "claude",
+    "invoke": [
+      "claude",
+      "-p"
+    ],
+    "model": "default",
+    "timeout_sec": 3600
+  },
+  "loop_control": {
+    "budget": {
+      "tokens": 16000000,
+      "usd": 80.0,
+      "wall_clock_min": 600
+    },
+    "human_checkpoints": [
+      "despu\u00e9s de cada boceto (delivery_gate, lo decide Roman)"
+    ],
+    "max_iterations": 8,
+    "no_progress": {
+      "action": "stop",
+      "max_stalled_iterations": 2,
+      "signals": [
+        "el mismo bloqueante del verificador se repite en dos rondas",
+        "catalogo_metricas.json no cambia despu\u00e9s de un feedback de Roman",
+        "una diferencia con n8n sigue sin explicaci\u00f3n despu\u00e9s de 2 intentos del medidor"
+      ]
+    },
+    "stop_conditions": [
+      "Roman escribe APROBADO en fase0/feedback_roman.md",
+      "3 ciclos de feedback sin aprobaci\u00f3n (se escala a Pedro)",
+      "max_iterations alcanzado",
+      "el mismo bloqueante dos veces seguidas",
+      "cualquier tope de presupuesto superado",
+      "un archivo protegido cambi\u00f3"
+    ]
+  },
+  "meta": {
+    "author": "5minutos",
+    "created": "2026-12-04",
+    "description": "Ciclo de descubrimiento de la torre de control del SLA de UAndes. Varias rondas con varios subagentes miden los flujos de n8n y los workflows de HubSpot, validan los KPIs del monitoreo actual, eval\u00faan las m\u00e9tricas candidatas del mapeo de Roman y proponen un tablero corto, con boceto. Itera con el feedback de Roman hasta su aprobaci\u00f3n. No construye el sistema.\n",
+    "name": "uandes-torre-fase0-descubrimiento"
+  },
+  "observability": {
+    "checkpoint_granularity": "gate",
+    "run_log": "fase0/estado/run-log.md",
+    "state_file": "fase0/estado/state.json"
+  },
+  "privacy": {
+    "egress": [
+      {
+        "consent": "required",
+        "redact": [
+          ".env",
+          ".env.*",
+          "secrets/**",
+          "**/*.key"
+        ],
+        "sends": [
+          "plan",
+          "report"
+        ],
+        "to": "verificador"
+      }
+    ]
+  },
+  "source": "/home/claude/uandes-torre-sla/fase0/loop.yaml",
+  "version": 1,
+  "workspace": {
+    "dir": "./descubrimiento",
+    "layout": [
+      "r1/n8n_inventario.md",
+      "r1/n8n_ejecuciones.csv",
+      "r1/hubspot_flujos.md",
+      "r1/kpis_actuales.json",
+      "r1/factibilidad.json",
+      "r1/evidencia/",
+      "catalogo_metricas.json",
+      "catalogo_metricas.md",
+      "r2/patron_por_monitor.json",
+      "r2/arquitectura_ejecucion.md",
+      "alertas.json",
+      "alertas.md",
+      "playbooks/",
+      "propuesta_tablero.md",
+      "boceto/index.html",
+      "qa/trazabilidad.csv",
+      "qa/plan_pruebas.md",
+      "pruebas/casos_dorados/",
+      "pruebas/especificacion/",
+      "fase0/estado/state.json",
+      "fase0/estado/run-log.md"
+    ]
+  }
+}

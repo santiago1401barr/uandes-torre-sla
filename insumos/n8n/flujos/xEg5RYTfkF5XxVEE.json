@@ -1,0 +1,1981 @@
+{
+ "id": "xEg5RYTfkF5XxVEE",
+ "name": "[SLA-N] Cerrador · procesador por lotes",
+ "active": false,
+ "isArchived": false,
+ "versionId": "f0bd856f-eef3-40cc-a041-8f0e35e6b1db",
+ "activeVersionId": null,
+ "triggerCount": 1,
+ "nodeCount": 42,
+ "createdAt": "2026-10-22T01:38:50.322Z",
+ "updatedAt": "2026-11-17T16:03:09.783Z",
+ "settings": {
+  "executionOrder": "v1",
+  "availableInMCP": true,
+  "errorWorkflow": "FuLzp6xuO1wMw6GC",
+  "timezone": "America/Santiago",
+  "saveExecutionProgress": true,
+  "saveManualExecutions": true,
+  "saveDataErrorExecution": "all",
+  "saveDataSuccessExecution": "all",
+  "executionTimeout": 900
+ },
+ "tags": [],
+ "parentFolderId": null,
+ "description": "Procesador del Cerrador por lotes: toma hasta 100 avisos de «SLA-N cola cierre», lee HubSpot en lote, aplica la lógica del Cerrador actual (cerrador_core.js) y escribe en un batch/update. SIN PUBLICAR. MODO_SECO por defecto.",
+ "canExecute": true,
+ "connections": {
+  "DataTable - Recuperar filas colgadas - SLA-N cola cierre": {
+   "main": [
+    [
+     {
+      "node": "DataTable - Leer cola pendiente - SLA-N cola cierre",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Iniciar - A mano - Procesador de cierres": {
+   "main": [
+    [
+     {
+      "node": "DataTable - Recuperar filas colgadas - SLA-N cola cierre",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "DataTable - Borrar filas viejas - SLA-N cola cierre",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "DataTable - Leer cola pendiente - SLA-N cola cierre": {
+   "main": [
+    [
+     {
+      "node": "DataTable - Leer configuración - SLA-N configuración",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "DataTable - Leer configuración - SLA-N configuración": {
+   "main": [
+    [
+     {
+      "node": "DataTable - Leer avisos de cierre vigentes - SLA-N avisos vistos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "DataTable - Leer avisos de cierre vigentes - SLA-N avisos vistos": {
+   "main": [
+    [
+     {
+      "node": "JS - Elegir filas del lote",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "JS - Elegir filas del lote": {
+   "main": [
+    [
+     {
+      "node": "DataTable - Marcar filas procesando - SLA-N cola cierre",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "DataTable - Marcar filas procesando - SLA-N cola cierre": {
+   "main": [
+    [
+     {
+      "node": "JS - Planificar lecturas base",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "JS - Planificar lecturas base": {
+   "main": [
+    [
+     {
+      "node": "IF - Hay lecturas base",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF - Hay lecturas base": {
+   "main": [
+    [
+     {
+      "node": "HTTP - Leer negocios y sus tickets - HubSpot",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "JS - Acumular negocios y planificar tickets",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP - Leer negocios y sus tickets - HubSpot": {
+   "main": [
+    [
+     {
+      "node": "JS - Acumular negocios y planificar tickets",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "JS - Acumular negocios y planificar tickets": {
+   "main": [
+    [
+     {
+      "node": "IF - Hay tickets que leer",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF - Hay tickets que leer": {
+   "main": [
+    [
+     {
+      "node": "HTTP - Leer tickets y contactos - HubSpot",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "JS - Acumular tickets y planificar búsquedas",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP - Leer tickets y contactos - HubSpot": {
+   "main": [
+    [
+     {
+      "node": "JS - Acumular tickets y planificar búsquedas",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "JS - Acumular tickets y planificar búsquedas": {
+   "main": [
+    [
+     {
+      "node": "IF - Hay búsquedas",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF - Hay búsquedas": {
+   "main": [
+    [
+     {
+      "node": "HTTP - Buscar actividad agregada - HubSpot",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "JS - Acumular actividad y planificar atribución",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP - Buscar actividad agregada - HubSpot": {
+   "main": [
+    [
+     {
+      "node": "JS - Acumular actividad y planificar atribución",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "JS - Acumular actividad y planificar atribución": {
+   "main": [
+    [
+     {
+      "node": "IF - Hay atribución que leer",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF - Hay atribución que leer": {
+   "main": [
+    [
+     {
+      "node": "HTTP - Leer atribución y negocios del contacto - HubSpot",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "JS - Decidir cierres del lote",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP - Leer atribución y negocios del contacto - HubSpot": {
+   "main": [
+    [
+     {
+      "node": "JS - Decidir cierres del lote",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "JS - Decidir cierres del lote": {
+   "main": [
+    [
+     {
+      "node": "IF - Hay tickets que releer",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF - Hay tickets que releer": {
+   "main": [
+    [
+     {
+      "node": "HTTP - Releer tickets antes de escribir - HubSpot",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "JS - Preparar escrituras de cierre",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP - Releer tickets antes de escribir - HubSpot": {
+   "main": [
+    [
+     {
+      "node": "JS - Preparar escrituras de cierre",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "JS - Preparar escrituras de cierre": {
+   "main": [
+    [
+     {
+      "node": "IF - Escribir en HubSpot",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF - Escribir en HubSpot": {
+   "main": [
+    [
+     {
+      "node": "HTTP - Escribir cierre en tickets - HubSpot",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "JS - Conciliar lote y armar registros",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "HTTP - Escribir cierre en tickets - HubSpot": {
+   "main": [
+    [
+     {
+      "node": "JS - Conciliar lote y armar registros",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "JS - Conciliar lote y armar registros",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "JS - Conciliar lote y armar registros": {
+   "main": [
+    [
+     {
+      "node": "JS - Armar filas de la cola",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "JS - Armar filas en seco",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "JS - Armar registro de avisos vistos",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "JS - Armar cierre de reenvíos del vigía",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "IF - Hay que avisar",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "JS - Armar filas de la cola": {
+   "main": [
+    [
+     {
+      "node": "DataTable - Actualizar filas de la cola - SLA-N cola cierre",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "JS - Armar filas en seco": {
+   "main": [
+    [
+     {
+      "node": "DataTable - Guardar decisiones en seco - SLA-N cierre en seco",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "JS - Armar registro de avisos vistos": {
+   "main": [
+    [
+     {
+      "node": "DataTable - Registrar cierres - SLA-N avisos vistos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "JS - Armar cierre de reenvíos del vigía": {
+   "main": [
+    [
+     {
+      "node": "DataTable - Cerrar filas reenviadas - SLA-N avisos vistos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "IF - Hay que avisar": {
+   "main": [
+    [
+     {
+      "node": "Gmail - Aviso del procesador de cierres - Roman",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Programar - Cada 5 min - Procesador de cierres": {
+   "main": [
+    [
+     {
+      "node": "DataTable - Recuperar filas colgadas - SLA-N cola cierre",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "DataTable - Borrar filas viejas - SLA-N cola cierre",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "id": "040c3aac-c9d3-4ac2-a4a2-3ec96b9696a3",
+   "name": "Programar - Cada 5 min - Procesador de cierres",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.3,
+   "position": [
+    0,
+    200
+   ],
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "expression": "10 */5 * * * *",
+       "field": "cronExpression"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "caddbefa-185e-4949-b561-fb606a398426",
+   "name": "DataTable - Recuperar filas colgadas - SLA-N cola cierre",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    240,
+    300
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "update",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "XbiS8jEBsXfhWOCw"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "estado",
+       "condition": "eq",
+       "keyValue": "procesando"
+      },
+      {
+       "keyName": "procesadoMs",
+       "condition": "lt",
+       "keyValue": "={{ $now.toMillis() - 900000 }}"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "estado": "pendiente",
+      "motivo": "recuperada: quedó en procesando más de 15 min"
+     },
+     "schema": [
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "motivo",
+       "displayName": "motivo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    }
+   },
+   "executeOnce": true,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000,
+   "alwaysOutputData": true,
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "b2becff6-ecaa-4e11-9538-8764e312fae1",
+   "name": "Iniciar - A mano - Procesador de cierres",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    400
+   ],
+   "parameters": {}
+  },
+  {
+   "id": "fdcbc42f-3e80-4628-97e7-c7cedc940d16",
+   "name": "DataTable - Leer cola pendiente - SLA-N cola cierre",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    480,
+    300
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "XbiS8jEBsXfhWOCw"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "estado",
+       "condition": "eq",
+       "keyValue": "pendiente"
+      },
+      {
+       "keyName": "recibidoMs",
+       "condition": "lte",
+       "keyValue": "={{ $now.toMillis() - 90000 }}"
+      }
+     ]
+    },
+    "returnAll": false,
+    "limit": 100,
+    "orderBy": true,
+    "orderByColumn": "recibidoMs",
+    "orderByDirection": "ASC"
+   },
+   "executeOnce": true,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "ef9907f7-177a-4193-9f65-c1271c79f8f6",
+   "name": "DataTable - Leer configuración - SLA-N configuración",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    720,
+    300
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "4B5S0NdOQPQcdNm4"
+    },
+    "returnAll": true
+   },
+   "executeOnce": true,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000,
+   "alwaysOutputData": true
+  },
+  {
+   "id": "6de67961-50b5-434b-a55d-dace4372ea61",
+   "name": "DataTable - Leer avisos de cierre vigentes - SLA-N avisos vistos",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    960,
+    300
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "Cgn9GvmBxj0JvakZ"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "origen",
+       "condition": "eq",
+       "keyValue": "cerrar"
+      },
+      {
+       "keyName": "expiraMs",
+       "condition": "gt",
+       "keyValue": "={{ $now.toMillis() }}"
+      }
+     ]
+    },
+    "returnAll": true
+   },
+   "executeOnce": true,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000,
+   "alwaysOutputData": true,
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "b3808d6c-f2c6-4b0d-ac84-85592278ea82",
+   "name": "JS - Elegir filas del lote",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1200,
+    300
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// Toma las filas pendientes (≤ 100, recibidas hace ≥ 90 s) y las marca «procesando» con intentos + 1 ANTES de llamar a HubSpot.\n// Una fila que ya llegó al tope de intentos no se procesa: pasa a «error» y se avisa al final.\nconst conf = Object.fromEntries($('DataTable - Leer configuración - SLA-N configuración').all().map(i => i.json || {})\n  .filter(x => x.clave).map(x => [x.clave, String(x.valor)]));\nconst MAX = Number(conf.CERRADOR_LOTES_MAX_INTENTOS || 5);\nconst ahora = Date.now();\nreturn $('DataTable - Leer cola pendiente - SLA-N cola cierre').all().map(i => i.json || {}).filter(f => f.id !== undefined)\n  .map(f => { const n = Number(f.intentos || 0), agotada = n >= MAX;\n    return { json: { id: f.id, estado: agotada ? 'error' : 'procesando', intentos: agotada ? n : n + 1,\n      motivo: agotada ? 'tope de intentos (' + MAX + ') alcanzado: ' + String(f.motivo || '') : String(f.motivo || ''),\n      procesado: new Date(ahora).toISOString(), procesadoMs: ahora } }; });\n"
+   }
+  },
+  {
+   "id": "c899d2cf-7e04-4a77-8318-402a711db6d1",
+   "name": "DataTable - Marcar filas procesando - SLA-N cola cierre",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    1440,
+    300
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "update",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "XbiS8jEBsXfhWOCw"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "id",
+       "condition": "eq",
+       "keyValue": "={{ $json.id }}"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "estado": "={{ $json.estado }}",
+      "intentos": "={{ $json.intentos }}",
+      "motivo": "={{ $json.motivo }}",
+      "procesado": "={{ $json.procesado }}",
+      "procesadoMs": "={{ $json.procesadoMs }}",
+      "ejecucion": "={{ $execution.id }}"
+     },
+     "schema": [
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "intentos",
+       "displayName": "intentos",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "motivo",
+       "displayName": "motivo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "procesado",
+       "displayName": "procesado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "dateTime",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "procesadoMs",
+       "displayName": "procesadoMs",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "ejecucion",
+       "displayName": "ejecucion",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "7eb8f8bf-f70b-47b1-8460-2c5d48333d7d",
+   "name": "JS - Planificar lecturas base",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1680,
+    300
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// cerrador_core.js v2ec6a9ecb5a2 · solo PLANES (31f4b0e43a89): este nodo no decide. Fuente: cerrador_lotes/cerrador_core.js.\nconst CL_T12 = ['abierto', 'en_plazo', 'error_plazo', 'vencido'];\nconst CL_ETAPA_CERRADA_PROD = '1224888193';\nconst CL_PIPE_TICKETS_PROD = '827192677';\nconst CL_CIERRA_C37 = ['gestión del dueño en el negocio', 'gestión del dueño en el contacto'];\nconst CL_PROPS_NEGOCIO = ['pipeline', 'dealstage', 'gestion_comercial_valida_fecha', 'hubspot_owner_id', 'closedate', 'hs_deal_stage_probability', 'es_caso_de_prueba'];\nconst CL_PROPS_TICKET = ['sla_ciclo_seq', 'sla_ciclo_estado', 'sla_ciclo_owner_id', 'sla_ciclo_ancla', 'sla_ciclo_vencimiento', 'sla_ciclo_area',\n  'sla_ciclo_generacion', 'sla_resultado_verificacion', 'hs_pipeline', 'es_caso_de_prueba'];\nconst CL_PROPS_NEGOCIO_CONTACTO = ['pipeline', 'dealstage', 'closedate', 'hs_deal_stage_probability', 'hubspot_owner_id',\n  'equipos_por_nivel_de_estudios', 'equipos_por_nivel_de_estudios__udn_udep_'];\nconst CL_TOPE_BATCH = 100;\nfunction clTxt(v) { return (v === null || v === undefined) ? '' : String(v).trim(); }\nfunction clVal(v) { return (v && typeof v === 'object' && 'value' in v) ? v.value : v; }\nfunction clTrozar(xs, n) { const out = []; for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n)); return out; }\nfunction clMs(v) { const s = clTxt(v); if (!s) return 0; if (/^\\d+$/.test(s)) return Number(s); const t = Date.parse(s); return Number.isFinite(t) ? t : 0; }\nfunction normalizarAviso(j) {\n  const b = (j && j.body) || {}, q = (j && j.query) || {}, p = b.properties || {};\n  const t = (v) => (v === null || v === undefined) ? '' : String(clVal(v)).trim();\n  const dealId = [b.dealId, q.dealId, p.hs_object_id, b.objectId].map(t).find((s) => /^\\d+$/.test(s)) || '';\n  const ev = t(b.evento !== undefined ? b.evento : q.evento);\n  const evento = ['salida_gestion', 'gestion'].includes(ev) ? ev : '';\n  const filaCfg = /^\\d+$/.test(t(b.filaCfg)) ? t(b.filaCfg) : '';\n  const origen = filaCfg ? 'vigia' : (evento === 'gestion' ? 'gestion' : (evento === 'salida_gestion' ? 'salida' : 'otro'));\n  return { dealId, evento, filaCfg, origen };\n}\nfunction fusionarAvisos(avisos) {\n  const orden = { gestion: 0, '': 1, salida_gestion: 2 };\n  const por = new Map(), out = [];\n  for (const a of avisos || []) {\n    const d = clTxt(a.dealId);\n    if (!d) { out.push({ dealId: '', evento: clTxt(a.evento), filas: [String(a.filaId)], filaCfgs: a.filaCfg ? [String(a.filaCfg)] : [], recibidoEnMs: Number(a.recibidoEnMs) || 0 }); continue; }\n    let x = por.get(d);\n    if (!x) { x = { dealId: d, evento: clTxt(a.evento), filas: [], filaCfgs: [], recibidoEnMs: 0 }; por.set(d, x); out.push(x); }\n    if ((orden[clTxt(a.evento)] ?? 1) < (orden[x.evento] ?? 1)) x.evento = clTxt(a.evento);\n    x.filas.push(String(a.filaId));\n    if (a.filaCfg) x.filaCfgs.push(String(a.filaCfg));\n    x.recibidoEnMs = Math.max(x.recibidoEnMs, Number(a.recibidoEnMs) || 0);\n  }\n  return out;\n}\nfunction filtrarPorRelectura(escrituras, releidos) {\n  const rel = releidos || {};\n  return (escrituras || []).filter(e => { const p = rel[String(e.id)];\n    return !!p && Number(p.sla_ciclo_seq) === Number(e.seq) && CL_T12.includes(String(p.sla_ciclo_estado || '')); });\n}\nfunction clPedido(key, url, body, extra) { return { key, method: 'POST', url, body, ...(extra || {}) }; }\nfunction pedidosLecturaBase(dealIds) {\n  const ids = [...new Set((dealIds || []).map(String).filter(x => /^\\d+$/.test(x)))];\n  const out = [];\n  for (const t of clTrozar(ids, CL_TOPE_BATCH)) {\n    out.push(clPedido('negocios', '/crm/v3/objects/deals/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_NEGOCIO }));\n    out.push(clPedido('negocio_tickets', '/crm/v4/associations/deals/tickets/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  return out;\n}\nfunction ticketsDelLote(lec) {\n  const ids = new Set();\n  for (const xs of Object.values(lec.dealTickets || {})) for (const x of xs)\n    if ((x.associationTypes || []).some(y => String(y.category) === 'USER_DEFINED' && Number(y.typeId) === 197)) ids.add(String(x.toObjectId));\n  return [...ids];\n}\nfunction pedidosTickets(ticketIds) {\n  const out = [];\n  for (const t of clTrozar([...new Set(ticketIds || [])], CL_TOPE_BATCH)) {\n    out.push(clPedido('tickets', '/crm/v3/objects/tickets/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_TICKET }));\n    out.push(clPedido('ticket_contactos', '/crm/v4/associations/tickets/contacts/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  return out;\n}\nfunction clBusquedas(campo, ids, desde, hasta) {\n  const lado = { propertyName: campo, operator: 'IN', values: ids };\n  const V = [{ propertyName: 'hs_timestamp', operator: 'GTE', value: String(desde) }, { propertyName: 'hs_timestamp', operator: 'LTE', value: String(hasta) }];\n  return [\n    clPedido('call:' + campo, '/crm/v3/objects/calls/search', { filterGroups: [{ filters: [lado, ...V] }], properties: ['hs_timestamp', 'hubspot_owner_id'], limit: 200 }, { ids }),\n    clPedido('email:' + campo, '/crm/v3/objects/emails/search', { filterGroups: [\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'EMAIL' },\n        { propertyName: 'hs_email_status', operator: 'IN', values: ['SENT', 'BOUNCED', 'SENDING', 'SCHEDULED', 'FAILED'] },\n        { propertyName: 'hs_sequence_id', operator: 'NOT_HAS_PROPERTY' }] },\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'EMAIL' },\n        { propertyName: 'hs_email_status', operator: 'NOT_HAS_PROPERTY' }, { propertyName: 'hs_sequence_id', operator: 'NOT_HAS_PROPERTY' }] },\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'INCOMING_EMAIL' }] } ],\n      properties: ['hs_timestamp', 'hubspot_owner_id', 'hs_email_direction', 'hs_email_status', 'hs_sequence_id'], limit: 200 }, { ids }),\n    clPedido('communication:' + campo, '/crm/v3/objects/communications/search', { filterGroups: [{ filters: [lado, ...V,\n      { propertyName: 'hs_communication_channel_type', operator: 'EQ', value: 'WHATS_APP' }] }],\n      properties: ['hs_timestamp', 'hubspot_owner_id', 'hs_communication_channel_type'], limit: 200 }, { ids }),\n  ];\n}\nfunction pedidosBusqueda(ciclos, hastaMs, trozo) {\n  const n = Number(trozo) || 10;\n  const desdeDe = (m) => { const xs = [...m.entries()].sort((a, b) => a[1] - b[1]); return xs; };\n  const deals = new Map(), conts = new Map();\n  for (const c of ciclos || []) {\n    const a = Number(c.anclaMs) || 0;\n    const solo = c.soloNegocio !== undefined ? !!c.soloNegocio : (c.contactos || []).length > 1;\n    deals.set(String(c.dealId), Math.min(deals.has(String(c.dealId)) ? deals.get(String(c.dealId)) : Infinity, a));\n    if (!solo) for (const k of c.contactos || []) conts.set(String(k), Math.min(conts.has(String(k)) ? conts.get(String(k)) : Infinity, a));\n  }\n  const out = [];\n  for (const t of clTrozar(desdeDe(deals), n)) out.push(...clBusquedas('associations.deal', t.map(x => x[0]), t[0][1], hastaMs));\n  const cs = desdeDe(conts);\n  for (const t of clTrozar(cs, n)) out.push(...clBusquedas('associations.contact', t.map(x => x[0]), t[0][1], hastaMs));\n  for (const t of clTrozar(cs.map(x => x[0]), CL_TOPE_BATCH))\n    out.push(clPedido('contacto_negocios', '/crm/v4/associations/contacts/deals/batch/read', { inputs: t.map(id => ({ id })) }));\n  return out;\n}\nfunction pedidosAtribucion(lec) {\n  const OBJ = { call: 'calls', email: 'emails', communication: 'communications' };\n  const out = [];\n  for (const tipo of Object.keys(OBJ)) {\n    const ids = Object.values(lec.actividades || {}).filter(a => a.tipo === tipo).map(a => a.id);\n    for (const para of ['deals', 'contacts']) for (const t of clTrozar(ids, CL_TOPE_BATCH))\n      out.push(clPedido('atr:' + tipo + ':' + para, '/crm/v4/associations/' + OBJ[tipo] + '/' + para + '/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  const otros = [...new Set([].concat(...Object.values(lec.contactoNegocios || {})))];\n  for (const t of clTrozar(otros, CL_TOPE_BATCH))\n    out.push(clPedido('negocios_contacto', '/crm/v3/objects/deals/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_NEGOCIO_CONTACTO }));\n  return out;\n}\nfunction pedidosRelectura(escrituras) {\n  return clTrozar([...new Set((escrituras || []).map(e => String(e.id)))], CL_TOPE_BATCH)\n    .map(t => clPedido('releer', '/crm/v3/objects/tickets/batch/read', { inputs: t.map(id => ({ id })), properties: ['sla_ciclo_seq', 'sla_ciclo_estado'] }));\n}\nfunction lecturasVacias(config) {\n  return { config: config || {}, negocios: {}, dealTickets: {}, tickets: {}, ticketContactos: {}, actividades: {}, atrDeals: {}, atrContacts: {},\n    contactoNegocios: {}, negociosContacto: {}, clavesVigentes: [], fallas: { base: false, gestion: false }, desbordeDeals: [], desbordeContactos: [],\n    llamadas: 0, llamadasFallidas: 0, detalleFallas: [] };\n}\nconst CL_ETAPA_BASE = ['negocios', 'negocio_tickets', 'tickets'];\nfunction acumularRespuestas(lec, pedidos, respuestas) {\n  (pedidos || []).forEach((p, i) => {\n    const r = (respuestas || [])[i] || {};\n    if (p.key === 'nada') return;\n    lec.llamadas++;\n    if (!Array.isArray(r.results)) {\n      lec.llamadasFallidas++;\n      const msg = String((r.error && (r.error.message || r.error.description)) || r.message || 'sin results').slice(0, 160);\n      lec.detalleFallas.push(p.key + ': ' + msg);\n      if (CL_ETAPA_BASE.includes(p.key)) lec.fallas.base = true;\n      else if (p.key === 'releer') lec.fallas.releer = true;\n      else lec.fallas.gestion = true;\n      return;\n    }\n    const k = p.key;\n    if (k === 'negocios') { for (const d of r.results) lec.negocios[String(d.id)] = { id: String(d.id), properties: d.properties || {} }; return; }\n    if (k === 'negocio_tickets') { for (const x of r.results) lec.dealTickets[String(x.from.id)] = x.to || []; return; }\n    if (k === 'tickets') { for (const t of r.results) lec.tickets[String(t.id)] = { id: String(t.id), ...(t.properties || {}) }; return; }\n    if (k === 'ticket_contactos') { for (const x of r.results) lec.ticketContactos[String(x.from.id)] = x.to || []; return; }\n    if (k === 'contacto_negocios') { for (const x of r.results) lec.contactoNegocios[String(x.from.id)] = (x.to || []).map(t => String(t.toObjectId)); return; }\n    if (k === 'negocios_contacto') { for (const d of r.results) lec.negociosContacto[String(d.id)] = { id: String(d.id), ...(d.properties || {}) }; return; }\n    if (k.startsWith('atr:')) { const [, tipo, para] = k.split(':');\n      for (const x of r.results) (para === 'deals' ? lec.atrDeals : lec.atrContacts)[tipo + ':' + x.from.id] = (x.to || []).map(t => String(t.toObjectId)); return; }\n    if (k === 'releer') { lec.releidos = lec.releidos || {}; for (const t of r.results) lec.releidos[String(t.id)] = t.properties || {}; return; }\n    const [tipo, campo] = k.split(':');\n    if (Number(r.total || 0) > r.results.length) {\n      if (campo === 'associations.deal') lec.desbordeDeals.push(...(p.ids || [])); else lec.desbordeContactos.push(...(p.ids || []));\n    }\n    for (const a of r.results) {\n      const q = a.properties || {};\n      lec.actividades[tipo + ':' + a.id] = { id: String(a.id), tipo, direccion: q.hs_email_direction || '', canal: q.hs_communication_channel_type || '',\n        secuenciaId: q.hs_sequence_id || '', ownerId: q.hubspot_owner_id || '', fecha: q.hs_timestamp || '' };\n    }\n  });\n  return lec;\n}\nfunction itemsDeEtapa(pedidos, estado) {\n  if (!pedidos || !pedidos.length) return [{ json: { key: 'nada', estado } }];\n  return pedidos.map((x, i) => ({ json: { ...x, i, estado: i === 0 ? estado : undefined } }));\n}\nfunction respuestasDe(nodo) {\n  try { return $(nodo).isExecuted ? $(nodo).all().map(i => i.json || {}) : []; } catch (e) { return []; }\n}\n\n// ===== adaptador del nodo «JS - Planificar lecturas base» =====\n// Arma el lote: avisos de las filas «procesando», configuración, claves vigentes (aviso repetido) y el batch read de negocios\n// + asociaciones negocio → tickets v4 (≤ 100 por llamada).\nconst conf = Object.fromEntries($('DataTable - Leer configuración - SLA-N configuración').all().map(i => i.json || {})\n  .filter(x => x.clave).map(x => [x.clave, String(x.valor)]));\nconst MAX = Number(conf.CERRADOR_LOTES_MAX_INTENTOS || 5);\n// MODO_SECO: verdadero salvo que la fila CERRADOR_LOTES_MODO_SECO de «SLA-N configuración» diga exactamente 'false'.\nconst modoSeco = String(conf.CERRADOR_LOTES_MODO_SECO || 'true').trim() !== 'false';\nconst marcadas = Object.fromEntries($('JS - Elegir filas del lote').all().map(i => [String(i.json.id), i.json]));\nconst filas = $('DataTable - Leer cola pendiente - SLA-N cola cierre').all().map(i => i.json || {}).filter(f => f.id !== undefined);\nconst enLote = filas.filter(f => (marcadas[String(f.id)] || {}).estado === 'procesando');\nconst agotadas = filas.filter(f => (marcadas[String(f.id)] || {}).estado === 'error').map(f => ({ id: f.id, dealId: f.dealId, motivo: marcadas[String(f.id)].motivo }));\nconst avisos = enLote.map(f => ({ filaId: String(f.id), dealId: String(f.dealId || ''), evento: String(f.evento || ''), filaCfg: String(f.filaCfg || ''),\n  recibidoEnMs: Number(f.recibidoMs) || 0, origen: String(f.origen || '') }));\nconst lec = lecturasVacias(conf);\nconst ahora = Date.now();\nlec.clavesVigentes = $('DataTable - Leer avisos de cierre vigentes - SLA-N avisos vistos').all().map(i => i.json || {})\n  .filter(f => f.clave && Number(f.expiraMs) > ahora).map(f => String(f.clave));\nconst estado = { corrida: String($execution.id), inicioMs: ahora, modoSeco, maxIntentos: MAX, avisos,\n  intentos: Object.fromEntries(enLote.map(f => [String(f.id), Number(marcadas[String(f.id)].intentos)])), agotadas, lec };\nreturn itemsDeEtapa(pedidosLecturaBase(avisos.map(a => a.dealId)), estado);\n"
+   }
+  },
+  {
+   "id": "14bf6e0c-61ee-4672-a852-65190a86e5f3",
+   "name": "IF - Hay lecturas base",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1920,
+    300
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "leftValue": "={{ $json.key }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEquals"
+       },
+       "rightValue": "nada"
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "ce5cb86d-f478-450e-9a8c-e3a47f8f4523",
+   "name": "HTTP - Leer negocios y sus tickets - HubSpot",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    2160,
+    200
+   ],
+   "parameters": {
+    "method": "={{ $json.method }}",
+    "url": "=https://api.hubapi.com{{ $json.url }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBearerAuth",
+    "sendBody": true,
+    "contentType": "json",
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body) }}",
+    "options": {
+     "timeout": 25000,
+     "batching": {
+      "batch": {
+       "batchSize": 1,
+       "batchInterval": 400
+      }
+     }
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "httpBearerAuth": {
+     "id": "kEJk9Qdme2RPyTsD",
+     "name": "UABLENDED Doc"
+    }
+   }
+  },
+  {
+   "id": "91df7d0f-7dc3-4884-aa93-6ead8d6a7fd6",
+   "name": "JS - Acumular negocios y planificar tickets",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2400,
+    300
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// cerrador_core.js v2ec6a9ecb5a2 · solo PLANES (31f4b0e43a89): este nodo no decide. Fuente: cerrador_lotes/cerrador_core.js.\nconst CL_T12 = ['abierto', 'en_plazo', 'error_plazo', 'vencido'];\nconst CL_ETAPA_CERRADA_PROD = '1224888193';\nconst CL_PIPE_TICKETS_PROD = '827192677';\nconst CL_CIERRA_C37 = ['gestión del dueño en el negocio', 'gestión del dueño en el contacto'];\nconst CL_PROPS_NEGOCIO = ['pipeline', 'dealstage', 'gestion_comercial_valida_fecha', 'hubspot_owner_id', 'closedate', 'hs_deal_stage_probability', 'es_caso_de_prueba'];\nconst CL_PROPS_TICKET = ['sla_ciclo_seq', 'sla_ciclo_estado', 'sla_ciclo_owner_id', 'sla_ciclo_ancla', 'sla_ciclo_vencimiento', 'sla_ciclo_area',\n  'sla_ciclo_generacion', 'sla_resultado_verificacion', 'hs_pipeline', 'es_caso_de_prueba'];\nconst CL_PROPS_NEGOCIO_CONTACTO = ['pipeline', 'dealstage', 'closedate', 'hs_deal_stage_probability', 'hubspot_owner_id',\n  'equipos_por_nivel_de_estudios', 'equipos_por_nivel_de_estudios__udn_udep_'];\nconst CL_TOPE_BATCH = 100;\nfunction clTxt(v) { return (v === null || v === undefined) ? '' : String(v).trim(); }\nfunction clVal(v) { return (v && typeof v === 'object' && 'value' in v) ? v.value : v; }\nfunction clTrozar(xs, n) { const out = []; for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n)); return out; }\nfunction clMs(v) { const s = clTxt(v); if (!s) return 0; if (/^\\d+$/.test(s)) return Number(s); const t = Date.parse(s); return Number.isFinite(t) ? t : 0; }\nfunction normalizarAviso(j) {\n  const b = (j && j.body) || {}, q = (j && j.query) || {}, p = b.properties || {};\n  const t = (v) => (v === null || v === undefined) ? '' : String(clVal(v)).trim();\n  const dealId = [b.dealId, q.dealId, p.hs_object_id, b.objectId].map(t).find((s) => /^\\d+$/.test(s)) || '';\n  const ev = t(b.evento !== undefined ? b.evento : q.evento);\n  const evento = ['salida_gestion', 'gestion'].includes(ev) ? ev : '';\n  const filaCfg = /^\\d+$/.test(t(b.filaCfg)) ? t(b.filaCfg) : '';\n  const origen = filaCfg ? 'vigia' : (evento === 'gestion' ? 'gestion' : (evento === 'salida_gestion' ? 'salida' : 'otro'));\n  return { dealId, evento, filaCfg, origen };\n}\nfunction fusionarAvisos(avisos) {\n  const orden = { gestion: 0, '': 1, salida_gestion: 2 };\n  const por = new Map(), out = [];\n  for (const a of avisos || []) {\n    const d = clTxt(a.dealId);\n    if (!d) { out.push({ dealId: '', evento: clTxt(a.evento), filas: [String(a.filaId)], filaCfgs: a.filaCfg ? [String(a.filaCfg)] : [], recibidoEnMs: Number(a.recibidoEnMs) || 0 }); continue; }\n    let x = por.get(d);\n    if (!x) { x = { dealId: d, evento: clTxt(a.evento), filas: [], filaCfgs: [], recibidoEnMs: 0 }; por.set(d, x); out.push(x); }\n    if ((orden[clTxt(a.evento)] ?? 1) < (orden[x.evento] ?? 1)) x.evento = clTxt(a.evento);\n    x.filas.push(String(a.filaId));\n    if (a.filaCfg) x.filaCfgs.push(String(a.filaCfg));\n    x.recibidoEnMs = Math.max(x.recibidoEnMs, Number(a.recibidoEnMs) || 0);\n  }\n  return out;\n}\nfunction filtrarPorRelectura(escrituras, releidos) {\n  const rel = releidos || {};\n  return (escrituras || []).filter(e => { const p = rel[String(e.id)];\n    return !!p && Number(p.sla_ciclo_seq) === Number(e.seq) && CL_T12.includes(String(p.sla_ciclo_estado || '')); });\n}\nfunction clPedido(key, url, body, extra) { return { key, method: 'POST', url, body, ...(extra || {}) }; }\nfunction pedidosLecturaBase(dealIds) {\n  const ids = [...new Set((dealIds || []).map(String).filter(x => /^\\d+$/.test(x)))];\n  const out = [];\n  for (const t of clTrozar(ids, CL_TOPE_BATCH)) {\n    out.push(clPedido('negocios', '/crm/v3/objects/deals/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_NEGOCIO }));\n    out.push(clPedido('negocio_tickets', '/crm/v4/associations/deals/tickets/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  return out;\n}\nfunction ticketsDelLote(lec) {\n  const ids = new Set();\n  for (const xs of Object.values(lec.dealTickets || {})) for (const x of xs)\n    if ((x.associationTypes || []).some(y => String(y.category) === 'USER_DEFINED' && Number(y.typeId) === 197)) ids.add(String(x.toObjectId));\n  return [...ids];\n}\nfunction pedidosTickets(ticketIds) {\n  const out = [];\n  for (const t of clTrozar([...new Set(ticketIds || [])], CL_TOPE_BATCH)) {\n    out.push(clPedido('tickets', '/crm/v3/objects/tickets/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_TICKET }));\n    out.push(clPedido('ticket_contactos', '/crm/v4/associations/tickets/contacts/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  return out;\n}\nfunction clBusquedas(campo, ids, desde, hasta) {\n  const lado = { propertyName: campo, operator: 'IN', values: ids };\n  const V = [{ propertyName: 'hs_timestamp', operator: 'GTE', value: String(desde) }, { propertyName: 'hs_timestamp', operator: 'LTE', value: String(hasta) }];\n  return [\n    clPedido('call:' + campo, '/crm/v3/objects/calls/search', { filterGroups: [{ filters: [lado, ...V] }], properties: ['hs_timestamp', 'hubspot_owner_id'], limit: 200 }, { ids }),\n    clPedido('email:' + campo, '/crm/v3/objects/emails/search', { filterGroups: [\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'EMAIL' },\n        { propertyName: 'hs_email_status', operator: 'IN', values: ['SENT', 'BOUNCED', 'SENDING', 'SCHEDULED', 'FAILED'] },\n        { propertyName: 'hs_sequence_id', operator: 'NOT_HAS_PROPERTY' }] },\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'EMAIL' },\n        { propertyName: 'hs_email_status', operator: 'NOT_HAS_PROPERTY' }, { propertyName: 'hs_sequence_id', operator: 'NOT_HAS_PROPERTY' }] },\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'INCOMING_EMAIL' }] } ],\n      properties: ['hs_timestamp', 'hubspot_owner_id', 'hs_email_direction', 'hs_email_status', 'hs_sequence_id'], limit: 200 }, { ids }),\n    clPedido('communication:' + campo, '/crm/v3/objects/communications/search', { filterGroups: [{ filters: [lado, ...V,\n      { propertyName: 'hs_communication_channel_type', operator: 'EQ', value: 'WHATS_APP' }] }],\n      properties: ['hs_timestamp', 'hubspot_owner_id', 'hs_communication_channel_type'], limit: 200 }, { ids }),\n  ];\n}\nfunction pedidosBusqueda(ciclos, hastaMs, trozo) {\n  const n = Number(trozo) || 10;\n  const desdeDe = (m) => { const xs = [...m.entries()].sort((a, b) => a[1] - b[1]); return xs; };\n  const deals = new Map(), conts = new Map();\n  for (const c of ciclos || []) {\n    const a = Number(c.anclaMs) || 0;\n    const solo = c.soloNegocio !== undefined ? !!c.soloNegocio : (c.contactos || []).length > 1;\n    deals.set(String(c.dealId), Math.min(deals.has(String(c.dealId)) ? deals.get(String(c.dealId)) : Infinity, a));\n    if (!solo) for (const k of c.contactos || []) conts.set(String(k), Math.min(conts.has(String(k)) ? conts.get(String(k)) : Infinity, a));\n  }\n  const out = [];\n  for (const t of clTrozar(desdeDe(deals), n)) out.push(...clBusquedas('associations.deal', t.map(x => x[0]), t[0][1], hastaMs));\n  const cs = desdeDe(conts);\n  for (const t of clTrozar(cs, n)) out.push(...clBusquedas('associations.contact', t.map(x => x[0]), t[0][1], hastaMs));\n  for (const t of clTrozar(cs.map(x => x[0]), CL_TOPE_BATCH))\n    out.push(clPedido('contacto_negocios', '/crm/v4/associations/contacts/deals/batch/read', { inputs: t.map(id => ({ id })) }));\n  return out;\n}\nfunction pedidosAtribucion(lec) {\n  const OBJ = { call: 'calls', email: 'emails', communication: 'communications' };\n  const out = [];\n  for (const tipo of Object.keys(OBJ)) {\n    const ids = Object.values(lec.actividades || {}).filter(a => a.tipo === tipo).map(a => a.id);\n    for (const para of ['deals', 'contacts']) for (const t of clTrozar(ids, CL_TOPE_BATCH))\n      out.push(clPedido('atr:' + tipo + ':' + para, '/crm/v4/associations/' + OBJ[tipo] + '/' + para + '/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  const otros = [...new Set([].concat(...Object.values(lec.contactoNegocios || {})))];\n  for (const t of clTrozar(otros, CL_TOPE_BATCH))\n    out.push(clPedido('negocios_contacto', '/crm/v3/objects/deals/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_NEGOCIO_CONTACTO }));\n  return out;\n}\nfunction pedidosRelectura(escrituras) {\n  return clTrozar([...new Set((escrituras || []).map(e => String(e.id)))], CL_TOPE_BATCH)\n    .map(t => clPedido('releer', '/crm/v3/objects/tickets/batch/read', { inputs: t.map(id => ({ id })), properties: ['sla_ciclo_seq', 'sla_ciclo_estado'] }));\n}\nfunction lecturasVacias(config) {\n  return { config: config || {}, negocios: {}, dealTickets: {}, tickets: {}, ticketContactos: {}, actividades: {}, atrDeals: {}, atrContacts: {},\n    contactoNegocios: {}, negociosContacto: {}, clavesVigentes: [], fallas: { base: false, gestion: false }, desbordeDeals: [], desbordeContactos: [],\n    llamadas: 0, llamadasFallidas: 0, detalleFallas: [] };\n}\nconst CL_ETAPA_BASE = ['negocios', 'negocio_tickets', 'tickets'];\nfunction acumularRespuestas(lec, pedidos, respuestas) {\n  (pedidos || []).forEach((p, i) => {\n    const r = (respuestas || [])[i] || {};\n    if (p.key === 'nada') return;\n    lec.llamadas++;\n    if (!Array.isArray(r.results)) {\n      lec.llamadasFallidas++;\n      const msg = String((r.error && (r.error.message || r.error.description)) || r.message || 'sin results').slice(0, 160);\n      lec.detalleFallas.push(p.key + ': ' + msg);\n      if (CL_ETAPA_BASE.includes(p.key)) lec.fallas.base = true;\n      else if (p.key === 'releer') lec.fallas.releer = true;\n      else lec.fallas.gestion = true;\n      return;\n    }\n    const k = p.key;\n    if (k === 'negocios') { for (const d of r.results) lec.negocios[String(d.id)] = { id: String(d.id), properties: d.properties || {} }; return; }\n    if (k === 'negocio_tickets') { for (const x of r.results) lec.dealTickets[String(x.from.id)] = x.to || []; return; }\n    if (k === 'tickets') { for (const t of r.results) lec.tickets[String(t.id)] = { id: String(t.id), ...(t.properties || {}) }; return; }\n    if (k === 'ticket_contactos') { for (const x of r.results) lec.ticketContactos[String(x.from.id)] = x.to || []; return; }\n    if (k === 'contacto_negocios') { for (const x of r.results) lec.contactoNegocios[String(x.from.id)] = (x.to || []).map(t => String(t.toObjectId)); return; }\n    if (k === 'negocios_contacto') { for (const d of r.results) lec.negociosContacto[String(d.id)] = { id: String(d.id), ...(d.properties || {}) }; return; }\n    if (k.startsWith('atr:')) { const [, tipo, para] = k.split(':');\n      for (const x of r.results) (para === 'deals' ? lec.atrDeals : lec.atrContacts)[tipo + ':' + x.from.id] = (x.to || []).map(t => String(t.toObjectId)); return; }\n    if (k === 'releer') { lec.releidos = lec.releidos || {}; for (const t of r.results) lec.releidos[String(t.id)] = t.properties || {}; return; }\n    const [tipo, campo] = k.split(':');\n    if (Number(r.total || 0) > r.results.length) {\n      if (campo === 'associations.deal') lec.desbordeDeals.push(...(p.ids || [])); else lec.desbordeContactos.push(...(p.ids || []));\n    }\n    for (const a of r.results) {\n      const q = a.properties || {};\n      lec.actividades[tipo + ':' + a.id] = { id: String(a.id), tipo, direccion: q.hs_email_direction || '', canal: q.hs_communication_channel_type || '',\n        secuenciaId: q.hs_sequence_id || '', ownerId: q.hubspot_owner_id || '', fecha: q.hs_timestamp || '' };\n    }\n  });\n  return lec;\n}\nfunction itemsDeEtapa(pedidos, estado) {\n  if (!pedidos || !pedidos.length) return [{ json: { key: 'nada', estado } }];\n  return pedidos.map((x, i) => ({ json: { ...x, i, estado: i === 0 ? estado : undefined } }));\n}\nfunction respuestasDe(nodo) {\n  try { return $(nodo).isExecuted ? $(nodo).all().map(i => i.json || {}) : []; } catch (e) { return []; }\n}\n\n// ===== adaptador del nodo «JS - Acumular negocios y planificar tickets» =====\nconst P = $('JS - Planificar lecturas base').all().map(i => i.json);\nconst est = P[0].estado;\nacumularRespuestas(est.lec, P, respuestasDe('HTTP - Leer negocios y sus tickets - HubSpot'));\nconst pedidos = est.lec.fallas.base ? [] : pedidosTickets(ticketsDelLote(est.lec));\nreturn itemsDeEtapa(pedidos, est);\n"
+   }
+  },
+  {
+   "id": "35ad49f7-5543-4675-9233-342d7037c88c",
+   "name": "IF - Hay tickets que leer",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    2640,
+    300
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "leftValue": "={{ $json.key }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEquals"
+       },
+       "rightValue": "nada"
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "71e508db-5f7e-4c2c-801e-1f66c9ed5257",
+   "name": "HTTP - Leer tickets y contactos - HubSpot",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    2880,
+    200
+   ],
+   "parameters": {
+    "method": "={{ $json.method }}",
+    "url": "=https://api.hubapi.com{{ $json.url }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBearerAuth",
+    "sendBody": true,
+    "contentType": "json",
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body) }}",
+    "options": {
+     "timeout": 25000,
+     "batching": {
+      "batch": {
+       "batchSize": 1,
+       "batchInterval": 400
+      }
+     }
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "httpBearerAuth": {
+     "id": "kEJk9Qdme2RPyTsD",
+     "name": "UABLENDED Doc"
+    }
+   }
+  },
+  {
+   "id": "13aed8bd-f6a4-4cb8-9b12-76ae7e003a68",
+   "name": "JS - Acumular tickets y planificar búsquedas",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3120,
+    300
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// cerrador_core.js v2ec6a9ecb5a2 (n8n, sin comentarios, 260134d3a6f8). Fuente: cerrador_lotes/cerrador_core.js. No editar aquí.\nconst TRIAL_AREAS_CICLO = { 'equipo icom': 'Equipo ICOM', 'equipo negocio': 'Equipo ICOM', 'equipo salud': 'Equipo Salud',\n  'equipo derecho y educacion': 'Equipo Derecho y Educaciòn', 'equipo magister y diplomados': 'Equipo Magister y Diplomados' };\nconst TRIAL_SUBEQUIPOS_PIURA = ['equipo peru', 'equipo ecuador', 'equipo diplomados'];\nconst TRIAL_AREAS_VALIDAS = ['Equipo Derecho y Educaciòn', 'Equipo ICOM', 'Equipo Salud', 'Equipo Magister y Diplomados', 'Equipo Piura'];\nfunction normalizarArea(s) {\n  const v = (s !== null && typeof s === 'object' && 'value' in s) ? s.value : s;\n  return String(v == null ? '' : v).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\\s+/g, ' ').trim();\n}\nfunction mapearAreaCiclo(area, areaUdn) {\n  const a = TRIAL_AREAS_CICLO[normalizarArea(area)];\n  if (a) return { areaCiclo: a };\n  if (TRIAL_SUBEQUIPOS_PIURA.includes(normalizarArea(areaUdn))) return { areaCiclo: 'Equipo Piura' };\n  return { areaCiclo: '' };\n}\nfunction areaDelNegocio(n) {\n  const d = n || {};\n  const area = d.area !== undefined ? d.area : d.equipos_por_nivel_de_estudios;\n  const udn = d.areaUdn !== undefined ? d.areaUdn : d.equipos_por_nivel_de_estudios__udn_udep_;\n  return mapearAreaCiclo(area, udn).areaCiclo;\n}\nfunction mismaArea(a, b) {\n  const x = normalizarArea(a), y = normalizarArea(b);\n  return x !== '' && x === y;\n}\nfunction areaEnLista(area, lista) {\n  return (Array.isArray(lista) ? lista : []).some(x => mismaArea(x, area));\n}\nfunction leerListaTrial(valor) {\n  let v = valor;\n  if (v !== null && typeof v === 'object' && !Array.isArray(v) && 'value' in v) v = v.value;\n  if (v === null || v === undefined || (typeof v === 'string' && v.trim() === '')) return { lista: [], problema: 'falta' };\n  if (typeof v === 'string') {\n    try { v = JSON.parse(v); } catch (e) { return { lista: [], problema: 'JSON roto' }; }\n  }\n  if (!Array.isArray(v)) return { lista: [], problema: 'no es una lista' };\n  const lista = v.map(x => String(x == null ? '' : x).trim());\n  if (lista.some(x => x === '')) return { lista: [], problema: 'valores vacíos' };\n  if (!lista.length) return { lista: [], problema: 'vacía' };\n  return { lista, problema: '' };\n}\nfunction revisarListasTrial(fuente, claves, opcionales) {\n  const f = fuente || {}, opc = opcionales || [];\n  const listas = {}, problemas = [];\n  for (const k of claves) {\n    const r = leerListaTrial(f[k]);\n    listas[k] = r.lista;\n    if (r.problema && !(opc.includes(k) && r.problema === 'vacía')) problemas.push(k + ': ' + r.problema);\n  }\n  if (claves.includes('AREAS_BLANCAS')) {\n    const malas = listas.AREAS_BLANCAS.filter(a => !areaEnLista(a, TRIAL_AREAS_VALIDAS));\n    if (malas.length) problemas.push('AREAS_BLANCAS: áreas desconocidas (' + malas.join(', ') + ')');\n  }\n  const hay = (k) => claves.includes(k) && listas[k].length > 0;\n  const fuera = (a, b) => listas[a].filter(x => !listas[b].includes(x));\n  if (hay('ETAPAS_INSCRITO') && hay('ETAPAS_GESTION') && fuera('ETAPAS_INSCRITO', 'ETAPAS_GESTION').length)\n    problemas.push('ETAPAS_INSCRITO: etapas que no están en ETAPAS_GESTION (' + fuera('ETAPAS_INSCRITO', 'ETAPAS_GESTION').join(', ') + ')');\n  if (hay('ETAPAS_S2') && hay('ETAPAS_SALIDA') && fuera('ETAPAS_S2', 'ETAPAS_SALIDA').length)\n    problemas.push('ETAPAS_S2: etapas que no están en ETAPAS_SALIDA (' + fuera('ETAPAS_S2', 'ETAPAS_SALIDA').join(', ') + ')');\n  if (hay('ETAPAS_GESTION') && hay('ETAPAS_SALIDA')) {\n    const ambas = listas.ETAPAS_GESTION.filter(x => listas.ETAPAS_SALIDA.includes(x));\n    if (ambas.length) problemas.push('ETAPAS_GESTION y ETAPAS_SALIDA comparten etapas (' + ambas.join(', ') + ')');\n  }\n  return { listas, problemas };\n}\nfunction fueraDeListasTrial(etapa, gestion, inscrito, salida) {\n  const e = String(etapa == null ? '' : etapa).trim();\n  if (!e) return false;\n  if (!(gestion || []).length || !(salida || []).length) return false;\n  return ![].concat(gestion || [], inscrito || [], salida || []).map(String).includes(e);\n}\nconst TRC = (typeof revisarListasTrial === 'function') ? { revisarListasTrial, fueraDeListasTrial } : require('./trial.js');\nconst CIERRA_DESDE = ['abierto', 'en_plazo', 'error_plazo', 'vencido'];\nconst TERMINALES = ['cerrado', 'sin_dueno'];\nconst txt = (v) => (v === null || v === undefined) ? '' : String(v).trim();\nconst LISTAS_CERRADOR = ['ETAPAS_GESTION', 'ETAPAS_INSCRITO', 'ETAPAS_SALIDA', 'ETAPAS_S2'];\nfunction listasDelTrial(par, claves) {\n  const p = par || {};\n  const fuente = { ETAPAS_GESTION: p.ETAPAS_GESTION !== undefined ? p.ETAPAS_GESTION : p.etapasGestion,\n    ETAPAS_INSCRITO: p.ETAPAS_INSCRITO !== undefined ? p.ETAPAS_INSCRITO : p.etapasInscrito,\n    ETAPAS_SALIDA: p.ETAPAS_SALIDA !== undefined ? p.ETAPAS_SALIDA : p.etapasSalida,\n    ETAPAS_S2: p.ETAPAS_S2 !== undefined ? p.ETAPAS_S2 : p.etapasS2 };\n  return TRC.revisarListasTrial(fuente, claves || LISTAS_CERRADOR);\n}\nfunction fueraDelTrial(dealstage, listas) {\n  const l = (listas && listas.listas) || listas || {};\n  return TRC.fueraDeListasTrial(dealstage, l.ETAPAS_GESTION, l.ETAPAS_INSCRITO, l.ETAPAS_SALIDA);\n}\nfunction motivoFueraDelTrial(dealstage) {\n  return 'fuera del trial (etapa no listada: ' + (txt(dealstage) || 'vacía') + ')';\n}\nfunction saleDeGestion(dealstage, listas) {\n  const l = (listas && listas.listas) || listas || {};\n  if (!(l.ETAPAS_GESTION || []).length || !(l.ETAPAS_SALIDA || []).length) return false;\n  return fueraDelTrial(dealstage, l) || (l.ETAPAS_SALIDA || []).map(txt).includes(txt(dealstage));\n}\nfunction cerrarPorNegocio(entrada) {\n  const t = (entrada && entrada.ticket) || {}, d = (entrada && entrada.negocio) || {};\n  const par = (entrada && entrada.parametros) || {};\n  const estado = txt(t.sla_ciclo_estado);\n  if (TERMINALES.includes(estado)) return { ignorar: 'el ciclo ya terminó (' + estado + ')' };\n  if (!CIERRA_DESDE.includes(estado)) return { ignorar: 'el ciclo no se cierra desde el estado ' + (estado || 'vacío') };\n  const lt = listasDelTrial(par);\n  if (lt.problemas.length) return { error: 'configuración inválida: ' + lt.problemas.join('; ') };\n  if (!saleDeGestion(d.dealstage, lt.listas)) return { ignorar: 'el negocio sigue en gestión' };\n  const cerrarS2 = !(par.cerrarPorMatriculadoODescartado === false || txt(par.cerrarPorMatriculadoODescartado) === 'false');\n  if (!cerrarS2 && lt.listas.ETAPAS_S2.includes(txt(d.dealstage))) return { ignorar: 'C47 apagado por parámetro' };\n  const motivo = fueraDelTrial(d.dealstage, lt.listas) ? motivoFueraDelTrial(d.dealstage) : 'el negocio salió de gestión';\n  return { ticketId: txt(t.id), seq: Number(txt(t.sla_ciclo_seq)), motivo,\n           escrituras: { ticket: { sla_ciclo_estado: 'cerrado', sla_resultado_verificacion: 'cumplido' } } };\n}\nconst JC = (typeof saleDeGestion === 'function') ? { saleDeGestion, fueraDelTrial, listasDelTrial, motivoFueraDelTrial }\n  : require('./cerrador.js');\nconst JT = (typeof areaDelNegocio === 'function') ? { areaDelNegocio, mismaArea } : require('./trial.js');\nconst DIA_MS = 24 * 60 * 60 * 1000;\nconst DIAS_EXCLUSION_MATRICULA = 30;\nconst DIRECCIONES_CORREO = ['EMAIL', 'INCOMING_EMAIL'];\nconst ETAPA_CERRADA_PROD = '1224888193';\nconst LISTAS_JUEZ = ['ETAPAS_GESTION', 'ETAPAS_INSCRITO', 'ETAPAS_SALIDA'];\nfunction aMs(v) {\n  if (v === null || v === undefined || String(v).trim() === '') return 0;\n  const s = String(v).trim();\n  if (/^\\d+$/.test(s)) return Number(s);\n  const t = Date.parse(s);\n  return Number.isFinite(t) ? t : 0;\n}\nfunction texto(v) { return v === null || v === undefined ? '' : String(v).trim(); }\nfunction esGestionValida(a) {\n  if (texto(a.ownerId) === '') return false;\n  if (a.tipo === 'call') return true;\n  if (a.tipo === 'email') return DIRECCIONES_CORREO.includes(texto(a.direccion));\n  if (a.tipo === 'communication') return texto(a.canal) === 'WHATS_APP';\n  return false;\n}\nfunction juzgar(entrada) {\n  const e = entrada || {}, c = e.ciclo || {}, n = e.negocioCiclo || {};\n  const seq = Number(texto(c.seq));\n  const salida = (veredicto, motivo) => ({ veredicto, motivo, seq });\n  const seqAviso = Number(texto((e.aviso || {}).seq));\n  if (seqAviso !== seq) return salida(null, 'seq ' + seqAviso + ' no es el vigente (' + seq + ')');\n  const dueno = texto(c.ownerId);\n  if (!dueno) return salida(null, 'ciclo sin sla_ciclo_owner_id');\n  const ahora = Number(e.ahora), desde = aMs(c.ancla), hasta = aMs(c.vencimiento);\n  if (!hasta || ahora < hasta) return salida(null, 'el ciclo todavía no venció');\n  const par = e.parametros || {};\n  const lt = JC.listasDelTrial(par, LISTAS_JUEZ);\n  if (lt.problemas.length) return salida(null, 'configuración inválida: ' + lt.problemas.join('; '));\n  const cuenta = (a) => esGestionValida(a) && texto(a.ownerId) === dueno && aMs(a.fecha) >= desde && aMs(a.fecha) <= hasta;\n  if ((e.actividadesNegocio || []).some(cuenta)) return salida('cumplido', 'gestión del dueño en el negocio');\n  const otroNegocio = (e.parametros || {}).contarGestionDeOtroNegocio === true;\n  const delCiclo = (a) => { const ns = (a.negocios || []).map(String); return ns.length === 0 || ns.includes(texto(c.negocioId)) || otroNegocio; };\n  if ((e.actividadesContacto || []).some(a => cuenta(a) && delCiclo(a))) return salida('cumplido', 'gestión del dueño en el contacto');\n  if (JC.fueraDelTrial(n.dealstage, lt.listas)) return salida('cumplido', JC.motivoFueraDelTrial(n.dealstage));\n  if (JC.saleDeGestion(n.dealstage, lt.listas)) return salida('cumplido', 'el negocio salió de gestión');\n  if (texto(n.dealstage) !== '' && lt.listas.ETAPAS_INSCRITO.includes(texto(n.dealstage))) return salida('cumplido', 'el negocio llegó a Inscrito');\n  const areaCiclo = texto(c.area);\n  const matricula = areaCiclo !== '' && (e.negociosContacto || []).some(d => d.ganado === true && texto(d.id) !== texto(c.negocioId)\n    && JT.mismaArea(JT.areaDelNegocio(d), areaCiclo) && aMs(d.closedate) && desde - aMs(d.closedate) >= 0\n    && desde - aMs(d.closedate) <= DIAS_EXCLUSION_MATRICULA * DIA_MS);\n  if (matricula) return salida('cumplido', 'exclusión: matrícula de la misma área en los 30 días previos');\n  return salida('incumplido', 'sin gestión del dueño del ciclo');\n}\nfunction respaldoSinJuez(entrada) {\n  const e = entrada || {}, d = e.negocio || {}, par = e.parametros || {};\n  const ancla = aMs(e.ancla), g = aMs(d.gestion_comercial_valida_fecha), notas = aMs(d.notes_last_updated);\n  const lt = JC.listasDelTrial(par, LISTAS_JUEZ);\n  if (lt.problemas.length) return { veredicto: null, motivo: 'respaldo: configuración inválida: ' + lt.problemas.join('; ') };\n  if (JC.fueraDelTrial(d.dealstage, lt.listas)) return { veredicto: 'cumplido', motivo: 'respaldo: ' + JC.motivoFueraDelTrial(d.dealstage) };\n  if (texto(d.dealstage) !== '' && lt.listas.ETAPAS_INSCRITO.includes(texto(d.dealstage)))\n    return { veredicto: 'cumplido', motivo: 'respaldo: el negocio llegó a Inscrito' };\n  if (e.reglaNeg01 === true) {\n    if (g && g > ancla) return { veredicto: 'cumplido', motivo: 'respaldo NEG-01: gestión válida en el ciclo' };\n    if (g && g < ancla) return { veredicto: 'incumplido', motivo: 'respaldo NEG-01: gestión válida anterior al ancla' };\n    if (!notas || notas < ancla) return { veredicto: 'incumplido', motivo: 'respaldo NEG-01: sin notas en el ciclo' };\n    return { veredicto: 'cumplido', motivo: 'respaldo NEG-01: notas en el ciclo' };\n  }\n  if (!g) return { veredicto: 'incumplido', motivo: 'respaldo: negocio sin gestión válida' };\n  if (g < ancla) return { veredicto: 'incumplido', motivo: 'respaldo: gestión válida anterior al ancla' };\n  if (!notas) return { veredicto: 'incumplido', motivo: 'respaldo: negocio sin notas' };\n  if (notas < ancla) return { veredicto: 'incumplido', motivo: 'respaldo: notas anteriores al ancla' };\n  return { veredicto: 'cumplido', motivo: 'respaldo: gestión y notas en el ciclo' };\n}\nfunction esSecuencia(a) {\n  return !!a && a.tipo === 'email' && texto(a.secuenciaId) !== '';\n}\nfunction quitarSecuencias(acts) {\n  const todas = acts || [];\n  const utiles = todas.filter(a => !esSecuencia(a));\n  return { utiles, descartadas: todas.length - utiles.length };\n}\nfunction escriturasVeredicto(entrada) {\n  const e = entrada || {}, conf = e.conf || {};\n  const v = texto(e.veredicto);\n  if (v !== 'cumplido' && v !== 'incumplido') return { error: 'sin veredicto: no se escribe nada' };\n  const k11 = texto(e.origen) === 'k11';\n  const paso1 = { sla_resultado_verificacion: v, sla_verificacion_fecha: e.ahoraIso,\n                  sla_ciclo_estado: v === 'cumplido' ? 'cerrado' : 'reasignando' };\n  let paso2 = null, alerta = '';\n  if (k11 && v === 'cumplido') {\n    const etapa = texto(conf.ETAPA_TICKET_CERRADO) || (texto(conf.PERFIL) === 'qa' ? '' : ETAPA_CERRADA_PROD);\n    if (etapa) paso1.hs_pipeline_stage = etapa;\n    else alerta = 'falta ETAPA_TICKET_CERRADO (QA)';\n  }\n  if (k11 && v === 'incumplido') {\n    paso1.fecha_del_ultimo_incumplimiento_del_sla = e.ahoraIso;\n    paso1.sla_ciclo_motivo_rotacion = 'false';\n    paso2 = { sla_ciclo_motivo_rotacion: 'true' };\n    alerta = 'rotacion_por_red_k11';\n  }\n  return { paso1, paso2, alerta };\n}\nconst CL_T12 = ['abierto', 'en_plazo', 'error_plazo', 'vencido'];\nconst CL_ETAPA_CERRADA_PROD = '1224888193';\nconst CL_PIPE_TICKETS_PROD = '827192677';\nconst CL_CIERRA_C37 = ['gestión del dueño en el negocio', 'gestión del dueño en el contacto'];\nconst CL_PROPS_NEGOCIO = ['pipeline', 'dealstage', 'gestion_comercial_valida_fecha', 'hubspot_owner_id', 'closedate', 'hs_deal_stage_probability', 'es_caso_de_prueba'];\nconst CL_PROPS_TICKET = ['sla_ciclo_seq', 'sla_ciclo_estado', 'sla_ciclo_owner_id', 'sla_ciclo_ancla', 'sla_ciclo_vencimiento', 'sla_ciclo_area',\n  'sla_ciclo_generacion', 'sla_resultado_verificacion', 'hs_pipeline', 'es_caso_de_prueba'];\nconst CL_PROPS_NEGOCIO_CONTACTO = ['pipeline', 'dealstage', 'closedate', 'hs_deal_stage_probability', 'hubspot_owner_id',\n  'equipos_por_nivel_de_estudios', 'equipos_por_nivel_de_estudios__udn_udep_'];\nconst CL_TOPE_BATCH = 100;\nfunction clTxt(v) { return (v === null || v === undefined) ? '' : String(v).trim(); }\nfunction clVal(v) { return (v && typeof v === 'object' && 'value' in v) ? v.value : v; }\nfunction clTrozar(xs, n) { const out = []; for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n)); return out; }\nfunction clMs(v) { const s = clTxt(v); if (!s) return 0; if (/^\\d+$/.test(s)) return Number(s); const t = Date.parse(s); return Number.isFinite(t) ? t : 0; }\nfunction normalizarAviso(j) {\n  const b = (j && j.body) || {}, q = (j && j.query) || {}, p = b.properties || {};\n  const t = (v) => (v === null || v === undefined) ? '' : String(clVal(v)).trim();\n  const dealId = [b.dealId, q.dealId, p.hs_object_id, b.objectId].map(t).find((s) => /^\\d+$/.test(s)) || '';\n  const ev = t(b.evento !== undefined ? b.evento : q.evento);\n  const evento = ['salida_gestion', 'gestion'].includes(ev) ? ev : '';\n  const filaCfg = /^\\d+$/.test(t(b.filaCfg)) ? t(b.filaCfg) : '';\n  const origen = filaCfg ? 'vigia' : (evento === 'gestion' ? 'gestion' : (evento === 'salida_gestion' ? 'salida' : 'otro'));\n  return { dealId, evento, filaCfg, origen };\n}\nfunction fusionarAvisos(avisos) {\n  const orden = { gestion: 0, '': 1, salida_gestion: 2 };\n  const por = new Map(), out = [];\n  for (const a of avisos || []) {\n    const d = clTxt(a.dealId);\n    if (!d) { out.push({ dealId: '', evento: clTxt(a.evento), filas: [String(a.filaId)], filaCfgs: a.filaCfg ? [String(a.filaCfg)] : [], recibidoEnMs: Number(a.recibidoEnMs) || 0 }); continue; }\n    let x = por.get(d);\n    if (!x) { x = { dealId: d, evento: clTxt(a.evento), filas: [], filaCfgs: [], recibidoEnMs: 0 }; por.set(d, x); out.push(x); }\n    if ((orden[clTxt(a.evento)] ?? 1) < (orden[x.evento] ?? 1)) x.evento = clTxt(a.evento);\n    x.filas.push(String(a.filaId));\n    if (a.filaCfg) x.filaCfgs.push(String(a.filaCfg));\n    x.recibidoEnMs = Math.max(x.recibidoEnMs, Number(a.recibidoEnMs) || 0);\n  }\n  return out;\n}\nfunction filtrarPorRelectura(escrituras, releidos) {\n  const rel = releidos || {};\n  return (escrituras || []).filter(e => { const p = rel[String(e.id)];\n    return !!p && Number(p.sla_ciclo_seq) === Number(e.seq) && CL_T12.includes(String(p.sla_ciclo_estado || '')); });\n}\nfunction clPedido(key, url, body, extra) { return { key, method: 'POST', url, body, ...(extra || {}) }; }\nfunction pedidosLecturaBase(dealIds) {\n  const ids = [...new Set((dealIds || []).map(String).filter(x => /^\\d+$/.test(x)))];\n  const out = [];\n  for (const t of clTrozar(ids, CL_TOPE_BATCH)) {\n    out.push(clPedido('negocios', '/crm/v3/objects/deals/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_NEGOCIO }));\n    out.push(clPedido('negocio_tickets', '/crm/v4/associations/deals/tickets/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  return out;\n}\nfunction ticketsDelLote(lec) {\n  const ids = new Set();\n  for (const xs of Object.values(lec.dealTickets || {})) for (const x of xs)\n    if ((x.associationTypes || []).some(y => String(y.category) === 'USER_DEFINED' && Number(y.typeId) === 197)) ids.add(String(x.toObjectId));\n  return [...ids];\n}\nfunction pedidosTickets(ticketIds) {\n  const out = [];\n  for (const t of clTrozar([...new Set(ticketIds || [])], CL_TOPE_BATCH)) {\n    out.push(clPedido('tickets', '/crm/v3/objects/tickets/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_TICKET }));\n    out.push(clPedido('ticket_contactos', '/crm/v4/associations/tickets/contacts/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  return out;\n}\nfunction clBusquedas(campo, ids, desde, hasta) {\n  const lado = { propertyName: campo, operator: 'IN', values: ids };\n  const V = [{ propertyName: 'hs_timestamp', operator: 'GTE', value: String(desde) }, { propertyName: 'hs_timestamp', operator: 'LTE', value: String(hasta) }];\n  return [\n    clPedido('call:' + campo, '/crm/v3/objects/calls/search', { filterGroups: [{ filters: [lado, ...V] }], properties: ['hs_timestamp', 'hubspot_owner_id'], limit: 200 }, { ids }),\n    clPedido('email:' + campo, '/crm/v3/objects/emails/search', { filterGroups: [\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'EMAIL' },\n        { propertyName: 'hs_email_status', operator: 'IN', values: ['SENT', 'BOUNCED', 'SENDING', 'SCHEDULED', 'FAILED'] },\n        { propertyName: 'hs_sequence_id', operator: 'NOT_HAS_PROPERTY' }] },\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'EMAIL' },\n        { propertyName: 'hs_email_status', operator: 'NOT_HAS_PROPERTY' }, { propertyName: 'hs_sequence_id', operator: 'NOT_HAS_PROPERTY' }] },\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'INCOMING_EMAIL' }] } ],\n      properties: ['hs_timestamp', 'hubspot_owner_id', 'hs_email_direction', 'hs_email_status', 'hs_sequence_id'], limit: 200 }, { ids }),\n    clPedido('communication:' + campo, '/crm/v3/objects/communications/search', { filterGroups: [{ filters: [lado, ...V,\n      { propertyName: 'hs_communication_channel_type', operator: 'EQ', value: 'WHATS_APP' }] }],\n      properties: ['hs_timestamp', 'hubspot_owner_id', 'hs_communication_channel_type'], limit: 200 }, { ids }),\n  ];\n}\nfunction pedidosBusqueda(ciclos, hastaMs, trozo) {\n  const n = Number(trozo) || 10;\n  const desdeDe = (m) => { const xs = [...m.entries()].sort((a, b) => a[1] - b[1]); return xs; };\n  const deals = new Map(), conts = new Map();\n  for (const c of ciclos || []) {\n    const a = Number(c.anclaMs) || 0;\n    const solo = c.soloNegocio !== undefined ? !!c.soloNegocio : (c.contactos || []).length > 1;\n    deals.set(String(c.dealId), Math.min(deals.has(String(c.dealId)) ? deals.get(String(c.dealId)) : Infinity, a));\n    if (!solo) for (const k of c.contactos || []) conts.set(String(k), Math.min(conts.has(String(k)) ? conts.get(String(k)) : Infinity, a));\n  }\n  const out = [];\n  for (const t of clTrozar(desdeDe(deals), n)) out.push(...clBusquedas('associations.deal', t.map(x => x[0]), t[0][1], hastaMs));\n  const cs = desdeDe(conts);\n  for (const t of clTrozar(cs, n)) out.push(...clBusquedas('associations.contact', t.map(x => x[0]), t[0][1], hastaMs));\n  for (const t of clTrozar(cs.map(x => x[0]), CL_TOPE_BATCH))\n    out.push(clPedido('contacto_negocios', '/crm/v4/associations/contacts/deals/batch/read', { inputs: t.map(id => ({ id })) }));\n  return out;\n}\nfunction pedidosAtribucion(lec) {\n  const OBJ = { call: 'calls', email: 'emails', communication: 'communications' };\n  const out = [];\n  for (const tipo of Object.keys(OBJ)) {\n    const ids = Object.values(lec.actividades || {}).filter(a => a.tipo === tipo).map(a => a.id);\n    for (const para of ['deals', 'contacts']) for (const t of clTrozar(ids, CL_TOPE_BATCH))\n      out.push(clPedido('atr:' + tipo + ':' + para, '/crm/v4/associations/' + OBJ[tipo] + '/' + para + '/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  const otros = [...new Set([].concat(...Object.values(lec.contactoNegocios || {})))];\n  for (const t of clTrozar(otros, CL_TOPE_BATCH))\n    out.push(clPedido('negocios_contacto', '/crm/v3/objects/deals/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_NEGOCIO_CONTACTO }));\n  return out;\n}\nfunction pedidosRelectura(escrituras) {\n  return clTrozar([...new Set((escrituras || []).map(e => String(e.id)))], CL_TOPE_BATCH)\n    .map(t => clPedido('releer', '/crm/v3/objects/tickets/batch/read', { inputs: t.map(id => ({ id })), properties: ['sla_ciclo_seq', 'sla_ciclo_estado'] }));\n}\nfunction lecturasVacias(config) {\n  return { config: config || {}, negocios: {}, dealTickets: {}, tickets: {}, ticketContactos: {}, actividades: {}, atrDeals: {}, atrContacts: {},\n    contactoNegocios: {}, negociosContacto: {}, clavesVigentes: [], fallas: { base: false, gestion: false }, desbordeDeals: [], desbordeContactos: [],\n    llamadas: 0, llamadasFallidas: 0, detalleFallas: [] };\n}\nconst CL_ETAPA_BASE = ['negocios', 'negocio_tickets', 'tickets'];\nfunction acumularRespuestas(lec, pedidos, respuestas) {\n  (pedidos || []).forEach((p, i) => {\n    const r = (respuestas || [])[i] || {};\n    if (p.key === 'nada') return;\n    lec.llamadas++;\n    if (!Array.isArray(r.results)) {\n      lec.llamadasFallidas++;\n      const msg = String((r.error && (r.error.message || r.error.description)) || r.message || 'sin results').slice(0, 160);\n      lec.detalleFallas.push(p.key + ': ' + msg);\n      if (CL_ETAPA_BASE.includes(p.key)) lec.fallas.base = true;\n      else if (p.key === 'releer') lec.fallas.releer = true;\n      else lec.fallas.gestion = true;\n      return;\n    }\n    const k = p.key;\n    if (k === 'negocios') { for (const d of r.results) lec.negocios[String(d.id)] = { id: String(d.id), properties: d.properties || {} }; return; }\n    if (k === 'negocio_tickets') { for (const x of r.results) lec.dealTickets[String(x.from.id)] = x.to || []; return; }\n    if (k === 'tickets') { for (const t of r.results) lec.tickets[String(t.id)] = { id: String(t.id), ...(t.properties || {}) }; return; }\n    if (k === 'ticket_contactos') { for (const x of r.results) lec.ticketContactos[String(x.from.id)] = x.to || []; return; }\n    if (k === 'contacto_negocios') { for (const x of r.results) lec.contactoNegocios[String(x.from.id)] = (x.to || []).map(t => String(t.toObjectId)); return; }\n    if (k === 'negocios_contacto') { for (const d of r.results) lec.negociosContacto[String(d.id)] = { id: String(d.id), ...(d.properties || {}) }; return; }\n    if (k.startsWith('atr:')) { const [, tipo, para] = k.split(':');\n      for (const x of r.results) (para === 'deals' ? lec.atrDeals : lec.atrContacts)[tipo + ':' + x.from.id] = (x.to || []).map(t => String(t.toObjectId)); return; }\n    if (k === 'releer') { lec.releidos = lec.releidos || {}; for (const t of r.results) lec.releidos[String(t.id)] = t.properties || {}; return; }\n    const [tipo, campo] = k.split(':');\n    if (Number(r.total || 0) > r.results.length) {\n      if (campo === 'associations.deal') lec.desbordeDeals.push(...(p.ids || [])); else lec.desbordeContactos.push(...(p.ids || []));\n    }\n    for (const a of r.results) {\n      const q = a.properties || {};\n      lec.actividades[tipo + ':' + a.id] = { id: String(a.id), tipo, direccion: q.hs_email_direction || '', canal: q.hs_communication_channel_type || '',\n        secuenciaId: q.hs_sequence_id || '', ownerId: q.hubspot_owner_id || '', fecha: q.hs_timestamp || '' };\n    }\n  });\n  return lec;\n}\nfunction itemsDeEtapa(pedidos, estado) {\n  if (!pedidos || !pedidos.length) return [{ json: { key: 'nada', estado } }];\n  return pedidos.map((x, i) => ({ json: { ...x, i, estado: i === 0 ? estado : undefined } }));\n}\nfunction respuestasDe(nodo) {\n  try { return $(nodo).isExecuted ? $(nodo).all().map(i => i.json || {}) : []; } catch (e) { return []; }\n}\nfunction clActividadesUtiles(lec) {\n  if (lec.__utiles) return lec.__utiles;\n  const atrD = lec.atrDeals || {}, atrC = lec.atrContacts || {};\n  const limpias = quitarSecuencias(Object.entries(lec.actividades || {}).map(([k, x]) => ({ ...x, negocios: atrD[k] || [], contactos: atrC[k] || [] })));\n  Object.defineProperty(lec, '__utiles', { value: limpias, enumerable: false, configurable: true });\n  return limpias;\n}\nfunction decidirNegocio(av, lec, ahoraMs, opciones) {\n  const prep = !!(opciones && opciones.preparar);\n  const conf = lec.config || {};\n  const fallas = lec.fallas || {};\n  const base = { dealId: av.dealId, filas: av.filas || [], filaCfgs: av.filaCfgs || [], evento: '', camino: 'ignorar', claveTabla: 'd:-', cierres: [] };\n  const fin = (disposicion, extra) => ({ ...base, disposicion, ...extra });\n  const ignorar = (motivo) => fin('hecho', { motivo });\n  if (!av.dealId) return ignorar('aviso sin dealId');\n  if (fallas.base) return fin('reintentar', { motivo: 'falló la lectura de negocios o tickets en HubSpot: vuelve a la cola' });\n  const d = (lec.negocios || {})[av.dealId];\n  if (!d || !d.id) return ignorar('no pude leer el negocio ' + av.dealId);\n  const ticketIds = [...new Set(((lec.dealTickets || {})[av.dealId] || []).filter(x => (x.associationTypes || [])\n    .some(y => String(y.category) === 'USER_DEFINED' && Number(y.typeId) === 197)).map(x => String(x.toObjectId)))];\n  if (!ticketIds.length) return ignorar('el negocio no tiene tickets «Ciclo SLA» (197)');\n  const dp = d.properties || {};\n  const listasZ = listasDelTrial(conf);\n  const PIPE_T = conf.PIPELINE_TICKETS || CL_PIPE_TICKETS_PROD;\n  const marcadoN = clTxt(dp.es_caso_de_prueba) === 'true';\n  if (conf.PERFIL === 'qa' && !marcadoN) return ignorar('negocio sin es_caso_de_prueba = true: no es del anillo QA (A-02)');\n  if (conf.PERFIL !== 'qa' && marcadoN) return ignorar('negocio sintético (es_caso_de_prueba = true): no es de PROD (A-02)');\n  if (listasZ.problemas.length) return fin('config', { camino: 'config',\n    motivo: 'configuración inválida en «SLA-N configuración» (' + listasZ.problemas.join('; ') + ')',\n    claveTabla: 'cfg:' + av.dealId + ':' + (av.evento || 'sin_evento') + ':' + av.recibidoEnMs });\n  const tks = ticketIds.map(id => (lec.tickets || {})[id]).filter(Boolean)\n    .filter(t => (conf.PERFIL === 'qa') === (clTxt(t.es_caso_de_prueba) === 'true'));\n  const etapa = clTxt(dp.dealstage), gestion = clTxt(dp.gestion_comercial_valida_fecha);\n  let evento;\n  if (saleDeGestion(etapa, listasZ.listas)) evento = 'salida_gestion';\n  else if (av.evento === 'gestion' || (av.evento === '' && gestion)) evento = 'gestion';\n  else return ignorar(av.evento === 'salida_gestion' ? 'el negocio volvió a gestión (etapa vigente ' + etapa + ')' : 'aviso sin evento reconocible');\n  const s2 = listasZ.listas.ETAPAS_S2;\n  if (evento === 'salida_gestion' && conf.CERRAR_POR_MATRICULADO_O_DESCARTADO === 'false' && s2.includes(etapa)) return ignorar('C47 apagado por parámetro');\n  if (evento === 'gestion' && !gestion) return ignorar('gestion_comercial_valida_fecha vacía');\n  const ciclos = tks.filter(t => ['negocio_crear', 'negocio_existente'].includes(clTxt(t.sla_ciclo_generacion)) && clTxt(t.hs_pipeline) === PIPE_T\n    && CL_T12.includes(clTxt(t.sla_ciclo_estado)) && /^\\d+$/.test(clTxt(t.sla_ciclo_seq)));\n  if (!ciclos.length) return ignorar('ningún ticket del negocio tiene un ciclo que cerrar');\n  const claveTabla = 'd:' + av.dealId + ':' + evento + ':' + (evento === 'salida_gestion' ? etapa : gestion);\n  const sigue = { evento, camino: evento === 'salida_gestion' ? 'salida' : 'gestion', claveTabla };\n  if ((lec.clavesVigentes || []).includes(claveTabla)) return fin('hecho', { ...sigue, camino: 'ignorar', motivo: 'aviso repetido ' + claveTabla });\n  const etapaCerrada = conf.ETAPA_TICKET_CERRADO || (conf.PERFIL === 'qa' ? '' : CL_ETAPA_CERRADA_PROD);\n  const ahoraIso = new Date(ahoraMs).toISOString();\n  const conEtapa = (props) => etapaCerrada === '' ? props : { ...props, hs_pipeline_stage: etapaCerrada };\n  if (evento === 'salida_gestion') {\n    if (prep) return fin('hecho', { ...sigue, preparar: { ciclos: [] } });\n    const cierres = [], motivosCierre = [];\n    for (const t of ciclos) {\n      const r = cerrarPorNegocio({ ticket: { id: t.id, sla_ciclo_seq: t.sla_ciclo_seq, sla_ciclo_estado: t.sla_ciclo_estado },\n        negocio: { id: String(d.id), dealstage: etapa },\n        parametros: { etapasGestion: conf.ETAPAS_GESTION, etapasInscrito: conf.ETAPAS_INSCRITO, etapasSalida: conf.ETAPAS_SALIDA, etapasS2: conf.ETAPAS_S2 } });\n      if (r && r.escrituras && r.motivo && !motivosCierre.includes(r.motivo)) motivosCierre.push(r.motivo);\n      if (r && r.escrituras) cierres.push({ id: r.ticketId, seq: r.seq, properties: conEtapa({ ...r.escrituras.ticket, sla_verificacion_fecha: ahoraIso }) });\n    }\n    return fin('hecho', { ...sigue, cierres, faltaEtapa: etapaCerrada === '',\n      motivo: cierres.length ? (motivosCierre.join('; ') || 'el negocio salió de gestión') : 'cerrarPorNegocio no cerró ninguno' });\n  }\n  if (fallas.gestion) return fin('reintentar', { ...sigue, motivo: 'falló una lectura de actividad en HubSpot: vuelve a la cola' });\n  const fuera = [], ciclosG = [];\n  for (const t of ciclos) {\n    if (!CL_T12.includes(String(t.sla_ciclo_estado || ''))) { fuera.push({ id: t.id, motivo: 'estado ' + t.sla_ciclo_estado }); continue; }\n    if (!clMs(t.sla_ciclo_ancla)) { fuera.push({ id: t.id, motivo: 'ticket sin ancla' }); continue; }\n    const cs = ((lec.ticketContactos || {})[String(t.id)] || []).filter(x => (x.associationTypes || [])\n      .some(y => y.category === 'HUBSPOT_DEFINED' && Number(y.typeId) === 16)).map(x => String(x.toObjectId));\n    if (!cs.length) { fuera.push({ id: t.id, motivo: 'el ticket no tiene contacto por la 16' }); continue; }\n    ciclosG.push({ t, contactId: cs.length === 1 ? cs[0] : '', contactos: cs, soloNegocio: cs.length > 1 });\n  }\n  if (prep) return fin('hecho', { ...sigue, preparar: { ciclos: ciclosG.map(c => ({ dealId: av.dealId, ticketId: String(c.t.id),\n    contactos: c.soloNegocio ? [] : [c.contactId], soloNegocio: c.soloNegocio, anclaMs: clMs(c.t.sla_ciclo_ancla) })) } });\n  const desDeals = lec.desbordeDeals || [], desCont = lec.desbordeContactos || [];\n  const desborde = ciclosG.length > 0 && (desDeals.includes(av.dealId) || ciclosG.some(c => !c.soloNegocio && desCont.includes(c.contactId)));\n  const actsUtiles = clActividadesUtiles(lec).utiles;\n  const cierres = [], motivos = [];\n  for (const c of ciclosG) {\n    const t = c.t;\n    const negociosContacto = c.soloNegocio ? [] : ((lec.contactoNegocios || {})[c.contactId] || []).map(id => (lec.negociosContacto || {})[id]).filter(Boolean)\n      .map(n => ({ id: n.id, ganado: Number(n.hs_deal_stage_probability) === 1, closedate: n.closedate || '',\n        area: n.equipos_por_nivel_de_estudios || '', areaUdn: n.equipos_por_nivel_de_estudios__udn_udep_ || '' }));\n    const entrada = {\n      ahora: ahoraMs,\n      aviso: { seq: Number(t.sla_ciclo_seq) },\n      ciclo: { seq: Number(t.sla_ciclo_seq), ownerId: clTxt(t.sla_ciclo_owner_id), ancla: t.sla_ciclo_ancla, vencimiento: ahoraIso,\n        area: clTxt(t.sla_ciclo_area), negocioId: String(d.id) },\n      negocioCiclo: { id: String(d.id), dealstage: etapa, ganado: Number(dp.hs_deal_stage_probability) === 1, closedate: clTxt(dp.closedate) },\n      actividadesNegocio: actsUtiles.filter(x => x.negocios.includes(String(d.id))),\n      actividadesContacto: c.soloNegocio ? [] : actsUtiles.filter(x => x.contactos.includes(c.contactId)),\n      negociosContacto,\n      parametros: { contarGestionDeOtroNegocio: conf.CONTAR_GESTION_DE_OTRO_NEGOCIO === 'true',\n        etapasGestion: conf.ETAPAS_GESTION, etapasInscrito: conf.ETAPAS_INSCRITO, etapasSalida: conf.ETAPAS_SALIDA },\n    };\n    const r = desborde ? null : juzgar(entrada);\n    motivos.push({ id: t.id, motivo: r ? r.motivo : 'desborde' });\n    if (r && r.veredicto === 'cumplido' && CL_CIERRA_C37.includes(r.motivo))\n      cierres.push({ id: t.id, seq: Number(t.sla_ciclo_seq), properties: conEtapa({ sla_ciclo_estado: 'cerrado', sla_resultado_verificacion: 'cumplido', sla_verificacion_fecha: ahoraIso }) });\n  }\n  return fin('hecho', { ...sigue, cierres, motivos, fuera, faltaEtapa: etapaCerrada === '',\n    motivo: cierres.length ? 'gestión anticipada del dueño del ciclo (C37)' : 'sin cierre: ' + motivos.map(m => m.id + ' ' + m.motivo).join('; ') });\n}\nfunction decidirLote(avisos, lecturas, opciones) {\n  const ahoraMs = Number((opciones || {}).ahoraMs) || Date.now();\n  const lec = lecturas || {};\n  const porNegocio = fusionarAvisos(avisos).map(av => decidirNegocio(av, lec, ahoraMs));\n  const vistos = new Set(), escrituras = [];\n  for (const p of porNegocio) for (const c of p.cierres || []) {\n    if (vistos.has(String(c.id))) continue;\n    vistos.add(String(c.id));\n    escrituras.push({ id: String(c.id), seq: c.seq, dealId: p.dealId, properties: c.properties, motivo: p.motivo });\n  }\n  return { porNegocio, escrituras };\n}\nfunction ciclosParaBuscar(avisos, lecturas) {\n  const out = [];\n  for (const av of fusionarAvisos(avisos)) {\n    const r = decidirNegocio(av, lecturas || {}, Date.now(), { preparar: true });\n    if (r.preparar) out.push(...r.preparar.ciclos);\n  }\n  return out;\n}\n\n// ===== adaptador del nodo «JS - Acumular tickets y planificar búsquedas» =====\n// Solo los negocios que van por el camino de gestión (C37) necesitan actividad. Búsquedas agregadas: IN de 10 ids, ventana\n// [menor ancla del trozo, ahora], los mismos filtros que Z17 del Cerrador actual.\nconst P = $('JS - Acumular negocios y planificar tickets').all().map(i => i.json);\nconst est = P[0].estado;\nacumularRespuestas(est.lec, P, respuestasDe('HTTP - Leer tickets y contactos - HubSpot'));\nconst hasta = Date.now();\nconst ciclos = est.lec.fallas.base ? [] : ciclosParaBuscar(est.avisos, est.lec);\nest.hastaMs = hasta;\nest.ciclosBuscados = ciclos.length;\nreturn itemsDeEtapa(ciclos.length ? pedidosBusqueda(ciclos, hasta, 10) : [], est);\n"
+   }
+  },
+  {
+   "id": "89790dfd-43c8-4581-85cf-ef89ca38cfb1",
+   "name": "IF - Hay búsquedas",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    3360,
+    300
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "leftValue": "={{ $json.key }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEquals"
+       },
+       "rightValue": "nada"
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "6ee71d5e-94d4-4ee4-a507-c928525099f3",
+   "name": "HTTP - Buscar actividad agregada - HubSpot",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    3600,
+    200
+   ],
+   "parameters": {
+    "method": "={{ $json.method }}",
+    "url": "=https://api.hubapi.com{{ $json.url }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBearerAuth",
+    "sendBody": true,
+    "contentType": "json",
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body) }}",
+    "options": {
+     "timeout": 25000,
+     "batching": {
+      "batch": {
+       "batchSize": 1,
+       "batchInterval": 500
+      }
+     }
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 6000,
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "httpBearerAuth": {
+     "id": "kEJk9Qdme2RPyTsD",
+     "name": "UABLENDED Doc"
+    }
+   }
+  },
+  {
+   "id": "0aa9509a-3d05-4705-b0cf-e78ecd3f3a9d",
+   "name": "JS - Acumular actividad y planificar atribución",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    3840,
+    300
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// cerrador_core.js v2ec6a9ecb5a2 · solo PLANES (31f4b0e43a89): este nodo no decide. Fuente: cerrador_lotes/cerrador_core.js.\nconst CL_T12 = ['abierto', 'en_plazo', 'error_plazo', 'vencido'];\nconst CL_ETAPA_CERRADA_PROD = '1224888193';\nconst CL_PIPE_TICKETS_PROD = '827192677';\nconst CL_CIERRA_C37 = ['gestión del dueño en el negocio', 'gestión del dueño en el contacto'];\nconst CL_PROPS_NEGOCIO = ['pipeline', 'dealstage', 'gestion_comercial_valida_fecha', 'hubspot_owner_id', 'closedate', 'hs_deal_stage_probability', 'es_caso_de_prueba'];\nconst CL_PROPS_TICKET = ['sla_ciclo_seq', 'sla_ciclo_estado', 'sla_ciclo_owner_id', 'sla_ciclo_ancla', 'sla_ciclo_vencimiento', 'sla_ciclo_area',\n  'sla_ciclo_generacion', 'sla_resultado_verificacion', 'hs_pipeline', 'es_caso_de_prueba'];\nconst CL_PROPS_NEGOCIO_CONTACTO = ['pipeline', 'dealstage', 'closedate', 'hs_deal_stage_probability', 'hubspot_owner_id',\n  'equipos_por_nivel_de_estudios', 'equipos_por_nivel_de_estudios__udn_udep_'];\nconst CL_TOPE_BATCH = 100;\nfunction clTxt(v) { return (v === null || v === undefined) ? '' : String(v).trim(); }\nfunction clVal(v) { return (v && typeof v === 'object' && 'value' in v) ? v.value : v; }\nfunction clTrozar(xs, n) { const out = []; for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n)); return out; }\nfunction clMs(v) { const s = clTxt(v); if (!s) return 0; if (/^\\d+$/.test(s)) return Number(s); const t = Date.parse(s); return Number.isFinite(t) ? t : 0; }\nfunction normalizarAviso(j) {\n  const b = (j && j.body) || {}, q = (j && j.query) || {}, p = b.properties || {};\n  const t = (v) => (v === null || v === undefined) ? '' : String(clVal(v)).trim();\n  const dealId = [b.dealId, q.dealId, p.hs_object_id, b.objectId].map(t).find((s) => /^\\d+$/.test(s)) || '';\n  const ev = t(b.evento !== undefined ? b.evento : q.evento);\n  const evento = ['salida_gestion', 'gestion'].includes(ev) ? ev : '';\n  const filaCfg = /^\\d+$/.test(t(b.filaCfg)) ? t(b.filaCfg) : '';\n  const origen = filaCfg ? 'vigia' : (evento === 'gestion' ? 'gestion' : (evento === 'salida_gestion' ? 'salida' : 'otro'));\n  return { dealId, evento, filaCfg, origen };\n}\nfunction fusionarAvisos(avisos) {\n  const orden = { gestion: 0, '': 1, salida_gestion: 2 };\n  const por = new Map(), out = [];\n  for (const a of avisos || []) {\n    const d = clTxt(a.dealId);\n    if (!d) { out.push({ dealId: '', evento: clTxt(a.evento), filas: [String(a.filaId)], filaCfgs: a.filaCfg ? [String(a.filaCfg)] : [], recibidoEnMs: Number(a.recibidoEnMs) || 0 }); continue; }\n    let x = por.get(d);\n    if (!x) { x = { dealId: d, evento: clTxt(a.evento), filas: [], filaCfgs: [], recibidoEnMs: 0 }; por.set(d, x); out.push(x); }\n    if ((orden[clTxt(a.evento)] ?? 1) < (orden[x.evento] ?? 1)) x.evento = clTxt(a.evento);\n    x.filas.push(String(a.filaId));\n    if (a.filaCfg) x.filaCfgs.push(String(a.filaCfg));\n    x.recibidoEnMs = Math.max(x.recibidoEnMs, Number(a.recibidoEnMs) || 0);\n  }\n  return out;\n}\nfunction filtrarPorRelectura(escrituras, releidos) {\n  const rel = releidos || {};\n  return (escrituras || []).filter(e => { const p = rel[String(e.id)];\n    return !!p && Number(p.sla_ciclo_seq) === Number(e.seq) && CL_T12.includes(String(p.sla_ciclo_estado || '')); });\n}\nfunction clPedido(key, url, body, extra) { return { key, method: 'POST', url, body, ...(extra || {}) }; }\nfunction pedidosLecturaBase(dealIds) {\n  const ids = [...new Set((dealIds || []).map(String).filter(x => /^\\d+$/.test(x)))];\n  const out = [];\n  for (const t of clTrozar(ids, CL_TOPE_BATCH)) {\n    out.push(clPedido('negocios', '/crm/v3/objects/deals/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_NEGOCIO }));\n    out.push(clPedido('negocio_tickets', '/crm/v4/associations/deals/tickets/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  return out;\n}\nfunction ticketsDelLote(lec) {\n  const ids = new Set();\n  for (const xs of Object.values(lec.dealTickets || {})) for (const x of xs)\n    if ((x.associationTypes || []).some(y => String(y.category) === 'USER_DEFINED' && Number(y.typeId) === 197)) ids.add(String(x.toObjectId));\n  return [...ids];\n}\nfunction pedidosTickets(ticketIds) {\n  const out = [];\n  for (const t of clTrozar([...new Set(ticketIds || [])], CL_TOPE_BATCH)) {\n    out.push(clPedido('tickets', '/crm/v3/objects/tickets/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_TICKET }));\n    out.push(clPedido('ticket_contactos', '/crm/v4/associations/tickets/contacts/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  return out;\n}\nfunction clBusquedas(campo, ids, desde, hasta) {\n  const lado = { propertyName: campo, operator: 'IN', values: ids };\n  const V = [{ propertyName: 'hs_timestamp', operator: 'GTE', value: String(desde) }, { propertyName: 'hs_timestamp', operator: 'LTE', value: String(hasta) }];\n  return [\n    clPedido('call:' + campo, '/crm/v3/objects/calls/search', { filterGroups: [{ filters: [lado, ...V] }], properties: ['hs_timestamp', 'hubspot_owner_id'], limit: 200 }, { ids }),\n    clPedido('email:' + campo, '/crm/v3/objects/emails/search', { filterGroups: [\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'EMAIL' },\n        { propertyName: 'hs_email_status', operator: 'IN', values: ['SENT', 'BOUNCED', 'SENDING', 'SCHEDULED', 'FAILED'] },\n        { propertyName: 'hs_sequence_id', operator: 'NOT_HAS_PROPERTY' }] },\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'EMAIL' },\n        { propertyName: 'hs_email_status', operator: 'NOT_HAS_PROPERTY' }, { propertyName: 'hs_sequence_id', operator: 'NOT_HAS_PROPERTY' }] },\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'INCOMING_EMAIL' }] } ],\n      properties: ['hs_timestamp', 'hubspot_owner_id', 'hs_email_direction', 'hs_email_status', 'hs_sequence_id'], limit: 200 }, { ids }),\n    clPedido('communication:' + campo, '/crm/v3/objects/communications/search', { filterGroups: [{ filters: [lado, ...V,\n      { propertyName: 'hs_communication_channel_type', operator: 'EQ', value: 'WHATS_APP' }] }],\n      properties: ['hs_timestamp', 'hubspot_owner_id', 'hs_communication_channel_type'], limit: 200 }, { ids }),\n  ];\n}\nfunction pedidosBusqueda(ciclos, hastaMs, trozo) {\n  const n = Number(trozo) || 10;\n  const desdeDe = (m) => { const xs = [...m.entries()].sort((a, b) => a[1] - b[1]); return xs; };\n  const deals = new Map(), conts = new Map();\n  for (const c of ciclos || []) {\n    const a = Number(c.anclaMs) || 0;\n    const solo = c.soloNegocio !== undefined ? !!c.soloNegocio : (c.contactos || []).length > 1;\n    deals.set(String(c.dealId), Math.min(deals.has(String(c.dealId)) ? deals.get(String(c.dealId)) : Infinity, a));\n    if (!solo) for (const k of c.contactos || []) conts.set(String(k), Math.min(conts.has(String(k)) ? conts.get(String(k)) : Infinity, a));\n  }\n  const out = [];\n  for (const t of clTrozar(desdeDe(deals), n)) out.push(...clBusquedas('associations.deal', t.map(x => x[0]), t[0][1], hastaMs));\n  const cs = desdeDe(conts);\n  for (const t of clTrozar(cs, n)) out.push(...clBusquedas('associations.contact', t.map(x => x[0]), t[0][1], hastaMs));\n  for (const t of clTrozar(cs.map(x => x[0]), CL_TOPE_BATCH))\n    out.push(clPedido('contacto_negocios', '/crm/v4/associations/contacts/deals/batch/read', { inputs: t.map(id => ({ id })) }));\n  return out;\n}\nfunction pedidosAtribucion(lec) {\n  const OBJ = { call: 'calls', email: 'emails', communication: 'communications' };\n  const out = [];\n  for (const tipo of Object.keys(OBJ)) {\n    const ids = Object.values(lec.actividades || {}).filter(a => a.tipo === tipo).map(a => a.id);\n    for (const para of ['deals', 'contacts']) for (const t of clTrozar(ids, CL_TOPE_BATCH))\n      out.push(clPedido('atr:' + tipo + ':' + para, '/crm/v4/associations/' + OBJ[tipo] + '/' + para + '/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  const otros = [...new Set([].concat(...Object.values(lec.contactoNegocios || {})))];\n  for (const t of clTrozar(otros, CL_TOPE_BATCH))\n    out.push(clPedido('negocios_contacto', '/crm/v3/objects/deals/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_NEGOCIO_CONTACTO }));\n  return out;\n}\nfunction pedidosRelectura(escrituras) {\n  return clTrozar([...new Set((escrituras || []).map(e => String(e.id)))], CL_TOPE_BATCH)\n    .map(t => clPedido('releer', '/crm/v3/objects/tickets/batch/read', { inputs: t.map(id => ({ id })), properties: ['sla_ciclo_seq', 'sla_ciclo_estado'] }));\n}\nfunction lecturasVacias(config) {\n  return { config: config || {}, negocios: {}, dealTickets: {}, tickets: {}, ticketContactos: {}, actividades: {}, atrDeals: {}, atrContacts: {},\n    contactoNegocios: {}, negociosContacto: {}, clavesVigentes: [], fallas: { base: false, gestion: false }, desbordeDeals: [], desbordeContactos: [],\n    llamadas: 0, llamadasFallidas: 0, detalleFallas: [] };\n}\nconst CL_ETAPA_BASE = ['negocios', 'negocio_tickets', 'tickets'];\nfunction acumularRespuestas(lec, pedidos, respuestas) {\n  (pedidos || []).forEach((p, i) => {\n    const r = (respuestas || [])[i] || {};\n    if (p.key === 'nada') return;\n    lec.llamadas++;\n    if (!Array.isArray(r.results)) {\n      lec.llamadasFallidas++;\n      const msg = String((r.error && (r.error.message || r.error.description)) || r.message || 'sin results').slice(0, 160);\n      lec.detalleFallas.push(p.key + ': ' + msg);\n      if (CL_ETAPA_BASE.includes(p.key)) lec.fallas.base = true;\n      else if (p.key === 'releer') lec.fallas.releer = true;\n      else lec.fallas.gestion = true;\n      return;\n    }\n    const k = p.key;\n    if (k === 'negocios') { for (const d of r.results) lec.negocios[String(d.id)] = { id: String(d.id), properties: d.properties || {} }; return; }\n    if (k === 'negocio_tickets') { for (const x of r.results) lec.dealTickets[String(x.from.id)] = x.to || []; return; }\n    if (k === 'tickets') { for (const t of r.results) lec.tickets[String(t.id)] = { id: String(t.id), ...(t.properties || {}) }; return; }\n    if (k === 'ticket_contactos') { for (const x of r.results) lec.ticketContactos[String(x.from.id)] = x.to || []; return; }\n    if (k === 'contacto_negocios') { for (const x of r.results) lec.contactoNegocios[String(x.from.id)] = (x.to || []).map(t => String(t.toObjectId)); return; }\n    if (k === 'negocios_contacto') { for (const d of r.results) lec.negociosContacto[String(d.id)] = { id: String(d.id), ...(d.properties || {}) }; return; }\n    if (k.startsWith('atr:')) { const [, tipo, para] = k.split(':');\n      for (const x of r.results) (para === 'deals' ? lec.atrDeals : lec.atrContacts)[tipo + ':' + x.from.id] = (x.to || []).map(t => String(t.toObjectId)); return; }\n    if (k === 'releer') { lec.releidos = lec.releidos || {}; for (const t of r.results) lec.releidos[String(t.id)] = t.properties || {}; return; }\n    const [tipo, campo] = k.split(':');\n    if (Number(r.total || 0) > r.results.length) {\n      if (campo === 'associations.deal') lec.desbordeDeals.push(...(p.ids || [])); else lec.desbordeContactos.push(...(p.ids || []));\n    }\n    for (const a of r.results) {\n      const q = a.properties || {};\n      lec.actividades[tipo + ':' + a.id] = { id: String(a.id), tipo, direccion: q.hs_email_direction || '', canal: q.hs_communication_channel_type || '',\n        secuenciaId: q.hs_sequence_id || '', ownerId: q.hubspot_owner_id || '', fecha: q.hs_timestamp || '' };\n    }\n  });\n  return lec;\n}\nfunction itemsDeEtapa(pedidos, estado) {\n  if (!pedidos || !pedidos.length) return [{ json: { key: 'nada', estado } }];\n  return pedidos.map((x, i) => ({ json: { ...x, i, estado: i === 0 ? estado : undefined } }));\n}\nfunction respuestasDe(nodo) {\n  try { return $(nodo).isExecuted ? $(nodo).all().map(i => i.json || {}) : []; } catch (e) { return []; }\n}\n\n// ===== adaptador del nodo «JS - Acumular actividad y planificar atribución» =====\nconst P = $('JS - Acumular tickets y planificar búsquedas').all().map(i => i.json);\nconst est = P[0].estado;\nacumularRespuestas(est.lec, P, respuestasDe('HTTP - Buscar actividad agregada - HubSpot'));\nreturn itemsDeEtapa(est.lec.fallas.gestion ? [] : pedidosAtribucion(est.lec), est);\n"
+   }
+  },
+  {
+   "id": "21938b33-64bf-498a-9bcc-090ce07bdb5a",
+   "name": "IF - Hay atribución que leer",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    4080,
+    300
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "leftValue": "={{ $json.key }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEquals"
+       },
+       "rightValue": "nada"
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "f0fbfcdf-6f7e-40ef-82b7-f61cb058903f",
+   "name": "HTTP - Leer atribución y negocios del contacto - HubSpot",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    4320,
+    200
+   ],
+   "parameters": {
+    "method": "={{ $json.method }}",
+    "url": "=https://api.hubapi.com{{ $json.url }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBearerAuth",
+    "sendBody": true,
+    "contentType": "json",
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body) }}",
+    "options": {
+     "timeout": 25000,
+     "batching": {
+      "batch": {
+       "batchSize": 1,
+       "batchInterval": 400
+      }
+     }
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "httpBearerAuth": {
+     "id": "kEJk9Qdme2RPyTsD",
+     "name": "UABLENDED Doc"
+    }
+   }
+  },
+  {
+   "id": "69cb763c-7fa0-4baf-9e93-8605e1e9ab1b",
+   "name": "JS - Decidir cierres del lote",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    4560,
+    300
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// cerrador_core.js v2ec6a9ecb5a2 (n8n, sin comentarios, 260134d3a6f8). Fuente: cerrador_lotes/cerrador_core.js. No editar aquí.\nconst TRIAL_AREAS_CICLO = { 'equipo icom': 'Equipo ICOM', 'equipo negocio': 'Equipo ICOM', 'equipo salud': 'Equipo Salud',\n  'equipo derecho y educacion': 'Equipo Derecho y Educaciòn', 'equipo magister y diplomados': 'Equipo Magister y Diplomados' };\nconst TRIAL_SUBEQUIPOS_PIURA = ['equipo peru', 'equipo ecuador', 'equipo diplomados'];\nconst TRIAL_AREAS_VALIDAS = ['Equipo Derecho y Educaciòn', 'Equipo ICOM', 'Equipo Salud', 'Equipo Magister y Diplomados', 'Equipo Piura'];\nfunction normalizarArea(s) {\n  const v = (s !== null && typeof s === 'object' && 'value' in s) ? s.value : s;\n  return String(v == null ? '' : v).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\\s+/g, ' ').trim();\n}\nfunction mapearAreaCiclo(area, areaUdn) {\n  const a = TRIAL_AREAS_CICLO[normalizarArea(area)];\n  if (a) return { areaCiclo: a };\n  if (TRIAL_SUBEQUIPOS_PIURA.includes(normalizarArea(areaUdn))) return { areaCiclo: 'Equipo Piura' };\n  return { areaCiclo: '' };\n}\nfunction areaDelNegocio(n) {\n  const d = n || {};\n  const area = d.area !== undefined ? d.area : d.equipos_por_nivel_de_estudios;\n  const udn = d.areaUdn !== undefined ? d.areaUdn : d.equipos_por_nivel_de_estudios__udn_udep_;\n  return mapearAreaCiclo(area, udn).areaCiclo;\n}\nfunction mismaArea(a, b) {\n  const x = normalizarArea(a), y = normalizarArea(b);\n  return x !== '' && x === y;\n}\nfunction areaEnLista(area, lista) {\n  return (Array.isArray(lista) ? lista : []).some(x => mismaArea(x, area));\n}\nfunction leerListaTrial(valor) {\n  let v = valor;\n  if (v !== null && typeof v === 'object' && !Array.isArray(v) && 'value' in v) v = v.value;\n  if (v === null || v === undefined || (typeof v === 'string' && v.trim() === '')) return { lista: [], problema: 'falta' };\n  if (typeof v === 'string') {\n    try { v = JSON.parse(v); } catch (e) { return { lista: [], problema: 'JSON roto' }; }\n  }\n  if (!Array.isArray(v)) return { lista: [], problema: 'no es una lista' };\n  const lista = v.map(x => String(x == null ? '' : x).trim());\n  if (lista.some(x => x === '')) return { lista: [], problema: 'valores vacíos' };\n  if (!lista.length) return { lista: [], problema: 'vacía' };\n  return { lista, problema: '' };\n}\nfunction revisarListasTrial(fuente, claves, opcionales) {\n  const f = fuente || {}, opc = opcionales || [];\n  const listas = {}, problemas = [];\n  for (const k of claves) {\n    const r = leerListaTrial(f[k]);\n    listas[k] = r.lista;\n    if (r.problema && !(opc.includes(k) && r.problema === 'vacía')) problemas.push(k + ': ' + r.problema);\n  }\n  if (claves.includes('AREAS_BLANCAS')) {\n    const malas = listas.AREAS_BLANCAS.filter(a => !areaEnLista(a, TRIAL_AREAS_VALIDAS));\n    if (malas.length) problemas.push('AREAS_BLANCAS: áreas desconocidas (' + malas.join(', ') + ')');\n  }\n  const hay = (k) => claves.includes(k) && listas[k].length > 0;\n  const fuera = (a, b) => listas[a].filter(x => !listas[b].includes(x));\n  if (hay('ETAPAS_INSCRITO') && hay('ETAPAS_GESTION') && fuera('ETAPAS_INSCRITO', 'ETAPAS_GESTION').length)\n    problemas.push('ETAPAS_INSCRITO: etapas que no están en ETAPAS_GESTION (' + fuera('ETAPAS_INSCRITO', 'ETAPAS_GESTION').join(', ') + ')');\n  if (hay('ETAPAS_S2') && hay('ETAPAS_SALIDA') && fuera('ETAPAS_S2', 'ETAPAS_SALIDA').length)\n    problemas.push('ETAPAS_S2: etapas que no están en ETAPAS_SALIDA (' + fuera('ETAPAS_S2', 'ETAPAS_SALIDA').join(', ') + ')');\n  if (hay('ETAPAS_GESTION') && hay('ETAPAS_SALIDA')) {\n    const ambas = listas.ETAPAS_GESTION.filter(x => listas.ETAPAS_SALIDA.includes(x));\n    if (ambas.length) problemas.push('ETAPAS_GESTION y ETAPAS_SALIDA comparten etapas (' + ambas.join(', ') + ')');\n  }\n  return { listas, problemas };\n}\nfunction fueraDeListasTrial(etapa, gestion, inscrito, salida) {\n  const e = String(etapa == null ? '' : etapa).trim();\n  if (!e) return false;\n  if (!(gestion || []).length || !(salida || []).length) return false;\n  return ![].concat(gestion || [], inscrito || [], salida || []).map(String).includes(e);\n}\nconst TRC = (typeof revisarListasTrial === 'function') ? { revisarListasTrial, fueraDeListasTrial } : require('./trial.js');\nconst CIERRA_DESDE = ['abierto', 'en_plazo', 'error_plazo', 'vencido'];\nconst TERMINALES = ['cerrado', 'sin_dueno'];\nconst txt = (v) => (v === null || v === undefined) ? '' : String(v).trim();\nconst LISTAS_CERRADOR = ['ETAPAS_GESTION', 'ETAPAS_INSCRITO', 'ETAPAS_SALIDA', 'ETAPAS_S2'];\nfunction listasDelTrial(par, claves) {\n  const p = par || {};\n  const fuente = { ETAPAS_GESTION: p.ETAPAS_GESTION !== undefined ? p.ETAPAS_GESTION : p.etapasGestion,\n    ETAPAS_INSCRITO: p.ETAPAS_INSCRITO !== undefined ? p.ETAPAS_INSCRITO : p.etapasInscrito,\n    ETAPAS_SALIDA: p.ETAPAS_SALIDA !== undefined ? p.ETAPAS_SALIDA : p.etapasSalida,\n    ETAPAS_S2: p.ETAPAS_S2 !== undefined ? p.ETAPAS_S2 : p.etapasS2 };\n  return TRC.revisarListasTrial(fuente, claves || LISTAS_CERRADOR);\n}\nfunction fueraDelTrial(dealstage, listas) {\n  const l = (listas && listas.listas) || listas || {};\n  return TRC.fueraDeListasTrial(dealstage, l.ETAPAS_GESTION, l.ETAPAS_INSCRITO, l.ETAPAS_SALIDA);\n}\nfunction motivoFueraDelTrial(dealstage) {\n  return 'fuera del trial (etapa no listada: ' + (txt(dealstage) || 'vacía') + ')';\n}\nfunction saleDeGestion(dealstage, listas) {\n  const l = (listas && listas.listas) || listas || {};\n  if (!(l.ETAPAS_GESTION || []).length || !(l.ETAPAS_SALIDA || []).length) return false;\n  return fueraDelTrial(dealstage, l) || (l.ETAPAS_SALIDA || []).map(txt).includes(txt(dealstage));\n}\nfunction cerrarPorNegocio(entrada) {\n  const t = (entrada && entrada.ticket) || {}, d = (entrada && entrada.negocio) || {};\n  const par = (entrada && entrada.parametros) || {};\n  const estado = txt(t.sla_ciclo_estado);\n  if (TERMINALES.includes(estado)) return { ignorar: 'el ciclo ya terminó (' + estado + ')' };\n  if (!CIERRA_DESDE.includes(estado)) return { ignorar: 'el ciclo no se cierra desde el estado ' + (estado || 'vacío') };\n  const lt = listasDelTrial(par);\n  if (lt.problemas.length) return { error: 'configuración inválida: ' + lt.problemas.join('; ') };\n  if (!saleDeGestion(d.dealstage, lt.listas)) return { ignorar: 'el negocio sigue en gestión' };\n  const cerrarS2 = !(par.cerrarPorMatriculadoODescartado === false || txt(par.cerrarPorMatriculadoODescartado) === 'false');\n  if (!cerrarS2 && lt.listas.ETAPAS_S2.includes(txt(d.dealstage))) return { ignorar: 'C47 apagado por parámetro' };\n  const motivo = fueraDelTrial(d.dealstage, lt.listas) ? motivoFueraDelTrial(d.dealstage) : 'el negocio salió de gestión';\n  return { ticketId: txt(t.id), seq: Number(txt(t.sla_ciclo_seq)), motivo,\n           escrituras: { ticket: { sla_ciclo_estado: 'cerrado', sla_resultado_verificacion: 'cumplido' } } };\n}\nconst JC = (typeof saleDeGestion === 'function') ? { saleDeGestion, fueraDelTrial, listasDelTrial, motivoFueraDelTrial }\n  : require('./cerrador.js');\nconst JT = (typeof areaDelNegocio === 'function') ? { areaDelNegocio, mismaArea } : require('./trial.js');\nconst DIA_MS = 24 * 60 * 60 * 1000;\nconst DIAS_EXCLUSION_MATRICULA = 30;\nconst DIRECCIONES_CORREO = ['EMAIL', 'INCOMING_EMAIL'];\nconst ETAPA_CERRADA_PROD = '1224888193';\nconst LISTAS_JUEZ = ['ETAPAS_GESTION', 'ETAPAS_INSCRITO', 'ETAPAS_SALIDA'];\nfunction aMs(v) {\n  if (v === null || v === undefined || String(v).trim() === '') return 0;\n  const s = String(v).trim();\n  if (/^\\d+$/.test(s)) return Number(s);\n  const t = Date.parse(s);\n  return Number.isFinite(t) ? t : 0;\n}\nfunction texto(v) { return v === null || v === undefined ? '' : String(v).trim(); }\nfunction esGestionValida(a) {\n  if (texto(a.ownerId) === '') return false;\n  if (a.tipo === 'call') return true;\n  if (a.tipo === 'email') return DIRECCIONES_CORREO.includes(texto(a.direccion));\n  if (a.tipo === 'communication') return texto(a.canal) === 'WHATS_APP';\n  return false;\n}\nfunction juzgar(entrada) {\n  const e = entrada || {}, c = e.ciclo || {}, n = e.negocioCiclo || {};\n  const seq = Number(texto(c.seq));\n  const salida = (veredicto, motivo) => ({ veredicto, motivo, seq });\n  const seqAviso = Number(texto((e.aviso || {}).seq));\n  if (seqAviso !== seq) return salida(null, 'seq ' + seqAviso + ' no es el vigente (' + seq + ')');\n  const dueno = texto(c.ownerId);\n  if (!dueno) return salida(null, 'ciclo sin sla_ciclo_owner_id');\n  const ahora = Number(e.ahora), desde = aMs(c.ancla), hasta = aMs(c.vencimiento);\n  if (!hasta || ahora < hasta) return salida(null, 'el ciclo todavía no venció');\n  const par = e.parametros || {};\n  const lt = JC.listasDelTrial(par, LISTAS_JUEZ);\n  if (lt.problemas.length) return salida(null, 'configuración inválida: ' + lt.problemas.join('; '));\n  const cuenta = (a) => esGestionValida(a) && texto(a.ownerId) === dueno && aMs(a.fecha) >= desde && aMs(a.fecha) <= hasta;\n  if ((e.actividadesNegocio || []).some(cuenta)) return salida('cumplido', 'gestión del dueño en el negocio');\n  const otroNegocio = (e.parametros || {}).contarGestionDeOtroNegocio === true;\n  const delCiclo = (a) => { const ns = (a.negocios || []).map(String); return ns.length === 0 || ns.includes(texto(c.negocioId)) || otroNegocio; };\n  if ((e.actividadesContacto || []).some(a => cuenta(a) && delCiclo(a))) return salida('cumplido', 'gestión del dueño en el contacto');\n  if (JC.fueraDelTrial(n.dealstage, lt.listas)) return salida('cumplido', JC.motivoFueraDelTrial(n.dealstage));\n  if (JC.saleDeGestion(n.dealstage, lt.listas)) return salida('cumplido', 'el negocio salió de gestión');\n  if (texto(n.dealstage) !== '' && lt.listas.ETAPAS_INSCRITO.includes(texto(n.dealstage))) return salida('cumplido', 'el negocio llegó a Inscrito');\n  const areaCiclo = texto(c.area);\n  const matricula = areaCiclo !== '' && (e.negociosContacto || []).some(d => d.ganado === true && texto(d.id) !== texto(c.negocioId)\n    && JT.mismaArea(JT.areaDelNegocio(d), areaCiclo) && aMs(d.closedate) && desde - aMs(d.closedate) >= 0\n    && desde - aMs(d.closedate) <= DIAS_EXCLUSION_MATRICULA * DIA_MS);\n  if (matricula) return salida('cumplido', 'exclusión: matrícula de la misma área en los 30 días previos');\n  return salida('incumplido', 'sin gestión del dueño del ciclo');\n}\nfunction respaldoSinJuez(entrada) {\n  const e = entrada || {}, d = e.negocio || {}, par = e.parametros || {};\n  const ancla = aMs(e.ancla), g = aMs(d.gestion_comercial_valida_fecha), notas = aMs(d.notes_last_updated);\n  const lt = JC.listasDelTrial(par, LISTAS_JUEZ);\n  if (lt.problemas.length) return { veredicto: null, motivo: 'respaldo: configuración inválida: ' + lt.problemas.join('; ') };\n  if (JC.fueraDelTrial(d.dealstage, lt.listas)) return { veredicto: 'cumplido', motivo: 'respaldo: ' + JC.motivoFueraDelTrial(d.dealstage) };\n  if (texto(d.dealstage) !== '' && lt.listas.ETAPAS_INSCRITO.includes(texto(d.dealstage)))\n    return { veredicto: 'cumplido', motivo: 'respaldo: el negocio llegó a Inscrito' };\n  if (e.reglaNeg01 === true) {\n    if (g && g > ancla) return { veredicto: 'cumplido', motivo: 'respaldo NEG-01: gestión válida en el ciclo' };\n    if (g && g < ancla) return { veredicto: 'incumplido', motivo: 'respaldo NEG-01: gestión válida anterior al ancla' };\n    if (!notas || notas < ancla) return { veredicto: 'incumplido', motivo: 'respaldo NEG-01: sin notas en el ciclo' };\n    return { veredicto: 'cumplido', motivo: 'respaldo NEG-01: notas en el ciclo' };\n  }\n  if (!g) return { veredicto: 'incumplido', motivo: 'respaldo: negocio sin gestión válida' };\n  if (g < ancla) return { veredicto: 'incumplido', motivo: 'respaldo: gestión válida anterior al ancla' };\n  if (!notas) return { veredicto: 'incumplido', motivo: 'respaldo: negocio sin notas' };\n  if (notas < ancla) return { veredicto: 'incumplido', motivo: 'respaldo: notas anteriores al ancla' };\n  return { veredicto: 'cumplido', motivo: 'respaldo: gestión y notas en el ciclo' };\n}\nfunction esSecuencia(a) {\n  return !!a && a.tipo === 'email' && texto(a.secuenciaId) !== '';\n}\nfunction quitarSecuencias(acts) {\n  const todas = acts || [];\n  const utiles = todas.filter(a => !esSecuencia(a));\n  return { utiles, descartadas: todas.length - utiles.length };\n}\nfunction escriturasVeredicto(entrada) {\n  const e = entrada || {}, conf = e.conf || {};\n  const v = texto(e.veredicto);\n  if (v !== 'cumplido' && v !== 'incumplido') return { error: 'sin veredicto: no se escribe nada' };\n  const k11 = texto(e.origen) === 'k11';\n  const paso1 = { sla_resultado_verificacion: v, sla_verificacion_fecha: e.ahoraIso,\n                  sla_ciclo_estado: v === 'cumplido' ? 'cerrado' : 'reasignando' };\n  let paso2 = null, alerta = '';\n  if (k11 && v === 'cumplido') {\n    const etapa = texto(conf.ETAPA_TICKET_CERRADO) || (texto(conf.PERFIL) === 'qa' ? '' : ETAPA_CERRADA_PROD);\n    if (etapa) paso1.hs_pipeline_stage = etapa;\n    else alerta = 'falta ETAPA_TICKET_CERRADO (QA)';\n  }\n  if (k11 && v === 'incumplido') {\n    paso1.fecha_del_ultimo_incumplimiento_del_sla = e.ahoraIso;\n    paso1.sla_ciclo_motivo_rotacion = 'false';\n    paso2 = { sla_ciclo_motivo_rotacion: 'true' };\n    alerta = 'rotacion_por_red_k11';\n  }\n  return { paso1, paso2, alerta };\n}\nconst CL_T12 = ['abierto', 'en_plazo', 'error_plazo', 'vencido'];\nconst CL_ETAPA_CERRADA_PROD = '1224888193';\nconst CL_PIPE_TICKETS_PROD = '827192677';\nconst CL_CIERRA_C37 = ['gestión del dueño en el negocio', 'gestión del dueño en el contacto'];\nconst CL_PROPS_NEGOCIO = ['pipeline', 'dealstage', 'gestion_comercial_valida_fecha', 'hubspot_owner_id', 'closedate', 'hs_deal_stage_probability', 'es_caso_de_prueba'];\nconst CL_PROPS_TICKET = ['sla_ciclo_seq', 'sla_ciclo_estado', 'sla_ciclo_owner_id', 'sla_ciclo_ancla', 'sla_ciclo_vencimiento', 'sla_ciclo_area',\n  'sla_ciclo_generacion', 'sla_resultado_verificacion', 'hs_pipeline', 'es_caso_de_prueba'];\nconst CL_PROPS_NEGOCIO_CONTACTO = ['pipeline', 'dealstage', 'closedate', 'hs_deal_stage_probability', 'hubspot_owner_id',\n  'equipos_por_nivel_de_estudios', 'equipos_por_nivel_de_estudios__udn_udep_'];\nconst CL_TOPE_BATCH = 100;\nfunction clTxt(v) { return (v === null || v === undefined) ? '' : String(v).trim(); }\nfunction clVal(v) { return (v && typeof v === 'object' && 'value' in v) ? v.value : v; }\nfunction clTrozar(xs, n) { const out = []; for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n)); return out; }\nfunction clMs(v) { const s = clTxt(v); if (!s) return 0; if (/^\\d+$/.test(s)) return Number(s); const t = Date.parse(s); return Number.isFinite(t) ? t : 0; }\nfunction normalizarAviso(j) {\n  const b = (j && j.body) || {}, q = (j && j.query) || {}, p = b.properties || {};\n  const t = (v) => (v === null || v === undefined) ? '' : String(clVal(v)).trim();\n  const dealId = [b.dealId, q.dealId, p.hs_object_id, b.objectId].map(t).find((s) => /^\\d+$/.test(s)) || '';\n  const ev = t(b.evento !== undefined ? b.evento : q.evento);\n  const evento = ['salida_gestion', 'gestion'].includes(ev) ? ev : '';\n  const filaCfg = /^\\d+$/.test(t(b.filaCfg)) ? t(b.filaCfg) : '';\n  const origen = filaCfg ? 'vigia' : (evento === 'gestion' ? 'gestion' : (evento === 'salida_gestion' ? 'salida' : 'otro'));\n  return { dealId, evento, filaCfg, origen };\n}\nfunction fusionarAvisos(avisos) {\n  const orden = { gestion: 0, '': 1, salida_gestion: 2 };\n  const por = new Map(), out = [];\n  for (const a of avisos || []) {\n    const d = clTxt(a.dealId);\n    if (!d) { out.push({ dealId: '', evento: clTxt(a.evento), filas: [String(a.filaId)], filaCfgs: a.filaCfg ? [String(a.filaCfg)] : [], recibidoEnMs: Number(a.recibidoEnMs) || 0 }); continue; }\n    let x = por.get(d);\n    if (!x) { x = { dealId: d, evento: clTxt(a.evento), filas: [], filaCfgs: [], recibidoEnMs: 0 }; por.set(d, x); out.push(x); }\n    if ((orden[clTxt(a.evento)] ?? 1) < (orden[x.evento] ?? 1)) x.evento = clTxt(a.evento);\n    x.filas.push(String(a.filaId));\n    if (a.filaCfg) x.filaCfgs.push(String(a.filaCfg));\n    x.recibidoEnMs = Math.max(x.recibidoEnMs, Number(a.recibidoEnMs) || 0);\n  }\n  return out;\n}\nfunction filtrarPorRelectura(escrituras, releidos) {\n  const rel = releidos || {};\n  return (escrituras || []).filter(e => { const p = rel[String(e.id)];\n    return !!p && Number(p.sla_ciclo_seq) === Number(e.seq) && CL_T12.includes(String(p.sla_ciclo_estado || '')); });\n}\nfunction clPedido(key, url, body, extra) { return { key, method: 'POST', url, body, ...(extra || {}) }; }\nfunction pedidosLecturaBase(dealIds) {\n  const ids = [...new Set((dealIds || []).map(String).filter(x => /^\\d+$/.test(x)))];\n  const out = [];\n  for (const t of clTrozar(ids, CL_TOPE_BATCH)) {\n    out.push(clPedido('negocios', '/crm/v3/objects/deals/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_NEGOCIO }));\n    out.push(clPedido('negocio_tickets', '/crm/v4/associations/deals/tickets/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  return out;\n}\nfunction ticketsDelLote(lec) {\n  const ids = new Set();\n  for (const xs of Object.values(lec.dealTickets || {})) for (const x of xs)\n    if ((x.associationTypes || []).some(y => String(y.category) === 'USER_DEFINED' && Number(y.typeId) === 197)) ids.add(String(x.toObjectId));\n  return [...ids];\n}\nfunction pedidosTickets(ticketIds) {\n  const out = [];\n  for (const t of clTrozar([...new Set(ticketIds || [])], CL_TOPE_BATCH)) {\n    out.push(clPedido('tickets', '/crm/v3/objects/tickets/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_TICKET }));\n    out.push(clPedido('ticket_contactos', '/crm/v4/associations/tickets/contacts/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  return out;\n}\nfunction clBusquedas(campo, ids, desde, hasta) {\n  const lado = { propertyName: campo, operator: 'IN', values: ids };\n  const V = [{ propertyName: 'hs_timestamp', operator: 'GTE', value: String(desde) }, { propertyName: 'hs_timestamp', operator: 'LTE', value: String(hasta) }];\n  return [\n    clPedido('call:' + campo, '/crm/v3/objects/calls/search', { filterGroups: [{ filters: [lado, ...V] }], properties: ['hs_timestamp', 'hubspot_owner_id'], limit: 200 }, { ids }),\n    clPedido('email:' + campo, '/crm/v3/objects/emails/search', { filterGroups: [\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'EMAIL' },\n        { propertyName: 'hs_email_status', operator: 'IN', values: ['SENT', 'BOUNCED', 'SENDING', 'SCHEDULED', 'FAILED'] },\n        { propertyName: 'hs_sequence_id', operator: 'NOT_HAS_PROPERTY' }] },\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'EMAIL' },\n        { propertyName: 'hs_email_status', operator: 'NOT_HAS_PROPERTY' }, { propertyName: 'hs_sequence_id', operator: 'NOT_HAS_PROPERTY' }] },\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'INCOMING_EMAIL' }] } ],\n      properties: ['hs_timestamp', 'hubspot_owner_id', 'hs_email_direction', 'hs_email_status', 'hs_sequence_id'], limit: 200 }, { ids }),\n    clPedido('communication:' + campo, '/crm/v3/objects/communications/search', { filterGroups: [{ filters: [lado, ...V,\n      { propertyName: 'hs_communication_channel_type', operator: 'EQ', value: 'WHATS_APP' }] }],\n      properties: ['hs_timestamp', 'hubspot_owner_id', 'hs_communication_channel_type'], limit: 200 }, { ids }),\n  ];\n}\nfunction pedidosBusqueda(ciclos, hastaMs, trozo) {\n  const n = Number(trozo) || 10;\n  const desdeDe = (m) => { const xs = [...m.entries()].sort((a, b) => a[1] - b[1]); return xs; };\n  const deals = new Map(), conts = new Map();\n  for (const c of ciclos || []) {\n    const a = Number(c.anclaMs) || 0;\n    const solo = c.soloNegocio !== undefined ? !!c.soloNegocio : (c.contactos || []).length > 1;\n    deals.set(String(c.dealId), Math.min(deals.has(String(c.dealId)) ? deals.get(String(c.dealId)) : Infinity, a));\n    if (!solo) for (const k of c.contactos || []) conts.set(String(k), Math.min(conts.has(String(k)) ? conts.get(String(k)) : Infinity, a));\n  }\n  const out = [];\n  for (const t of clTrozar(desdeDe(deals), n)) out.push(...clBusquedas('associations.deal', t.map(x => x[0]), t[0][1], hastaMs));\n  const cs = desdeDe(conts);\n  for (const t of clTrozar(cs, n)) out.push(...clBusquedas('associations.contact', t.map(x => x[0]), t[0][1], hastaMs));\n  for (const t of clTrozar(cs.map(x => x[0]), CL_TOPE_BATCH))\n    out.push(clPedido('contacto_negocios', '/crm/v4/associations/contacts/deals/batch/read', { inputs: t.map(id => ({ id })) }));\n  return out;\n}\nfunction pedidosAtribucion(lec) {\n  const OBJ = { call: 'calls', email: 'emails', communication: 'communications' };\n  const out = [];\n  for (const tipo of Object.keys(OBJ)) {\n    const ids = Object.values(lec.actividades || {}).filter(a => a.tipo === tipo).map(a => a.id);\n    for (const para of ['deals', 'contacts']) for (const t of clTrozar(ids, CL_TOPE_BATCH))\n      out.push(clPedido('atr:' + tipo + ':' + para, '/crm/v4/associations/' + OBJ[tipo] + '/' + para + '/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  const otros = [...new Set([].concat(...Object.values(lec.contactoNegocios || {})))];\n  for (const t of clTrozar(otros, CL_TOPE_BATCH))\n    out.push(clPedido('negocios_contacto', '/crm/v3/objects/deals/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_NEGOCIO_CONTACTO }));\n  return out;\n}\nfunction pedidosRelectura(escrituras) {\n  return clTrozar([...new Set((escrituras || []).map(e => String(e.id)))], CL_TOPE_BATCH)\n    .map(t => clPedido('releer', '/crm/v3/objects/tickets/batch/read', { inputs: t.map(id => ({ id })), properties: ['sla_ciclo_seq', 'sla_ciclo_estado'] }));\n}\nfunction lecturasVacias(config) {\n  return { config: config || {}, negocios: {}, dealTickets: {}, tickets: {}, ticketContactos: {}, actividades: {}, atrDeals: {}, atrContacts: {},\n    contactoNegocios: {}, negociosContacto: {}, clavesVigentes: [], fallas: { base: false, gestion: false }, desbordeDeals: [], desbordeContactos: [],\n    llamadas: 0, llamadasFallidas: 0, detalleFallas: [] };\n}\nconst CL_ETAPA_BASE = ['negocios', 'negocio_tickets', 'tickets'];\nfunction acumularRespuestas(lec, pedidos, respuestas) {\n  (pedidos || []).forEach((p, i) => {\n    const r = (respuestas || [])[i] || {};\n    if (p.key === 'nada') return;\n    lec.llamadas++;\n    if (!Array.isArray(r.results)) {\n      lec.llamadasFallidas++;\n      const msg = String((r.error && (r.error.message || r.error.description)) || r.message || 'sin results').slice(0, 160);\n      lec.detalleFallas.push(p.key + ': ' + msg);\n      if (CL_ETAPA_BASE.includes(p.key)) lec.fallas.base = true;\n      else if (p.key === 'releer') lec.fallas.releer = true;\n      else lec.fallas.gestion = true;\n      return;\n    }\n    const k = p.key;\n    if (k === 'negocios') { for (const d of r.results) lec.negocios[String(d.id)] = { id: String(d.id), properties: d.properties || {} }; return; }\n    if (k === 'negocio_tickets') { for (const x of r.results) lec.dealTickets[String(x.from.id)] = x.to || []; return; }\n    if (k === 'tickets') { for (const t of r.results) lec.tickets[String(t.id)] = { id: String(t.id), ...(t.properties || {}) }; return; }\n    if (k === 'ticket_contactos') { for (const x of r.results) lec.ticketContactos[String(x.from.id)] = x.to || []; return; }\n    if (k === 'contacto_negocios') { for (const x of r.results) lec.contactoNegocios[String(x.from.id)] = (x.to || []).map(t => String(t.toObjectId)); return; }\n    if (k === 'negocios_contacto') { for (const d of r.results) lec.negociosContacto[String(d.id)] = { id: String(d.id), ...(d.properties || {}) }; return; }\n    if (k.startsWith('atr:')) { const [, tipo, para] = k.split(':');\n      for (const x of r.results) (para === 'deals' ? lec.atrDeals : lec.atrContacts)[tipo + ':' + x.from.id] = (x.to || []).map(t => String(t.toObjectId)); return; }\n    if (k === 'releer') { lec.releidos = lec.releidos || {}; for (const t of r.results) lec.releidos[String(t.id)] = t.properties || {}; return; }\n    const [tipo, campo] = k.split(':');\n    if (Number(r.total || 0) > r.results.length) {\n      if (campo === 'associations.deal') lec.desbordeDeals.push(...(p.ids || [])); else lec.desbordeContactos.push(...(p.ids || []));\n    }\n    for (const a of r.results) {\n      const q = a.properties || {};\n      lec.actividades[tipo + ':' + a.id] = { id: String(a.id), tipo, direccion: q.hs_email_direction || '', canal: q.hs_communication_channel_type || '',\n        secuenciaId: q.hs_sequence_id || '', ownerId: q.hubspot_owner_id || '', fecha: q.hs_timestamp || '' };\n    }\n  });\n  return lec;\n}\nfunction itemsDeEtapa(pedidos, estado) {\n  if (!pedidos || !pedidos.length) return [{ json: { key: 'nada', estado } }];\n  return pedidos.map((x, i) => ({ json: { ...x, i, estado: i === 0 ? estado : undefined } }));\n}\nfunction respuestasDe(nodo) {\n  try { return $(nodo).isExecuted ? $(nodo).all().map(i => i.json || {}) : []; } catch (e) { return []; }\n}\nfunction clActividadesUtiles(lec) {\n  if (lec.__utiles) return lec.__utiles;\n  const atrD = lec.atrDeals || {}, atrC = lec.atrContacts || {};\n  const limpias = quitarSecuencias(Object.entries(lec.actividades || {}).map(([k, x]) => ({ ...x, negocios: atrD[k] || [], contactos: atrC[k] || [] })));\n  Object.defineProperty(lec, '__utiles', { value: limpias, enumerable: false, configurable: true });\n  return limpias;\n}\nfunction decidirNegocio(av, lec, ahoraMs, opciones) {\n  const prep = !!(opciones && opciones.preparar);\n  const conf = lec.config || {};\n  const fallas = lec.fallas || {};\n  const base = { dealId: av.dealId, filas: av.filas || [], filaCfgs: av.filaCfgs || [], evento: '', camino: 'ignorar', claveTabla: 'd:-', cierres: [] };\n  const fin = (disposicion, extra) => ({ ...base, disposicion, ...extra });\n  const ignorar = (motivo) => fin('hecho', { motivo });\n  if (!av.dealId) return ignorar('aviso sin dealId');\n  if (fallas.base) return fin('reintentar', { motivo: 'falló la lectura de negocios o tickets en HubSpot: vuelve a la cola' });\n  const d = (lec.negocios || {})[av.dealId];\n  if (!d || !d.id) return ignorar('no pude leer el negocio ' + av.dealId);\n  const ticketIds = [...new Set(((lec.dealTickets || {})[av.dealId] || []).filter(x => (x.associationTypes || [])\n    .some(y => String(y.category) === 'USER_DEFINED' && Number(y.typeId) === 197)).map(x => String(x.toObjectId)))];\n  if (!ticketIds.length) return ignorar('el negocio no tiene tickets «Ciclo SLA» (197)');\n  const dp = d.properties || {};\n  const listasZ = listasDelTrial(conf);\n  const PIPE_T = conf.PIPELINE_TICKETS || CL_PIPE_TICKETS_PROD;\n  const marcadoN = clTxt(dp.es_caso_de_prueba) === 'true';\n  if (conf.PERFIL === 'qa' && !marcadoN) return ignorar('negocio sin es_caso_de_prueba = true: no es del anillo QA (A-02)');\n  if (conf.PERFIL !== 'qa' && marcadoN) return ignorar('negocio sintético (es_caso_de_prueba = true): no es de PROD (A-02)');\n  if (listasZ.problemas.length) return fin('config', { camino: 'config',\n    motivo: 'configuración inválida en «SLA-N configuración» (' + listasZ.problemas.join('; ') + ')',\n    claveTabla: 'cfg:' + av.dealId + ':' + (av.evento || 'sin_evento') + ':' + av.recibidoEnMs });\n  const tks = ticketIds.map(id => (lec.tickets || {})[id]).filter(Boolean)\n    .filter(t => (conf.PERFIL === 'qa') === (clTxt(t.es_caso_de_prueba) === 'true'));\n  const etapa = clTxt(dp.dealstage), gestion = clTxt(dp.gestion_comercial_valida_fecha);\n  let evento;\n  if (saleDeGestion(etapa, listasZ.listas)) evento = 'salida_gestion';\n  else if (av.evento === 'gestion' || (av.evento === '' && gestion)) evento = 'gestion';\n  else return ignorar(av.evento === 'salida_gestion' ? 'el negocio volvió a gestión (etapa vigente ' + etapa + ')' : 'aviso sin evento reconocible');\n  const s2 = listasZ.listas.ETAPAS_S2;\n  if (evento === 'salida_gestion' && conf.CERRAR_POR_MATRICULADO_O_DESCARTADO === 'false' && s2.includes(etapa)) return ignorar('C47 apagado por parámetro');\n  if (evento === 'gestion' && !gestion) return ignorar('gestion_comercial_valida_fecha vacía');\n  const ciclos = tks.filter(t => ['negocio_crear', 'negocio_existente'].includes(clTxt(t.sla_ciclo_generacion)) && clTxt(t.hs_pipeline) === PIPE_T\n    && CL_T12.includes(clTxt(t.sla_ciclo_estado)) && /^\\d+$/.test(clTxt(t.sla_ciclo_seq)));\n  if (!ciclos.length) return ignorar('ningún ticket del negocio tiene un ciclo que cerrar');\n  const claveTabla = 'd:' + av.dealId + ':' + evento + ':' + (evento === 'salida_gestion' ? etapa : gestion);\n  const sigue = { evento, camino: evento === 'salida_gestion' ? 'salida' : 'gestion', claveTabla };\n  if ((lec.clavesVigentes || []).includes(claveTabla)) return fin('hecho', { ...sigue, camino: 'ignorar', motivo: 'aviso repetido ' + claveTabla });\n  const etapaCerrada = conf.ETAPA_TICKET_CERRADO || (conf.PERFIL === 'qa' ? '' : CL_ETAPA_CERRADA_PROD);\n  const ahoraIso = new Date(ahoraMs).toISOString();\n  const conEtapa = (props) => etapaCerrada === '' ? props : { ...props, hs_pipeline_stage: etapaCerrada };\n  if (evento === 'salida_gestion') {\n    if (prep) return fin('hecho', { ...sigue, preparar: { ciclos: [] } });\n    const cierres = [], motivosCierre = [];\n    for (const t of ciclos) {\n      const r = cerrarPorNegocio({ ticket: { id: t.id, sla_ciclo_seq: t.sla_ciclo_seq, sla_ciclo_estado: t.sla_ciclo_estado },\n        negocio: { id: String(d.id), dealstage: etapa },\n        parametros: { etapasGestion: conf.ETAPAS_GESTION, etapasInscrito: conf.ETAPAS_INSCRITO, etapasSalida: conf.ETAPAS_SALIDA, etapasS2: conf.ETAPAS_S2 } });\n      if (r && r.escrituras && r.motivo && !motivosCierre.includes(r.motivo)) motivosCierre.push(r.motivo);\n      if (r && r.escrituras) cierres.push({ id: r.ticketId, seq: r.seq, properties: conEtapa({ ...r.escrituras.ticket, sla_verificacion_fecha: ahoraIso }) });\n    }\n    return fin('hecho', { ...sigue, cierres, faltaEtapa: etapaCerrada === '',\n      motivo: cierres.length ? (motivosCierre.join('; ') || 'el negocio salió de gestión') : 'cerrarPorNegocio no cerró ninguno' });\n  }\n  if (fallas.gestion) return fin('reintentar', { ...sigue, motivo: 'falló una lectura de actividad en HubSpot: vuelve a la cola' });\n  const fuera = [], ciclosG = [];\n  for (const t of ciclos) {\n    if (!CL_T12.includes(String(t.sla_ciclo_estado || ''))) { fuera.push({ id: t.id, motivo: 'estado ' + t.sla_ciclo_estado }); continue; }\n    if (!clMs(t.sla_ciclo_ancla)) { fuera.push({ id: t.id, motivo: 'ticket sin ancla' }); continue; }\n    const cs = ((lec.ticketContactos || {})[String(t.id)] || []).filter(x => (x.associationTypes || [])\n      .some(y => y.category === 'HUBSPOT_DEFINED' && Number(y.typeId) === 16)).map(x => String(x.toObjectId));\n    if (!cs.length) { fuera.push({ id: t.id, motivo: 'el ticket no tiene contacto por la 16' }); continue; }\n    ciclosG.push({ t, contactId: cs.length === 1 ? cs[0] : '', contactos: cs, soloNegocio: cs.length > 1 });\n  }\n  if (prep) return fin('hecho', { ...sigue, preparar: { ciclos: ciclosG.map(c => ({ dealId: av.dealId, ticketId: String(c.t.id),\n    contactos: c.soloNegocio ? [] : [c.contactId], soloNegocio: c.soloNegocio, anclaMs: clMs(c.t.sla_ciclo_ancla) })) } });\n  const desDeals = lec.desbordeDeals || [], desCont = lec.desbordeContactos || [];\n  const desborde = ciclosG.length > 0 && (desDeals.includes(av.dealId) || ciclosG.some(c => !c.soloNegocio && desCont.includes(c.contactId)));\n  const actsUtiles = clActividadesUtiles(lec).utiles;\n  const cierres = [], motivos = [];\n  for (const c of ciclosG) {\n    const t = c.t;\n    const negociosContacto = c.soloNegocio ? [] : ((lec.contactoNegocios || {})[c.contactId] || []).map(id => (lec.negociosContacto || {})[id]).filter(Boolean)\n      .map(n => ({ id: n.id, ganado: Number(n.hs_deal_stage_probability) === 1, closedate: n.closedate || '',\n        area: n.equipos_por_nivel_de_estudios || '', areaUdn: n.equipos_por_nivel_de_estudios__udn_udep_ || '' }));\n    const entrada = {\n      ahora: ahoraMs,\n      aviso: { seq: Number(t.sla_ciclo_seq) },\n      ciclo: { seq: Number(t.sla_ciclo_seq), ownerId: clTxt(t.sla_ciclo_owner_id), ancla: t.sla_ciclo_ancla, vencimiento: ahoraIso,\n        area: clTxt(t.sla_ciclo_area), negocioId: String(d.id) },\n      negocioCiclo: { id: String(d.id), dealstage: etapa, ganado: Number(dp.hs_deal_stage_probability) === 1, closedate: clTxt(dp.closedate) },\n      actividadesNegocio: actsUtiles.filter(x => x.negocios.includes(String(d.id))),\n      actividadesContacto: c.soloNegocio ? [] : actsUtiles.filter(x => x.contactos.includes(c.contactId)),\n      negociosContacto,\n      parametros: { contarGestionDeOtroNegocio: conf.CONTAR_GESTION_DE_OTRO_NEGOCIO === 'true',\n        etapasGestion: conf.ETAPAS_GESTION, etapasInscrito: conf.ETAPAS_INSCRITO, etapasSalida: conf.ETAPAS_SALIDA },\n    };\n    const r = desborde ? null : juzgar(entrada);\n    motivos.push({ id: t.id, motivo: r ? r.motivo : 'desborde' });\n    if (r && r.veredicto === 'cumplido' && CL_CIERRA_C37.includes(r.motivo))\n      cierres.push({ id: t.id, seq: Number(t.sla_ciclo_seq), properties: conEtapa({ sla_ciclo_estado: 'cerrado', sla_resultado_verificacion: 'cumplido', sla_verificacion_fecha: ahoraIso }) });\n  }\n  return fin('hecho', { ...sigue, cierres, motivos, fuera, faltaEtapa: etapaCerrada === '',\n    motivo: cierres.length ? 'gestión anticipada del dueño del ciclo (C37)' : 'sin cierre: ' + motivos.map(m => m.id + ' ' + m.motivo).join('; ') });\n}\nfunction decidirLote(avisos, lecturas, opciones) {\n  const ahoraMs = Number((opciones || {}).ahoraMs) || Date.now();\n  const lec = lecturas || {};\n  const porNegocio = fusionarAvisos(avisos).map(av => decidirNegocio(av, lec, ahoraMs));\n  const vistos = new Set(), escrituras = [];\n  for (const p of porNegocio) for (const c of p.cierres || []) {\n    if (vistos.has(String(c.id))) continue;\n    vistos.add(String(c.id));\n    escrituras.push({ id: String(c.id), seq: c.seq, dealId: p.dealId, properties: c.properties, motivo: p.motivo });\n  }\n  return { porNegocio, escrituras };\n}\nfunction ciclosParaBuscar(avisos, lecturas) {\n  const out = [];\n  for (const av of fusionarAvisos(avisos)) {\n    const r = decidirNegocio(av, lecturas || {}, Date.now(), { preparar: true });\n    if (r.preparar) out.push(...r.preparar.ciclos);\n  }\n  return out;\n}\n\n// ===== adaptador del nodo «JS - Decidir cierres del lote» =====\n// La MISMA decisión del Cerrador actual (Z09-Z21) para todo el lote: decidirLote de cerrador_core.js.\nconst P = $('JS - Acumular actividad y planificar atribución').all().map(i => i.json);\nconst est = P[0].estado;\nacumularRespuestas(est.lec, P, respuestasDe('HTTP - Leer atribución y negocios del contacto - HubSpot'));\nconst ahoraMs = Date.now();\nconst r = decidirLote(est.avisos, est.lec, { ahoraMs });\nconst lec = est.lec;\nconst resumenLec = { llamadas: lec.llamadas, llamadasFallidas: lec.llamadasFallidas, detalleFallas: lec.detalleFallas.slice(0, 20), fallas: lec.fallas,\n  actividades: Object.keys(lec.actividades).length, negociosLeidos: Object.keys(lec.negocios).length, ticketsLeidos: Object.keys(lec.tickets).length,\n  desbordeDeals: lec.desbordeDeals.length, desbordeContactos: lec.desbordeContactos.length };\nconst estado = { ...est, lec: undefined, resumenLec, ahoraMs,\n  porNegocio: r.porNegocio.map(p => ({ dealId: p.dealId, filas: p.filas, filaCfgs: p.filaCfgs, disposicion: p.disposicion, camino: p.camino,\n    evento: p.evento, motivo: p.motivo, claveTabla: p.claveTabla, cierres: p.cierres })),\n  escrituras: r.escrituras };\nreturn itemsDeEtapa(pedidosRelectura(r.escrituras), estado);\n"
+   }
+  },
+  {
+   "id": "363fd74b-932a-455e-a050-31e0b14ea8a3",
+   "name": "IF - Hay tickets que releer",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    4800,
+    300
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "leftValue": "={{ $json.key }}",
+       "operator": {
+        "type": "string",
+        "operation": "notEquals"
+       },
+       "rightValue": "nada"
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "8c4e34fc-139c-4d71-bf13-dd42fce4531f",
+   "name": "HTTP - Releer tickets antes de escribir - HubSpot",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    5040,
+    200
+   ],
+   "parameters": {
+    "method": "={{ $json.method }}",
+    "url": "=https://api.hubapi.com{{ $json.url }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBearerAuth",
+    "sendBody": true,
+    "contentType": "json",
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body) }}",
+    "options": {
+     "timeout": 25000,
+     "batching": {
+      "batch": {
+       "batchSize": 1,
+       "batchInterval": 400
+      }
+     }
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "httpBearerAuth": {
+     "id": "kEJk9Qdme2RPyTsD",
+     "name": "UABLENDED Doc"
+    }
+   }
+  },
+  {
+   "id": "a1f0efce-2929-404f-bc6b-a92499662886",
+   "name": "JS - Preparar escrituras de cierre",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    5280,
+    300
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// cerrador_core.js v2ec6a9ecb5a2 · solo PLANES (31f4b0e43a89): este nodo no decide. Fuente: cerrador_lotes/cerrador_core.js.\nconst CL_T12 = ['abierto', 'en_plazo', 'error_plazo', 'vencido'];\nconst CL_ETAPA_CERRADA_PROD = '1224888193';\nconst CL_PIPE_TICKETS_PROD = '827192677';\nconst CL_CIERRA_C37 = ['gestión del dueño en el negocio', 'gestión del dueño en el contacto'];\nconst CL_PROPS_NEGOCIO = ['pipeline', 'dealstage', 'gestion_comercial_valida_fecha', 'hubspot_owner_id', 'closedate', 'hs_deal_stage_probability', 'es_caso_de_prueba'];\nconst CL_PROPS_TICKET = ['sla_ciclo_seq', 'sla_ciclo_estado', 'sla_ciclo_owner_id', 'sla_ciclo_ancla', 'sla_ciclo_vencimiento', 'sla_ciclo_area',\n  'sla_ciclo_generacion', 'sla_resultado_verificacion', 'hs_pipeline', 'es_caso_de_prueba'];\nconst CL_PROPS_NEGOCIO_CONTACTO = ['pipeline', 'dealstage', 'closedate', 'hs_deal_stage_probability', 'hubspot_owner_id',\n  'equipos_por_nivel_de_estudios', 'equipos_por_nivel_de_estudios__udn_udep_'];\nconst CL_TOPE_BATCH = 100;\nfunction clTxt(v) { return (v === null || v === undefined) ? '' : String(v).trim(); }\nfunction clVal(v) { return (v && typeof v === 'object' && 'value' in v) ? v.value : v; }\nfunction clTrozar(xs, n) { const out = []; for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n)); return out; }\nfunction clMs(v) { const s = clTxt(v); if (!s) return 0; if (/^\\d+$/.test(s)) return Number(s); const t = Date.parse(s); return Number.isFinite(t) ? t : 0; }\nfunction normalizarAviso(j) {\n  const b = (j && j.body) || {}, q = (j && j.query) || {}, p = b.properties || {};\n  const t = (v) => (v === null || v === undefined) ? '' : String(clVal(v)).trim();\n  const dealId = [b.dealId, q.dealId, p.hs_object_id, b.objectId].map(t).find((s) => /^\\d+$/.test(s)) || '';\n  const ev = t(b.evento !== undefined ? b.evento : q.evento);\n  const evento = ['salida_gestion', 'gestion'].includes(ev) ? ev : '';\n  const filaCfg = /^\\d+$/.test(t(b.filaCfg)) ? t(b.filaCfg) : '';\n  const origen = filaCfg ? 'vigia' : (evento === 'gestion' ? 'gestion' : (evento === 'salida_gestion' ? 'salida' : 'otro'));\n  return { dealId, evento, filaCfg, origen };\n}\nfunction fusionarAvisos(avisos) {\n  const orden = { gestion: 0, '': 1, salida_gestion: 2 };\n  const por = new Map(), out = [];\n  for (const a of avisos || []) {\n    const d = clTxt(a.dealId);\n    if (!d) { out.push({ dealId: '', evento: clTxt(a.evento), filas: [String(a.filaId)], filaCfgs: a.filaCfg ? [String(a.filaCfg)] : [], recibidoEnMs: Number(a.recibidoEnMs) || 0 }); continue; }\n    let x = por.get(d);\n    if (!x) { x = { dealId: d, evento: clTxt(a.evento), filas: [], filaCfgs: [], recibidoEnMs: 0 }; por.set(d, x); out.push(x); }\n    if ((orden[clTxt(a.evento)] ?? 1) < (orden[x.evento] ?? 1)) x.evento = clTxt(a.evento);\n    x.filas.push(String(a.filaId));\n    if (a.filaCfg) x.filaCfgs.push(String(a.filaCfg));\n    x.recibidoEnMs = Math.max(x.recibidoEnMs, Number(a.recibidoEnMs) || 0);\n  }\n  return out;\n}\nfunction filtrarPorRelectura(escrituras, releidos) {\n  const rel = releidos || {};\n  return (escrituras || []).filter(e => { const p = rel[String(e.id)];\n    return !!p && Number(p.sla_ciclo_seq) === Number(e.seq) && CL_T12.includes(String(p.sla_ciclo_estado || '')); });\n}\nfunction clPedido(key, url, body, extra) { return { key, method: 'POST', url, body, ...(extra || {}) }; }\nfunction pedidosLecturaBase(dealIds) {\n  const ids = [...new Set((dealIds || []).map(String).filter(x => /^\\d+$/.test(x)))];\n  const out = [];\n  for (const t of clTrozar(ids, CL_TOPE_BATCH)) {\n    out.push(clPedido('negocios', '/crm/v3/objects/deals/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_NEGOCIO }));\n    out.push(clPedido('negocio_tickets', '/crm/v4/associations/deals/tickets/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  return out;\n}\nfunction ticketsDelLote(lec) {\n  const ids = new Set();\n  for (const xs of Object.values(lec.dealTickets || {})) for (const x of xs)\n    if ((x.associationTypes || []).some(y => String(y.category) === 'USER_DEFINED' && Number(y.typeId) === 197)) ids.add(String(x.toObjectId));\n  return [...ids];\n}\nfunction pedidosTickets(ticketIds) {\n  const out = [];\n  for (const t of clTrozar([...new Set(ticketIds || [])], CL_TOPE_BATCH)) {\n    out.push(clPedido('tickets', '/crm/v3/objects/tickets/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_TICKET }));\n    out.push(clPedido('ticket_contactos', '/crm/v4/associations/tickets/contacts/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  return out;\n}\nfunction clBusquedas(campo, ids, desde, hasta) {\n  const lado = { propertyName: campo, operator: 'IN', values: ids };\n  const V = [{ propertyName: 'hs_timestamp', operator: 'GTE', value: String(desde) }, { propertyName: 'hs_timestamp', operator: 'LTE', value: String(hasta) }];\n  return [\n    clPedido('call:' + campo, '/crm/v3/objects/calls/search', { filterGroups: [{ filters: [lado, ...V] }], properties: ['hs_timestamp', 'hubspot_owner_id'], limit: 200 }, { ids }),\n    clPedido('email:' + campo, '/crm/v3/objects/emails/search', { filterGroups: [\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'EMAIL' },\n        { propertyName: 'hs_email_status', operator: 'IN', values: ['SENT', 'BOUNCED', 'SENDING', 'SCHEDULED', 'FAILED'] },\n        { propertyName: 'hs_sequence_id', operator: 'NOT_HAS_PROPERTY' }] },\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'EMAIL' },\n        { propertyName: 'hs_email_status', operator: 'NOT_HAS_PROPERTY' }, { propertyName: 'hs_sequence_id', operator: 'NOT_HAS_PROPERTY' }] },\n      { filters: [lado, ...V, { propertyName: 'hs_email_direction', operator: 'EQ', value: 'INCOMING_EMAIL' }] } ],\n      properties: ['hs_timestamp', 'hubspot_owner_id', 'hs_email_direction', 'hs_email_status', 'hs_sequence_id'], limit: 200 }, { ids }),\n    clPedido('communication:' + campo, '/crm/v3/objects/communications/search', { filterGroups: [{ filters: [lado, ...V,\n      { propertyName: 'hs_communication_channel_type', operator: 'EQ', value: 'WHATS_APP' }] }],\n      properties: ['hs_timestamp', 'hubspot_owner_id', 'hs_communication_channel_type'], limit: 200 }, { ids }),\n  ];\n}\nfunction pedidosBusqueda(ciclos, hastaMs, trozo) {\n  const n = Number(trozo) || 10;\n  const desdeDe = (m) => { const xs = [...m.entries()].sort((a, b) => a[1] - b[1]); return xs; };\n  const deals = new Map(), conts = new Map();\n  for (const c of ciclos || []) {\n    const a = Number(c.anclaMs) || 0;\n    const solo = c.soloNegocio !== undefined ? !!c.soloNegocio : (c.contactos || []).length > 1;\n    deals.set(String(c.dealId), Math.min(deals.has(String(c.dealId)) ? deals.get(String(c.dealId)) : Infinity, a));\n    if (!solo) for (const k of c.contactos || []) conts.set(String(k), Math.min(conts.has(String(k)) ? conts.get(String(k)) : Infinity, a));\n  }\n  const out = [];\n  for (const t of clTrozar(desdeDe(deals), n)) out.push(...clBusquedas('associations.deal', t.map(x => x[0]), t[0][1], hastaMs));\n  const cs = desdeDe(conts);\n  for (const t of clTrozar(cs, n)) out.push(...clBusquedas('associations.contact', t.map(x => x[0]), t[0][1], hastaMs));\n  for (const t of clTrozar(cs.map(x => x[0]), CL_TOPE_BATCH))\n    out.push(clPedido('contacto_negocios', '/crm/v4/associations/contacts/deals/batch/read', { inputs: t.map(id => ({ id })) }));\n  return out;\n}\nfunction pedidosAtribucion(lec) {\n  const OBJ = { call: 'calls', email: 'emails', communication: 'communications' };\n  const out = [];\n  for (const tipo of Object.keys(OBJ)) {\n    const ids = Object.values(lec.actividades || {}).filter(a => a.tipo === tipo).map(a => a.id);\n    for (const para of ['deals', 'contacts']) for (const t of clTrozar(ids, CL_TOPE_BATCH))\n      out.push(clPedido('atr:' + tipo + ':' + para, '/crm/v4/associations/' + OBJ[tipo] + '/' + para + '/batch/read', { inputs: t.map(id => ({ id })) }));\n  }\n  const otros = [...new Set([].concat(...Object.values(lec.contactoNegocios || {})))];\n  for (const t of clTrozar(otros, CL_TOPE_BATCH))\n    out.push(clPedido('negocios_contacto', '/crm/v3/objects/deals/batch/read', { inputs: t.map(id => ({ id })), properties: CL_PROPS_NEGOCIO_CONTACTO }));\n  return out;\n}\nfunction pedidosRelectura(escrituras) {\n  return clTrozar([...new Set((escrituras || []).map(e => String(e.id)))], CL_TOPE_BATCH)\n    .map(t => clPedido('releer', '/crm/v3/objects/tickets/batch/read', { inputs: t.map(id => ({ id })), properties: ['sla_ciclo_seq', 'sla_ciclo_estado'] }));\n}\nfunction lecturasVacias(config) {\n  return { config: config || {}, negocios: {}, dealTickets: {}, tickets: {}, ticketContactos: {}, actividades: {}, atrDeals: {}, atrContacts: {},\n    contactoNegocios: {}, negociosContacto: {}, clavesVigentes: [], fallas: { base: false, gestion: false }, desbordeDeals: [], desbordeContactos: [],\n    llamadas: 0, llamadasFallidas: 0, detalleFallas: [] };\n}\nconst CL_ETAPA_BASE = ['negocios', 'negocio_tickets', 'tickets'];\nfunction acumularRespuestas(lec, pedidos, respuestas) {\n  (pedidos || []).forEach((p, i) => {\n    const r = (respuestas || [])[i] || {};\n    if (p.key === 'nada') return;\n    lec.llamadas++;\n    if (!Array.isArray(r.results)) {\n      lec.llamadasFallidas++;\n      const msg = String((r.error && (r.error.message || r.error.description)) || r.message || 'sin results').slice(0, 160);\n      lec.detalleFallas.push(p.key + ': ' + msg);\n      if (CL_ETAPA_BASE.includes(p.key)) lec.fallas.base = true;\n      else if (p.key === 'releer') lec.fallas.releer = true;\n      else lec.fallas.gestion = true;\n      return;\n    }\n    const k = p.key;\n    if (k === 'negocios') { for (const d of r.results) lec.negocios[String(d.id)] = { id: String(d.id), properties: d.properties || {} }; return; }\n    if (k === 'negocio_tickets') { for (const x of r.results) lec.dealTickets[String(x.from.id)] = x.to || []; return; }\n    if (k === 'tickets') { for (const t of r.results) lec.tickets[String(t.id)] = { id: String(t.id), ...(t.properties || {}) }; return; }\n    if (k === 'ticket_contactos') { for (const x of r.results) lec.ticketContactos[String(x.from.id)] = x.to || []; return; }\n    if (k === 'contacto_negocios') { for (const x of r.results) lec.contactoNegocios[String(x.from.id)] = (x.to || []).map(t => String(t.toObjectId)); return; }\n    if (k === 'negocios_contacto') { for (const d of r.results) lec.negociosContacto[String(d.id)] = { id: String(d.id), ...(d.properties || {}) }; return; }\n    if (k.startsWith('atr:')) { const [, tipo, para] = k.split(':');\n      for (const x of r.results) (para === 'deals' ? lec.atrDeals : lec.atrContacts)[tipo + ':' + x.from.id] = (x.to || []).map(t => String(t.toObjectId)); return; }\n    if (k === 'releer') { lec.releidos = lec.releidos || {}; for (const t of r.results) lec.releidos[String(t.id)] = t.properties || {}; return; }\n    const [tipo, campo] = k.split(':');\n    if (Number(r.total || 0) > r.results.length) {\n      if (campo === 'associations.deal') lec.desbordeDeals.push(...(p.ids || [])); else lec.desbordeContactos.push(...(p.ids || []));\n    }\n    for (const a of r.results) {\n      const q = a.properties || {};\n      lec.actividades[tipo + ':' + a.id] = { id: String(a.id), tipo, direccion: q.hs_email_direction || '', canal: q.hs_communication_channel_type || '',\n        secuenciaId: q.hs_sequence_id || '', ownerId: q.hubspot_owner_id || '', fecha: q.hs_timestamp || '' };\n    }\n  });\n  return lec;\n}\nfunction itemsDeEtapa(pedidos, estado) {\n  if (!pedidos || !pedidos.length) return [{ json: { key: 'nada', estado } }];\n  return pedidos.map((x, i) => ({ json: { ...x, i, estado: i === 0 ? estado : undefined } }));\n}\nfunction respuestasDe(nodo) {\n  try { return $(nodo).isExecuted ? $(nodo).all().map(i => i.json || {}) : []; } catch (e) { return []; }\n}\n\n// ===== adaptador del nodo «JS - Preparar escrituras de cierre» =====\n// Idempotencia: relee seq y estado justo antes de escribir; solo se escribe lo que sigue en T12 con la misma seq.\nconst P = $('JS - Decidir cierres del lote').all().map(i => i.json);\nconst est = P[0].estado;\nconst lec2 = lecturasVacias({});\nacumularRespuestas(lec2, P, respuestasDe('HTTP - Releer tickets antes de escribir - HubSpot'));\nconst finales = lec2.fallas.releer ? [] : filtrarPorRelectura(est.escrituras, lec2.releidos || {});\nest.relectura = { llamadas: lec2.llamadas, fallo: !!lec2.fallas.releer, detalle: lec2.detalleFallas.slice(0, 5) };\nest.finales = finales.map(e => ({ id: e.id, seq: e.seq, dealId: e.dealId, properties: e.properties }));\nconst paginas = [];\nfor (let i = 0; i < finales.length; i += 100) paginas.push({ key: 'escribir', method: 'POST', url: '/crm/v3/objects/tickets/batch/update',\n  body: { inputs: finales.slice(i, i + 100).map(e => ({ id: String(e.id), properties: e.properties })) } });\n// En MODO_SECO no se escribe: el IF siguiente recibe «nada» y salta el batch/update.\nreturn itemsDeEtapa(est.modoSeco ? [] : paginas, est);\n"
+   }
+  },
+  {
+   "id": "9645f9c2-177d-43ee-a890-ceea7c4c8f14",
+   "name": "IF - Escribir en HubSpot",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    5520,
+    300
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "leftValue": "={{ $json.key }}",
+       "operator": {
+        "type": "string",
+        "operation": "equals"
+       },
+       "rightValue": "escribir"
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "bd341d26-157d-4b16-bca8-81e1fe238903",
+   "name": "HTTP - Escribir cierre en tickets - HubSpot",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    5760,
+    200
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "https://api.hubapi.com/crm/v3/objects/tickets/batch/update",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBearerAuth",
+    "sendBody": true,
+    "contentType": "json",
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body) }}",
+    "options": {
+     "timeout": 25000,
+     "batching": {
+      "batch": {
+       "batchSize": 1,
+       "batchInterval": 400
+      }
+     }
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 6000,
+   "onError": "continueErrorOutput",
+   "credentials": {
+    "httpBearerAuth": {
+     "id": "kEJk9Qdme2RPyTsD",
+     "name": "UABLENDED Doc"
+    }
+   }
+  },
+  {
+   "id": "91a08d0a-7074-48bd-8735-58e0a40cf682",
+   "name": "JS - Conciliar lote y armar registros",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    6000,
+    300
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// Cuenta respuestas, no intenciones. Decide el estado final de cada fila de la cola y arma los registros.\nconst P = $('JS - Preparar escrituras de cierre').all().map(i => i.json);\nconst est = P[0].estado;\nlet R0 = [], R1 = [];\ntry { const h = $('HTTP - Escribir cierre en tickets - HubSpot'); if (h.isExecuted) { R0 = h.all(0).map(i => i.json || {}); try { R1 = h.all(1).map(i => i.json || {}); } catch (e) { R1 = []; } } } catch (e) { R0 = []; }\nconst confirmados = new Set();\nfor (const r of R0) for (const t of (r.results || [])) confirmados.add(String(t.id));\nconst escrituraFallida = R1.length > 0 || R0.some(r => !Array.isArray(r.results));\nconst finalesPorDeal = {};\nfor (const e of est.finales || []) (finalesPorDeal[e.dealId] = finalesPorDeal[e.dealId] || []).push(e);\nconst ahora = Date.now(), ahoraIso = new Date(ahora).toISOString();\nconst MAX = est.maxIntentos;\nconst filasCola = [], negocios = [];\nfor (const p of est.porNegocio) {\n  const fin = finalesPorDeal[p.dealId] || [];\n  const propuestos = (p.cierres || []).map(c => String(c.id));\n  let estadoFila, resultado, motivo = p.motivo || '';\n  if (p.disposicion === 'reintentar' || p.disposicion === 'config') { estadoFila = 'pendiente'; resultado = p.disposicion; }\n  else if (!propuestos.length) { estadoFila = 'hecho'; resultado = 'sin acción'; }\n  else if (est.relectura.fallo) { estadoFila = 'pendiente'; resultado = 'reintentar'; motivo = 'falló la relectura antes de escribir: ' + motivo; }\n  else if (!fin.length) { estadoFila = 'hecho'; resultado = 'sin acción'; motivo = 'otro componente cerró o reabrió el ciclo (' + propuestos.join(',') + ')'; }\n  else if (est.modoSeco) { estadoFila = 'hecho'; resultado = 'seco: cerraría ' + fin.map(e => e.id).join(','); }\n  else {\n    const noConf = fin.map(e => String(e.id)).filter(id => !confirmados.has(id));\n    if (noConf.length) { estadoFila = 'pendiente'; resultado = 'reintentar'; motivo = 'HubSpot no confirmó el cierre de ' + noConf.join(', '); }\n    else { estadoFila = 'hecho'; resultado = 'cerrado: ' + fin.map(e => e.id).join(','); }\n  }\n  const neg = { ...p, finales: fin, estadoFila, resultado, motivo, alertar: false };\n  for (const fid of p.filas) {\n    const intentos = Number((est.intentos || {})[fid] || 0);\n    let ef = estadoFila;\n    if (ef === 'pendiente' && intentos >= MAX) { ef = 'error'; neg.alertar = true; }\n    filasCola.push({ id: fid, estado: ef, intentos, resultado: String(resultado).slice(0, 500), motivo: String(motivo).slice(0, 1000),\n      procesado: ahoraIso, procesadoMs: ahora });\n  }\n  // Configuración inválida: la fila queda «pendiente» y avisa una sola vez, al llegar al tope (Roman 22-oct: un solo correo).\n  negocios.push(neg);\n}\nconst conteo = (k) => filasCola.filter(f => f.estado === k).length;\nconst resumen = { corrida: est.corrida, modoSeco: est.modoSeco, duracionMs: ahora - est.inicioMs, avisos: est.avisos.length, negocios: negocios.length,\n  llamadasHubSpot: est.resumenLec.llamadas + est.relectura.llamadas + (est.modoSeco ? 0 : R0.length + R1.length),\n  llamadasFallidas: est.resumenLec.llamadasFallidas + (est.relectura.fallo ? 1 : 0) + R1.length, detalleFallas: est.resumenLec.detalleFallas,\n  ciclosBuscados: est.ciclosBuscados || 0, actividades: est.resumenLec.actividades,\n  cierresPropuestos: (est.escrituras || []).length, cierresTrasRelectura: (est.finales || []).length, cierresConfirmados: confirmados.size,\n  filas: { hecho: conteo('hecho'), pendiente: conteo('pendiente'), error: conteo('error') }, agotadas: (est.agotadas || []).length,\n  desbordes: est.resumenLec.desbordeDeals + est.resumenLec.desbordeContactos };\nconst alertas = [];\nfor (const a of est.agotadas || []) alertas.push('Negocio ' + a.dealId + ' (fila ' + a.id + '): ' + a.motivo);\nfor (const n of negocios.filter(x => x.alertar)) alertas.push('Negocio ' + n.dealId + ': ' + n.motivo);\nif (escrituraFallida) alertas.push('El batch/update de cierres devolvió error: ' + JSON.stringify(R1[0] || R0.find(r => !Array.isArray(r.results)) || {}).slice(0, 300));\nreturn [{ json: { estado: est, negocios, filasCola, resumen, alertas, confirmados: [...confirmados] } }];\n"
+   }
+  },
+  {
+   "id": "8e692127-a82c-4223-aeab-6d08f339a782",
+   "name": "JS - Armar filas de la cola",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    6240,
+    0
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "const c = $('JS - Conciliar lote y armar registros').first().json;\nreturn c.filasCola.map(f => ({ json: f }));\n"
+   }
+  },
+  {
+   "id": "4e661885-b077-482f-8c86-74fc9dce0f2d",
+   "name": "DataTable - Actualizar filas de la cola - SLA-N cola cierre",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    6480,
+    0
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "update",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "XbiS8jEBsXfhWOCw"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "id",
+       "condition": "eq",
+       "keyValue": "={{ $json.id }}"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "estado": "={{ $json.estado }}",
+      "intentos": "={{ $json.intentos }}",
+      "resultado": "={{ $json.resultado }}",
+      "motivo": "={{ $json.motivo }}",
+      "procesado": "={{ $json.procesado }}",
+      "procesadoMs": "={{ $json.procesadoMs }}"
+     },
+     "schema": [
+      {
+       "id": "estado",
+       "displayName": "estado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "intentos",
+       "displayName": "intentos",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "resultado",
+       "displayName": "resultado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "motivo",
+       "displayName": "motivo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "procesado",
+       "displayName": "procesado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "dateTime",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "procesadoMs",
+       "displayName": "procesadoMs",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      }
+     ]
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "3b0c6765-ecc0-4cd0-8837-3b6494186b3c",
+   "name": "JS - Armar filas en seco",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    6240,
+    200
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// Solo en MODO_SECO: lo que el procesador HARÍA, una fila por ticket (o por negocio sin acción) + una fila de resumen de la corrida.\nconst c = $('JS - Conciliar lote y armar registros').first().json;\nif (!c.estado.modoSeco) return [];\nconst filas = [];\nconst creado = new Date().toISOString();\nfor (const n of c.negocios) {\n  const base = { corrida: c.resumen.corrida, dealId: n.dealId, camino: n.camino || '', motivo: String(n.motivo || '').slice(0, 1000), filas: n.filas.join(','), creado };\n  const fin = new Set(n.finales.map(e => String(e.id)));\n  for (const e of n.finales) filas.push({ ...base, ticketId: String(e.id), seq: Number(e.seq), decision: 'cerrar', propiedades: JSON.stringify(e.properties) });\n  for (const cc of (n.cierres || []).filter(x => !fin.has(String(x.id))))\n    filas.push({ ...base, ticketId: String(cc.id), seq: Number(cc.seq), decision: 'sin_accion_relectura', propiedades: JSON.stringify(cc.properties) });\n  if (!(n.cierres || []).length) filas.push({ ...base, ticketId: '', seq: 0, decision: n.disposicion === 'hecho' ? 'sin_accion' : n.disposicion, propiedades: '' });\n}\nfilas.push({ corrida: c.resumen.corrida, dealId: '', ticketId: '', seq: 0, decision: 'resumen', camino: '', motivo: JSON.stringify(c.resumen).slice(0, 4000),\n  propiedades: '', filas: '', creado });\nreturn filas.map(f => ({ json: f }));\n"
+   }
+  },
+  {
+   "id": "0d72b943-cd78-4031-80cd-08cfc60ca765",
+   "name": "DataTable - Guardar decisiones en seco - SLA-N cierre en seco",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    6480,
+    200
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "insert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "0H7Pt008AEZ7qQoG"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "corrida": "={{ $json.corrida }}",
+      "dealId": "={{ $json.dealId }}",
+      "ticketId": "={{ $json.ticketId }}",
+      "seq": "={{ $json.seq }}",
+      "decision": "={{ $json.decision }}",
+      "camino": "={{ $json.camino }}",
+      "motivo": "={{ $json.motivo }}",
+      "propiedades": "={{ $json.propiedades }}",
+      "filas": "={{ $json.filas }}",
+      "creado": "={{ $json.creado }}"
+     },
+     "schema": [
+      {
+       "id": "corrida",
+       "displayName": "corrida",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "dealId",
+       "displayName": "dealId",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "ticketId",
+       "displayName": "ticketId",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "seq",
+       "displayName": "seq",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "decision",
+       "displayName": "decision",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "camino",
+       "displayName": "camino",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "motivo",
+       "displayName": "motivo",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "propiedades",
+       "displayName": "propiedades",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "filas",
+       "displayName": "filas",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "creado",
+       "displayName": "creado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "dateTime",
+       "canBeUsedToMatch": true
+      }
+     ]
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000
+  },
+  {
+   "id": "a07ea300-9dd5-45c3-a9cf-2b67fad7b727",
+   "name": "JS - Armar registro de avisos vistos",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    6240,
+    400
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// Solo con escritura real: el registro que el Vigía lee (I11 cuenta «etapa no listada»; el aviso repetido usa la clave 24 h).\nconst c = $('JS - Conciliar lote y armar registros').first().json;\nif (c.estado.modoSeco) return [];\nconst conf = new Set(c.confirmados);\nconst out = [];\nfor (const n of c.negocios) {\n  const ids = n.finales.map(e => String(e.id)).filter(id => conf.has(id));\n  if (!ids.length) continue;\n  const rec = Math.max(...c.estado.avisos.filter(a => n.filas.includes(a.filaId)).map(a => a.recibidoEnMs || 0), Date.now() - 1);\n  out.push({ clave: n.claveTabla, origen: 'cerrar', ejecucion: c.resumen.corrida, contactId: '', programa: '', marca: '', recibidoEnMs: rec,\n    expiraMs: rec + 86400000, resultado: ('cerrado: ' + ids.join(',') + ' · ' + n.motivo).slice(0, 1000), ticketId: ids.join(','), accion: 'cerrar:' + n.evento });\n}\nreturn out.map(f => ({ json: f }));\n"
+   }
+  },
+  {
+   "id": "5865bee6-adaf-4794-a0dd-88395f3081a4",
+   "name": "DataTable - Registrar cierres - SLA-N avisos vistos",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    6480,
+    400
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "insert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "Cgn9GvmBxj0JvakZ"
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "clave": "={{ $json.clave }}",
+      "origen": "={{ $json.origen }}",
+      "ejecucion": "={{ $json.ejecucion }}",
+      "contactId": "",
+      "programa": "",
+      "marca": "",
+      "recibidoEnMs": "={{ $json.recibidoEnMs }}",
+      "expiraMs": "={{ $json.expiraMs }}",
+      "resultado": "={{ $json.resultado }}",
+      "ticketId": "={{ $json.ticketId }}",
+      "accion": "={{ $json.accion }}"
+     },
+     "schema": [
+      {
+       "id": "clave",
+       "displayName": "clave",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "origen",
+       "displayName": "origen",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "ejecucion",
+       "displayName": "ejecucion",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "contactId",
+       "displayName": "contactId",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "programa",
+       "displayName": "programa",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "marca",
+       "displayName": "marca",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "recibidoEnMs",
+       "displayName": "recibidoEnMs",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "expiraMs",
+       "displayName": "expiraMs",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "resultado",
+       "displayName": "resultado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "ticketId",
+       "displayName": "ticketId",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "accion",
+       "displayName": "accion",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000,
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "c4c1baf6-a220-4a8e-aa63-102396aa49b1",
+   "name": "JS - Armar cierre de reenvíos del vigía",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    6240,
+    600
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "// Solo con escritura real: cierra la fila pendiente por configuración que el Vigía reenvió (filaCfg), como el Cerrador actual.\nconst c = $('JS - Conciliar lote y armar registros').first().json;\nif (c.estado.modoSeco) return [];\nconst out = [];\nfor (const n of c.negocios) {\n  if (n.estadoFila !== 'hecho' || /^no pude leer/.test(String(n.motivo || ''))) continue;\n  for (const cfg of n.filaCfgs || []) for (const id of String(cfg).split(',').filter(x => /^\\d+$/.test(x)))\n    out.push({ id, resultado: 'procesado por el cerrador por lotes · ejecución ' + c.resumen.corrida });\n}\nreturn out.map(f => ({ json: f }));\n"
+   }
+  },
+  {
+   "id": "ea59b682-3a77-4c53-ac98-b62230301234",
+   "name": "DataTable - Cerrar filas reenviadas - SLA-N avisos vistos",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    6480,
+    600
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "update",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "Cgn9GvmBxj0JvakZ"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "id",
+       "condition": "eq",
+       "keyValue": "={{ $json.id }}"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "expiraMs": "={{ $now.toMillis() }}",
+      "resultado": "={{ $json.resultado }}"
+     },
+     "schema": [
+      {
+       "id": "expiraMs",
+       "displayName": "expiraMs",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "resultado",
+       "displayName": "resultado",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    }
+   },
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000,
+   "onError": "continueRegularOutput"
+  },
+  {
+   "id": "e80cbcc3-ffb9-4081-bcc3-bc9b67b975fb",
+   "name": "IF - Hay que avisar",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    6240,
+    800
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose"
+     },
+     "conditions": [
+      {
+       "leftValue": "={{ ($json.alertas || []).length > 0 }}",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "48cfb252-d482-41c3-b451-28e05d5a8543",
+   "name": "Gmail - Aviso del procesador de cierres - Roman",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.2,
+   "position": [
+    6480,
+    800
+   ],
+   "parameters": {
+    "resource": "message",
+    "operation": "send",
+    "sendTo": "={{ ($('DataTable - Leer configuración - SLA-N configuración').all().find(i => i.json.clave === 'ALERTA_CORREO') || { json: { valor: 'roman@5minutos.io' } }).json.valor }}",
+    "subject": "=[SLA-N] Cerrador por lotes: {{ $json.alertas.length }} caso(s) que necesitan revisión{{ $json.estado.modoSeco ? \" (modo seco)\" : \"\" }}",
+    "emailType": "text",
+    "message": "=Qué pasó: el procesador de cierres por lotes no pudo resolver estos negocios después de varios intentos, o encontró la configuración inválida.\n\n{{ $json.alertas.join(\"\\n\") }}\n\n¿Es grave? El ciclo de esos tickets sigue abierto; si nadie lo cierra, lo juzga el juez al vencer (como hoy). No se pierde nada.\nQué hacer: revisar el negocio en HubSpot y la fila en «SLA-N cola cierre». Si es configuración, corregir «SLA-N configuración»; las filas vuelven a procesarse solas.\n\nResumen de la corrida: {{ JSON.stringify($json.resumen) }}\nEjecución: https://cincominutos.app.n8n.cloud/workflow/{{ $workflow.id }}/executions/{{ $execution.id }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "executeOnce": true,
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000,
+   "onError": "continueRegularOutput",
+   "webhookId": "5a7df252-26f5-45be-91b7-b3d48bc94fdc",
+   "credentials": {
+    "gmailOAuth2": {
+     "id": "TwQrYzIClN2z56zv",
+     "name": "Gmail account roman"
+    }
+   }
+  },
+  {
+   "id": "4d20065f-93ae-4559-a5b7-de98e2652fcf",
+   "name": "Sticky Note 95885f59",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    208,
+    208
+   ],
+   "parameters": {
+    "content": "## 1 · Tomar el lote\nCada 2 min (o a mano): devuelve a «pendiente» las filas colgadas en «procesando» (> 15 min), toma hasta 100 pendientes recibidas hace ≥ 90 s (índice de búsqueda de HubSpot), lee la configuración y las claves de aviso repetido, y marca las filas «procesando» con intentos + 1 ANTES de llamar a HubSpot. Tope de intentos (CERRADOR_LOTES_MAX_INTENTOS, 5 por defecto) → «error» + aviso.",
+    "color": 5,
+    "width": 1360,
+    "height": 224
+   }
+  },
+  {
+   "id": "ad7db623-2610-4f86-84ea-05fd3f563466",
+   "name": "Sticky Note 3ec2fe7d",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    1648,
+    112
+   ],
+   "parameters": {
+    "content": "## 2 · Leer HubSpot por lotes (≤ 2,5 llamadas/s)\nBatch read de negocios + asociaciones negocio→ticket v4, batch read de tickets + ticket→contacto, búsquedas agregadas de actividad (IN de 10 ids, ventana desde la menor ancla), atribución v4 y negocios del contacto. Cada nodo HTTP: 1 llamada por ítem cada 400-500 ms. Si una llamada falla (429), sus negocios vuelven a la cola con intentos + 1; no se pierden.",
+    "color": 4,
+    "width": 2800,
+    "height": 320
+   }
+  },
+  {
+   "id": "4c4d69a0-b1db-44e4-a8cf-993f53574e5c",
+   "name": "Sticky Note 7a3900b2",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    4528,
+    112
+   ],
+   "parameters": {
+    "content": "## 3 · Decidir, releer y escribir\nLa MISMA lógica del Cerrador actual (cerrador_core.js, con los tests de paridad). Relee seq y estado justo antes de escribir. MODO_SECO: verdadero salvo que «SLA-N configuración» tenga CERRADOR_LOTES_MODO_SECO = false; en seco no hay batch/update.",
+    "color": 3,
+    "width": 1360,
+    "height": 320
+   }
+  },
+  {
+   "id": "271fb4b2-b3c7-4cdd-af0d-b67279e5c542",
+   "name": "Sticky Note 168d86be",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    5968,
+    -96
+   ],
+   "parameters": {
+    "content": "## 4 · Conciliar y registrar\nCuenta respuestas, no intenciones. Estado final de cada fila (hecho / pendiente / error). En seco: «SLA-N cierre en seco» con lo que haría + una fila «resumen» con llamadas y duración. Con escritura real: registro en «SLA-N avisos vistos» (lo usa el Vigía) y cierre de los reenvíos del Vigía. Un solo correo por corrida si hay casos agotados o configuración inválida.",
+    "color": 6,
+    "width": 640,
+    "height": 1024
+   }
+  },
+  {
+   "id": "b2fd645a-c962-4da5-a4d2-8c62ecfe0183",
+   "name": "DataTable - Borrar filas viejas - SLA-N cola cierre",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    240,
+    560
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "deleteRows",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "XbiS8jEBsXfhWOCw"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "procesadoMs",
+       "condition": "lt",
+       "keyValue": "={{ $now.toMillis() - 1209600000 }}"
+      },
+      {
+       "keyName": "estado",
+       "condition": "neq",
+       "keyValue": "pendiente"
+      },
+      {
+       "keyName": "estado",
+       "condition": "neq",
+       "keyValue": "procesando"
+      },
+      {
+       "keyName": "estado",
+       "condition": "neq",
+       "keyValue": "error"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "notes": "Limpieza (Roman 22-oct): borra filas hecho/descartado procesadas hace más de 14 días. Rama aparte: si falla, el lote sigue.",
+   "onError": "continueRegularOutput",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 2000,
+   "executeOnce": true
+  }
+ ],
+ "nodeGroups": [],
+ "activeVersion": null,
+ "meta": {
+  "aiBuilderAssisted": true,
+  "builderVariant": "mcp"
+ }
+}

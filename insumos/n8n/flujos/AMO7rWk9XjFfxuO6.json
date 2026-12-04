@@ -1,0 +1,900 @@
+{
+ "id": "AMO7rWk9XjFfxuO6",
+ "name": "[SLA-MON] Monitoreo operativo SLA 7h - UAndes 6925781",
+ "active": false,
+ "isArchived": false,
+ "versionId": "af8d689b-da8a-45f3-ae9b-30955ec0eee2",
+ "activeVersionId": null,
+ "triggerCount": 2,
+ "nodeCount": 25,
+ "createdAt": "2026-08-05T04:31:54.452Z",
+ "updatedAt": "2026-10-21T17:44:52.326Z",
+ "settings": {
+  "executionOrder": "v1",
+  "availableInMCP": true,
+  "timezone": "America/Santiago",
+  "saveDataErrorExecution": "all",
+  "saveDataSuccessExecution": "all",
+  "binaryMode": "separate",
+  "errorWorkflow": "FuLzp6xuO1wMw6GC"
+ },
+ "tags": [],
+ "parentFolderId": null,
+ "description": "Monitoreo operativo del SLA de 7 horas habiles. Solo lectura. Dictamina desde fechas durables de ticket, clasifica la causa de cada anomalia y alerta solo cuando hay accion humana pendiente. Ver SPEC_Monitoreo_SLA_UANDES_requirements.md v3.",
+ "canExecute": true,
+ "connections": {
+  "Ventana del dia": {
+   "main": [
+    [
+     {
+      "node": "Plan de busquedas",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Plan de busquedas": {
+   "main": [
+    [
+     {
+      "node": "Consultar HubSpot",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Consultar HubSpot": {
+   "main": [
+    [
+     {
+      "node": "Plan de asociaciones",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Plan de asociaciones": {
+   "main": [
+    [
+     {
+      "node": "Consultar asociaciones",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Consultar asociaciones": {
+   "main": [
+    [
+     {
+      "node": "Plan de contactos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Plan de contactos": {
+   "main": [
+    [
+     {
+      "node": "Consultar contactos",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Dictaminar y clasificar": {
+   "main": [
+    [
+     {
+      "node": "Hay caso de negocio?",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Hay senal de infra?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Hay caso de negocio?": {
+   "main": [
+    [
+     {
+      "node": "Correo negocio",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Hay senal de infra?": {
+   "main": [
+    [
+     {
+      "node": "Correo infra",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Cada 30 min jornada CL": {
+   "main": [
+    [
+     {
+      "node": "Leer corrida anterior",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Leer corrida anterior": {
+   "main": [
+    [
+     {
+      "node": "Ventana del dia",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Correo negocio": {
+   "main": [
+    [
+     {
+      "node": "Guardar estado?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Guardar estado?": {
+   "main": [
+    [
+     {
+      "node": "Guardar corrida",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Consultar contactos": {
+   "main": [
+    [
+     {
+      "node": "Plan de gestion",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Webhook - Corrida por fecha": {
+   "main": [
+    [
+     {
+      "node": "Ventana del dia",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Plan de gestion": {
+   "main": [
+    [
+     {
+      "node": "Plan de lotes",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Plan de lotes": {
+   "main": [
+    [
+     {
+      "node": "Consultar gestion",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Consultar gestion": {
+   "main": [
+    [
+     {
+      "node": "Plan de atribucion",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Plan de atribucion": {
+   "main": [
+    [
+     {
+      "node": "Consultar atribucion",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Consultar atribucion": {
+   "main": [
+    [
+     {
+      "node": "Rearmar por contacto",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Rearmar por contacto": {
+   "main": [
+    [
+     {
+      "node": "Dictaminar y clasificar",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "field": "cronExpression",
+       "expression": "7,37 9-19 * * 1-5"
+      }
+     ]
+    }
+   },
+   "id": "2edce08c-e7b6-4071-a037-77be634f7e8c",
+   "name": "Cada 30 min jornada CL",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.3,
+   "position": [
+    -64,
+    0
+   ],
+   "disabled": false
+  },
+  {
+   "parameters": {
+    "jsCode": "// Acepta una FECHA opcional para reconstruir un dia pasado. Sin fecha, corre hoy.\n// Esto recien es posible desde que las interacciones se consultan por contacto y por su\n// propia ventana: mientras se barria el dia en curso, pedir el viernes habria mirado el lunes.\nconst CLOFF = 4 * 3600000, DAY = 86400000;\nconst inp = $input.first() ? ($input.first().json || {}) : {};\nconst cuerpo = inp.body || inp;\nconst pedida = cuerpo.fecha || null;\nconst AHORA = Date.now();\nlet hoyCL, esHistorico = false;\nif (pedida && /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(String(pedida))) {\n  const partes = String(pedida).split('-').map(Number);\n  hoyCL = Date.UTC(partes[0], partes[1] - 1, partes[2]) + CLOFF;\n  esHistorico = true;\n} else {\n  const c = new Date(AHORA - CLOFF);\n  hoyCL = Date.UTC(c.getUTCFullYear(), c.getUTCMonth(), c.getUTCDate()) + CLOFF;\n}\nconst finHoy = hoyCL + DAY;\nreturn [{ json: {\n  hoyCL: hoyCL,\n  finHoy: finHoy,\n  // En una corrida historica el \"ahora\" es el cierre de ese dia, no el reloj de pared.\n  ahora: esHistorico ? finHoy : AHORA,\n  esHistorico: esHistorico,\n  desdeIncremental: AHORA - 35 * 60000,\n  fecha: new Date(hoyCL - CLOFF + DAY / 2).toISOString().slice(0, 10),\n  horaCL: esHistorico ? 'd\\u00eda completo' : new Date(AHORA).toLocaleTimeString('es-CL', { timeZone: 'America/Santiago', hour: '2-digit', minute: '2-digit' }),\n  pipeline: '827192677'\n} }];"
+   },
+   "id": "72b3311a-baf7-46af-8fee-0f1364114f05",
+   "name": "Ventana del dia",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    224,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const v = $json;\nconst hoy = String(v.hoyCL), fin = String(v.finHoy);\nconst PIPE = { propertyName: 'hs_pipeline', operator: 'EQ', value: v.pipeline };\n// Camino por negocio (1 negocio = 1 ticket): sus tickets traen sla_ciclo_generacion y los vigila [SLA-N] Vigia por ticket.\n// Este monitor juzga con reglas del camino por contacto, asi que los deja afuera (Roman, 30-sep). Sin efecto mientras no existan.\nconst NEG = { propertyName: 'sla_ciclo_generacion', operator: 'NOT_HAS_PROPERTY' };\n// Ticket viejo que el decisor del camino por negocio cerro al darle su ticket por negocio (Roman, 1-oct): queda en Asignado\n// con generacion «contacto». Su incumplimiento sigue contando aca; su cierre NO cuenta como «respeto» (no lo gestiono nadie).\n// Sin efecto mientras el camino por negocio este apagado: hoy ningun ticket real tiene esa generacion.\nconst VIEJO_CERRADO = { propertyName: 'sla_ciclo_generacion', operator: 'EQ', value: 'contacto' };\nconst q = [];\nconst add = (key, url, filters, props, limit, sort) => q.push({ key: key, url: url, body: { filterGroups: [{ filters: filters }], properties: props, limit: limit || 1, sorts: [sort || { propertyName: 'hs_object_id', direction: 'ASCENDING' }] } });\nconst addOr = (key, url, grupos, props, limit) => q.push({ key: key, url: url, body: { filterGroups: grupos.map(g => ({ filters: g })), properties: props, limit: limit || 1, sorts: [{ propertyName: 'hs_object_id', direction: 'ASCENDING' }] } });\nconst TK = 'https://api.hubapi.com/crm/v3/objects/tickets/search';\nconst CO = 'https://api.hubapi.com/crm/v3/objects/contacts/search';\nconst rango = (p) => [{ propertyName: p, operator: 'GTE', value: hoy }, { propertyName: p, operator: 'LT', value: fin }];\nconst PROPS_TK = ['subject', 'hs_pipeline_stage', 'hs_lastmodifieddate', 'fecha_del_ultimo_incumplimiento_del_sla', 'hs_v2_date_entered_1224888193', 'nsla_re_iniciar_ciclo', 'fecha_de_vencimiento_de_sla', 'hubspot_owner_id'];\nconst NOM = ['email', 'firstname', 'lastname', 'hs_lastmodifieddate'];\n\n// Boca del embudo: leads cuyo reloj de SLA arranco en el dia consultado.\nadd('cnt_entraron', CO, rango('fecha_de_asignacion_al_propietario_backend'), ['email'], 1);\n\n// Reasignados en el dia consultado.\naddOr('cnt_incumplio', TK, [NEG, VIEJO_CERRADO].map(g => [PIPE, g].concat(rango('fecha_del_ultimo_incumplimiento_del_sla'))), ['subject'], 1);\n\n// Conservaron = entraron a Asignado ese dia y SIN incumplimiento estampado ese dia. Sin la\n// exclusion un ticket reasignado caia en los dos baldes, porque al reasignarse vuelve a\n// entrar a Asignado, y el total del encabezado venia inflado.\nconst SIN_INCUMP = [\n  [{ propertyName: 'fecha_del_ultimo_incumplimiento_del_sla', operator: 'NOT_HAS_PROPERTY' }],\n  [{ propertyName: 'fecha_del_ultimo_incumplimiento_del_sla', operator: 'LT', value: hoy }]\n];\naddOr('cnt_respeto', TK, SIN_INCUMP.map(x => [PIPE, NEG].concat(rango('hs_v2_date_entered_1224888193')).concat(x)), ['subject'], 1);\n\naddOr('casos_incumplio', TK, [NEG, VIEJO_CERRADO].map(g => [PIPE, g].concat(rango('fecha_del_ultimo_incumplimiento_del_sla'))), PROPS_TK, 100);\naddOr('casos_respeto', TK, SIN_INCUMP.map(x => [PIPE, NEG].concat(rango('hs_v2_date_entered_1224888193')).concat(x)), PROPS_TK, 100);\n\n// Bucle de reasignacion. UMBRAL 2, no 4: la regla del negocio es dos reasignaciones o mas.\n// Corregido el 2026-08-11; el filtro estaba en 4 y ocultaba todos los leads con 2 y 3.\n// Se acota al RANGO del dia, no a \"desde hoy\", para que una corrida historica no arrastre\n// todo lo modificado despues de esa fecha.\nadd('bucle', TK, [PIPE, NEG,\n  { propertyName: 'cuantas_veces_se_reasigno_el_ticket_de_lead', operator: 'GTE', value: '2' }].concat(rango('hs_lastmodifieddate')),\n  ['subject', 'cuantas_veces_se_reasigno_el_ticket_de_lead', 'hubspot_owner_id', 'hs_pipeline_stage', 'nsla_re_iniciar_ciclo', 'fecha_de_vencimiento_de_sla', 'hs_lastmodifieddate'], 100,\n  { propertyName: 'cuantas_veces_se_reasigno_el_ticket_de_lead', direction: 'DESCENDING' });\n\n// Estado ACTUAL del portal, no del dia consultado: esta consulta no tiene fecha.\nadd('dup_tickets', CO, [{ propertyName: 'conteo_de_tickets_de_asignacion_de_leads', operator: 'GT', value: '1' }],\n  NOM.concat(['conteo_de_tickets_de_asignacion_de_leads', 'hubspot_owner_id', 'fecha_de_vencimiento_de_sla']), 100,\n  { propertyName: 'conteo_de_tickets_de_asignacion_de_leads', direction: 'DESCENDING' });\n\nadd('reloj_no_corrio', CO, [{ propertyName: 'hubspot_owner_id', operator: 'HAS_PROPERTY' }, { propertyName: 'hubspot_owner_assigneddate', operator: 'GTE', value: hoy }, { propertyName: 'hubspot_owner_assigneddate', operator: 'LT', value: String(v.ahora - 20 * 60000) }, { propertyName: 'fecha_de_vencimiento_de_sla', operator: 'NOT_HAS_PROPERTY' }], NOM.concat(['hubspot_owner_id', 'hubspot_owner_assigneddate']), 50);\nadd('huerfano', CO, [{ propertyName: 'owner_saliente', operator: 'HAS_PROPERTY' }, { propertyName: 'hubspot_owner_id', operator: 'NOT_HAS_PROPERTY' }], NOM.concat(['owner_saliente']), 50);\n\nreturn q.map((x) => ({ json: Object.assign({}, v, x) }));\n"
+   },
+   "id": "18b0459c-35a1-40b4-a9f3-6bc7f266debb",
+   "name": "Plan de busquedas",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    224,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $json.url }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBearerAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body) }}",
+    "options": {
+     "batching": {
+      "batch": {
+       "batchSize": 2,
+       "batchInterval": 1200
+      }
+     },
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     },
+     "timeout": 30000
+    }
+   },
+   "id": "9cdd50e5-b74a-41e8-ae0d-7a47f1d13f75",
+   "name": "Consultar HubSpot",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    448,
+    0
+   ],
+   "retryOnFail": true,
+   "maxTries": 4,
+   "waitBetweenTries": 3000,
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "httpBearerAuth": {
+     "id": "kEJk9Qdme2RPyTsD",
+     "name": "UABLENDED Doc"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "const plan = $('Plan de busquedas').all().map(i => i.json);\nconst res = $input.all().map(i => i.json);\nconst v = plan[0] || {};\nconst B = {};\nplan.forEach((p, i) => { const r = res[i] || {}; B[p.key] = r.body || {}; });\nconst ids = (k) => (((B[k] || {}).results) || []).map(x => String(x.id));\nconst tickets = Array.from(new Set(ids('casos_incumplio').concat(ids('casos_respeto'))));\nconst q = [];\nif (tickets.length) q.push({ key: 'assoc_tickets', url: 'https://api.hubapi.com/crm/v4/associations/tickets/contacts/batch/read', body: { inputs: tickets.slice(0, 100).map(id => ({ id: id })) } });\nif (!q.length) q.push({ key: 'noop', url: 'https://api.hubapi.com/crm/v3/objects/contacts/search', body: { filterGroups: [{ filters: [{ propertyName: 'email', operator: 'HAS_PROPERTY' }] }], limit: 1 } });\nreturn q.map(x => ({ json: Object.assign({}, v, x) }));"
+   },
+   "id": "07d1af48-dd2e-41ab-8819-3a5ba9b2e3cf",
+   "name": "Plan de asociaciones",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    672,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $json.url }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBearerAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body) }}",
+    "options": {
+     "batching": {
+      "batch": {
+       "batchSize": 2,
+       "batchInterval": 1200
+      }
+     },
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     },
+     "timeout": 30000
+    }
+   },
+   "id": "967bea3d-a98a-436b-8ab5-b116ffe5500e",
+   "name": "Consultar asociaciones",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    880,
+    0
+   ],
+   "retryOnFail": true,
+   "maxTries": 4,
+   "waitBetweenTries": 3000,
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "httpBearerAuth": {
+     "id": "kEJk9Qdme2RPyTsD",
+     "name": "UABLENDED Doc"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "const planA = $('Plan de asociaciones').all().map(i => i.json);\nconst res = $input.all().map(i => i.json);\nconst v = planA[0] || {};\nconst set = new Set();\nplanA.forEach((p, i) => {\n  const r = res[i] || {};\n  (((r.body || {}).results) || []).forEach(x => { (x.to || []).forEach(t => set.add(String(t.toObjectId))); });\n});\nconst lista = Array.from(set);\n// ADR-H18: NO se trae gestion_comercial_valida_fecha. El verificador no la lee, y el monitor\n// es un control compensatorio DEL verificador: juzgar con un insumo que el juez no usa no\n// verifica al juez, mide otra cosa y produce divergencias que no son defectos.\nconst PROPS = ['email', 'firstname', 'lastname', 'hubspot_owner_id', 'owner_saliente', 'fecha_de_asignacion_al_propietario_backend', 'fecha_de_vencimiento_de_sla', 'sla_calculo_confirmado', 'sla_resultado_verificacion', 'sla_verificacion_fecha', 'estatus_de_gestion', 'tiempo_matriculado_v2', 'recent_deal_close_date'];\nconst HIST = ['hubspot_owner_id', 'sla_verificacion_fecha'];\n\nif (!lista.length) {\n  return [{ json: Object.assign({}, v, { key: 'noop', url: 'https://api.hubapi.com/crm/v3/objects/contacts/search', body: { filterGroups: [{ filters: [{ propertyName: 'email', operator: 'HAS_PROPERTY' }] }], limit: 1 } }) }];\n}\n\n// HubSpot limita a 50 inputs por lote cuando se pide propertiesWithHistory. Se trocea.\nconst out = [];\nfor (let i = 0; i < lista.length; i += 50) {\n  out.push({ json: Object.assign({}, v, {\n    key: 'contactos_' + (i / 50),\n    url: 'https://api.hubapi.com/crm/v3/objects/contacts/batch/read',\n    body: { inputs: lista.slice(i, i + 50).map(id => ({ id: id })), properties: PROPS, propertiesWithHistory: HIST }\n  }) });\n}\nreturn out;"
+   },
+   "id": "3d15c77b-9141-41da-903f-d3d3d6f70b50",
+   "name": "Plan de contactos",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1104,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $json.url }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBearerAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body) }}",
+    "options": {
+     "batching": {
+      "batch": {
+       "batchSize": 2,
+       "batchInterval": 1200
+      }
+     },
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     },
+     "timeout": 30000
+    }
+   },
+   "id": "aa2fbf8c-04d2-4356-9ee5-285712b5633b",
+   "name": "Consultar contactos",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    1328,
+    0
+   ],
+   "retryOnFail": true,
+   "maxTries": 4,
+   "waitBetweenTries": 3000,
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "httpBearerAuth": {
+     "id": "kEJk9Qdme2RPyTsD",
+     "name": "UABLENDED Doc"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "jsCode": "const V = $('Ventana del dia').first().json;\nconst planB = $('Plan de busquedas').all().map(i => i.json);\nconst resB = $('Consultar HubSpot').all().map(i => i.json);\nconst planA = $('Plan de asociaciones').all().map(i => i.json);\nconst resA = $('Consultar asociaciones').all().map(i => i.json);\nconst resC = $('Consultar contactos').all().map(i => i.json);\nconst planG = $('Plan de gestion').all().map(i => i.json);\nconst ok = (s) => s === 200 || s === 207;\n\nconst PORTAL = '6925781';\nconst LK = (id) => 'https://app.hubspot.com/contacts/' + PORTAL + '/record/0-1/' + id;\nconst LKT = (id) => 'https://app.hubspot.com/contacts/' + PORTAL + '/record/0-5/' + id;\nconst LKC = (id) => 'https://app.hubspot.com/calls/' + PORTAL + '/review/' + id;\nconst WA = ['233e2259-89d7-407d-aaca-136783b66da4', 'e6279c73-8f70-4f5e-830b-b64a80b74608', '44dd8bc6-9e2f-41c9-a058-f354fc6ea1f7', '37985e39-9066-445f-acee-5bdb90cf1550'];\nconst DISPO = { 'f240bbac-87c9-4f6e-bf70-924b57d47db7': 'Contest\\u00f3', '73a0d17f-1163-4015-bdd5-ec830791da20': 'No contest\\u00f3', '9d9162e7-6cf3-4944-bf63-4dff82258764': 'Ocupado', '17b47fee-58de-441e-a44c-c6300d46f273': 'N\\u00famero incorrecto', '38eca6a8-f347-4289-9e97-53d758747199': 'Videollamada', '233e2259-89d7-407d-aaca-136783b66da4': 'WhatsApp contestado', 'e6279c73-8f70-4f5e-830b-b64a80b74608': 'WhatsApp sin respuesta', '44dd8bc6-9e2f-41c9-a058-f354fc6ea1f7': 'contesta whatsOn', '37985e39-9066-445f-acee-5bdb90cf1550': 'no contesta whatsOn' };\nconst DIRTXT = { OUTBOUND: 'saliente', INBOUND: 'entrante' };\nconst TIPOTXT = { call: 'llamadas', email: 'correos', wa: 'WhatsApp' };\nconst toMs = (v) => { if (!v) return null; const m = new Date(v).getTime(); return isNaN(m) ? null : m; };\n\nconst errores = [];\nconst B = {};\nplanB.forEach((p, i) => { const r = resB[i] || {}; if (!ok(r.statusCode)) errores.push({ q: p.key, status: r.statusCode }); B[p.key] = r.body || {}; });\nconst A = {};\nplanA.forEach((p, i) => { const r = resA[i] || {}; if (!ok(r.statusCode)) errores.push({ q: p.key, status: r.statusCode }); A[p.key] = r.body || {}; });\nconst CT = {};\nresC.forEach((r, i) => { if (!ok(r.statusCode)) { errores.push({ q: 'contactos_' + i, status: r.statusCode }); return; } (((r.body || {}).results) || []).forEach(x => { CT[String(x.id)] = { p: x.properties || {}, h: x.propertiesWithHistory || {} }; }); });\n\nconst truncadas = [];\nplanB.forEach((p, i) => {\n  if (String(p.key).indexOf('cnt_') === 0 || p.key === 'noop') return;\n  const lim = Number((p.body || {}).limit) || 0;\n  const n = (((resB[i] || {}).body || {}).results || []).length;\n  if (lim && n >= lim) truncadas.push(p.key + ' ' + n + '/' + lim);\n});\n\n// Las ventanas y los hechos observados se calculan una sola vez en Plan de gestion y viajan\n// en el item portador. Consulta y dictamen miden el mismo plazo por construccion.\nconst portador = planG.filter(x => x && x.key === 'VENTANAS')[0] || {};\nconst VENT = portador.ventanas || {};\nconst VENTC = portador.porCid || {};\nconst ventanaDe = (tkid, cid) => VENT[String(tkid)] || VENT[String(VENTC[String(cid)])] || null;\n\nconst planPorCid = {};\nplanG.forEach(p => { if (p.cid) planPorCid[p.cid] = (planPorCid[p.cid] || 0) + 1; });\nconst casosTotal = Number(portador.casosTotal) || 0;\nconst casosPedidos = Number(portador.casosPedidos) || 0;\nconst R = {};\nconst eng = {};\nlet gErrores = 0;\nconst idxDe = (it) => { const pi = it.pairedItem; if (pi && typeof pi.item === 'number') return pi.item; if (Array.isArray(pi) && pi.length && typeof pi[0].item === 'number') return pi[0].item; return null; };\n$input.all().forEach(it => {\n  const idx = idxDe(it);\n  if (idx === null || idx < 0 || idx >= planG.length) return;\n  const p = planG[idx];\n  if (!p || !p.cid) return;\n  if (!R[p.cid]) R[p.cid] = { vistas: 0, fallos: [], trunc: false, n: { call: 0, email: 0, wa: 0, otros: 0 } };\n  const S = R[p.cid];\n  S.vistas++;\n  const r = it.json || {};\n  if (typeof r.total !== 'number') { const m = (r.error && (r.error.message || r.error.description)) || r.message || 'la respuesta no trajo el campo total'; S.fallos.push(TIPOTXT[p.tipo] + ' (' + String(m).slice(0, 120) + ')'); gErrores++; return; }\n  const rs = (r.results || []);\n  if (p.tipo === 'wa') { let w = 0, o = 0; rs.forEach(x => { if (((x.properties || {}).hs_communication_channel_type) === 'WHATS_APP') w++; else o++; }); S.n.wa = w; S.n.otros = o; }\n  else S.n[p.tipo] = rs.length;\n  if (p.tope && rs.length >= p.tope) S.trunc = true;\n  if (!eng[p.cid]) eng[p.cid] = [];\n  rs.forEach(x => {\n    const q = x.properties || {};\n    eng[p.cid].push({ tipo: p.tipo, id: String(x.id), ts: toMs(q.hs_timestamp), owner: q.hubspot_owner_id ? String(q.hubspot_owner_id) : null, canal: q.hs_communication_channel_type || null, dir: p.tipo === 'call' ? (q.hs_call_direction || null) : (p.tipo === 'email' ? (q.hs_email_direction || null) : null), est: p.tipo === 'call' ? (q.hs_call_status || null) : (p.tipo === 'email' ? (q.hs_email_status || null) : null), dispo: q.hs_call_disposition || null });\n  });\n});\n\nconst tk2ct = {};\n(((A.assoc_tickets || {}).results) || []).forEach(x => { const to = (x.to || []).filter(t => (t.associationTypes || []).some(a => String(a.typeId) === '142'))[0] || (x.to || [])[0]; if (to) tk2ct[String(x.from.id)] = String(to.toObjectId); });\n\nfunction califica(e) { if (e.tipo === 'call') return true; if (e.tipo === 'email') return e.dir === 'EMAIL' && e.est !== 'SCHEDULED'; return e.canal === 'WHATS_APP'; }\nfunction juezLaCuenta(e) { if (e.tipo === 'call') return (e.dir === 'OUTBOUND' && e.est === 'COMPLETED') || (e.dispo && WA.indexOf(e.dispo) >= 0); if (e.tipo === 'email') return e.est === 'SENT'; return true; }\n\nconst casos = [];\nconst evaluar = (key, desenlace) => {\n  (((B[key] || {}).results) || []).forEach(tk => {\n    const cid = tk2ct[String(tk.id)];\n    if (!cid || !CT[cid]) return;\n    const cp = CT[cid].p;\n    const vt = ventanaDe(tk.id, cid);\n    if (!vt) {\n      casos.push({ cid: cid, tkid: String(tk.id), nombre: ((cp.firstname || '') + ' ' + (cp.lastname || '')).trim() || cp.email || cid, desenlace: desenlace, sinVentana: true, gestion: false, ausenciaConfirmada: false, certeza: 'no se pudo establecer su plazo: la ficha no tiene fecha de asignaci\\u00f3n o de vencimiento, y el ticket no tiene incumplimiento estampado', det: '-', ancla: null, cierre: null, origen: 'ninguna', terceros: 0, tercerosDet: [], reasignado: false, matriculaEnVentana: false });\n      return;\n    }\n    const ancla = vt.ancla, cierre = vt.cierre;\n    const ownerRef = vt.ownerResp || (cp.hubspot_owner_id ? String(cp.hubspot_owner_id) : null);\n    let gestion = null, noContada = null, terceros = 0;\n    const tercerosDet = [];\n    (eng[cid] || []).forEach(e => {\n      if (e.ts === null || !califica(e)) return;\n      const mio = (ownerRef === null || e.owner === ownerRef);\n      if (mio) { if (!gestion) gestion = e; if (!juezLaCuenta(e) && !noContada) noContada = e; }\n      else { terceros++; if (tercerosDet.length < 3) tercerosDet.push(e); }\n    });\n    const tMat = toMs(cp.tiempo_matriculado_v2);\n    const matriculaEnVentana = (tMat !== null && tMat >= ancla && tMat <= cierre);\n    const S = R[cid] || { vistas: 0, fallos: [], trunc: false, n: { call: 0, email: 0, wa: 0, otros: 0 } };\n    const esperadas = planPorCid[cid] || 0;\n    const det = S.n.call + ' llamadas, ' + S.n.email + ' correos y ' + S.n.wa + ' WhatsApp' + (S.n.otros ? ', m\\u00e1s ' + S.n.otros + ' de otro canal' : '');\n    let confirmada = true;\n    let certeza = 'sin actividad de nadie en su ventana: ' + det;\n    if (esperadas === 0) { confirmada = false; certeza = 'no entr\\u00f3 en el cupo de ' + casosPedidos + ' casos de esta corrida, no se consult\\u00f3 su actividad'; }\n    else if (S.fallos.length) { confirmada = false; certeza = 'la API rechaz\\u00f3 la consulta de ' + S.fallos.join(' y '); }\n    else if (S.vistas < esperadas) { confirmada = false; certeza = 'solo volvieron ' + S.vistas + ' de ' + esperadas + ' consultas de actividad'; }\n    else if (S.trunc) { confirmada = false; certeza = '25 interacciones o m\\u00e1s de un mismo tipo, la lectura se corta en 25 y puede haber gesti\\u00f3n que no veo'; }\n    else if (terceros) { confirmada = false; certeza = terceros + ' interacci' + (terceros === 1 ? '\\u00f3n' : 'ones') + ' en el plazo, pero registrada' + (terceros === 1 ? '' : 's') + ' a nombre de otro usuario, no del propietario responsable del ciclo'; }\n    // ADR-H17: la gestion en el hueco entre el estampado y el vencimiento de la ficha CUENTA.\n    const gestionTrasEstampado = !!(gestion && vt.incMs && gestion.ts > vt.incMs);\n    casos.push({ cid: cid, tkid: String(tk.id), nombre: ((cp.firstname || '') + ' ' + (cp.lastname || '')).trim() || cp.email || cid,\n      desenlace: desenlace, sinVentana: false, gestion: !!gestion, ev: gestion, noContada: noContada,\n      terceros: terceros, tercerosDet: tercerosDet, ausenciaConfirmada: confirmada, certeza: certeza, det: det,\n      tMat: tMat, matriculaEnVentana: matriculaEnVentana,\n      ancla: ancla, cierre: cierre, origen: vt.origen, anclaFicha: vt.anclaFicha, cierreFicha: vt.cierreFicha,\n      reasignado: !!vt.reasignado, ownerResp: ownerRef, ownerNuevo: vt.ownerNuevo,\n      estampadoTemprano: !!vt.estampadoTemprano, huecoMs: vt.huecoMs || 0,\n      fichaIncoherente: !!vt.fichaIncoherente, desvioMin: vt.desvioMin || 0,\n      gestionTrasEstampado: gestionTrasEstampado });\n  });\n};\nevaluar('casos_incumplio', 'incumplio');\nevaluar('casos_respeto', 'respeto');\n\nconst tot = (k) => { const b = B[k]; return (b && typeof b.total === 'number') ? b.total : null; };\nconst cEntraron = tot('cnt_entraron');\nconst cIncum = tot('cnt_incumplio') || 0, cResp = tot('cnt_respeto') || 0;\nconst nSinPlazo = (((B.reloj_no_corrio || {}).results) || []).length;\nconst nHuerfanos = (((B.huerfano || {}).results) || []).length;\n\nconst inc = (c) => c.desenlace === 'incumplio';\nconst matriculados = casos.filter(c => !c.gestion && c.matriculaEnVentana);\n// Tres desenlaces con acciones distintas, separados por un hecho medido: rot\\u00f3 o no rot\\u00f3.\nconst malReasignados = casos.filter(c => inc(c) && c.gestion && c.reasignado);\nconst estampadoFalso = casos.filter(c => inc(c) && c.gestion && !c.reasignado);\nconst sinRotar = casos.filter(c => inc(c) && !c.gestion && !c.reasignado && !c.matriculaEnVentana && !c.sinVentana);\nconst correctos = casos.filter(c => inc(c) && !c.gestion && c.reasignado && !c.matriculaEnVentana && c.ausenciaConfirmada);\nconst revisarIncum = casos.filter(c => inc(c) && !c.gestion && c.reasignado && !c.matriculaEnVentana && !c.ausenciaConfirmada);\nconst sinPlazoCaso = casos.filter(c => c.sinVentana);\nconst sinGestion = casos.filter(c => !inc(c) && !c.gestion && !c.matriculaEnVentana && !c.sinVentana);\nconst conGestion = casos.filter(c => !inc(c) && c.gestion);\nconst matIncum = matriculados.filter(inc).length;\nconst revisados = casos.filter(inc).length;\nconst nRotaron = casos.filter(c => inc(c) && c.reasignado).length;\nconst nRecon = casos.filter(c => c.origen === 'reconstruida').length;\nconst anomalias = casos.filter(c => c.estampadoTemprano || c.fichaIncoherente);\n\nconst bucles = (((B.bucle || {}).results) || []).map(t => { const p = t.properties || {}; return { id: String(t.id), nombre: p.subject || String(t.id), n: parseInt(p.cuantas_veces_se_reasigno_el_ticket_de_lead || '0', 10), activo: p.nsla_re_iniciar_ciclo === 'true' }; }).sort((a, b) => b.n - a.n);\nconst dupTotal = tot('dup_tickets');\nconst dups = (((B.dup_tickets || {}).results) || []).map(c => { const p = c.properties || {}; return { cid: String(c.id), nombre: ((p.firstname || '') + ' ' + (p.lastname || '')).trim() || p.email || String(c.id), n: parseInt(p.conteo_de_tickets_de_asignacion_de_leads || '0', 10), vence: toMs(p.fecha_de_vencimiento_de_sla) }; }).sort((a, b) => b.n - a.n);\n\nlet prev = null;\ntry { const p = $('Leer corrida anterior').all().map(i => i.json).filter(x => x && x.clave === 'ultima'); if (p.length) prev = p[0]; } catch (e) { prev = null; }\nconst prevSet = new Set(String((prev && prev.firmaCasos) || '').split(/[,|]/).filter(Boolean));\nconst puedoMarcarNuevos = !!prev && prevSet.size > 0;\nconst esNuevo = (id) => puedoMarcarNuevos && !prevSet.has(String(id));\nconst reportados = matriculados.concat(malReasignados, estampadoFalso, sinRotar, revisarIncum, sinGestion, sinPlazoCaso).map(c => c.cid);\nconst firma = Array.from(new Set(reportados)).sort().join(',') + '|' + bucles.map(b => b.id).sort().join(',') + '|' + dups.map(d => d.cid).sort().join(',') + '|' + (truncadas.length ? 'trunc' : '');\nconst nNuevos = reportados.filter(esNuevo).length + bucles.filter(b => esNuevo(b.id)).length + dups.filter(d => esNuevo(d.cid)).length;\n\nconst num = (v) => (typeof v === 'number' && !isNaN(v)) ? v : null;\nconst pSinPlazo = prev ? num(prev.sinPlazo) : null;\nconst dSinPlazo = pSinPlazo === null ? null : (nSinPlazo - pSinPlazo);\n\nconst hayErr = errores.length > 0;\nconst estado = hayErr ? 'ciego' : ((reportados.length || bucles.length || dups.length) ? 'casos' : 'sinNovedad');\n\nconst esc = (s) => String(s === null || s === undefined ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst OPT = { timeZone: 'America/Santiago' };\nconst soloHora = (t) => new Date(t).toLocaleTimeString('es-CL', { timeZone: 'America/Santiago', hour: '2-digit', minute: '2-digit' });\nconst fechaCorta = (t) => new Date(t).toLocaleDateString('es-CL', { timeZone: 'America/Santiago', day: '2-digit', month: '2-digit' });\nconst fechaLarga = (t) => new Date(t).toLocaleDateString('es-CL', { timeZone: 'America/Santiago', day: '2-digit', month: '2-digit', year: 'numeric' });\nconst diaCL = (t) => new Date(t).toLocaleDateString('es-CL', OPT);\nconst hora = (t) => { if (!t) return '-'; if (t >= V.hoyCL && t < V.finHoy) return soloHora(t); return fechaCorta(t) + ' ' + soloHora(t); };\nconst plazo = (a, b) => { if (!a && !b) return '-'; if (!a || !b) return hora(a) + ' a ' + hora(b); if (diaCL(a) === diaCL(b)) return soloHora(a) + ' a ' + soloHora(b); return fechaCorta(a) + ' ' + soloHora(a) + ' a ' + fechaCorta(b) + ' ' + soloHora(b); };\nconst ORIGTXT = { 'ficha-intacta': 'la ficha, que nadie reescribi\\u00f3', 'reconstruida': 'reconstruida desde el incumplimiento', 'ficha': 'la ficha' };\n// Cada plazo declara DE DONDE sale, y la ventana alternativa se muestra solo cuando difiere.\nconst plazoCol = (c) => {\n  if (c.ancla === null && c.cierre === null) return '-';\n  let s = plazo(c.ancla, c.cierre) + '<br><span style=\"color:#aaa;font-size:11px\">' + (ORIGTXT[c.origen] || c.origen) + '</span>';\n  if (c.origen === 'reconstruida' && (c.anclaFicha || c.cierreFicha)) s += '<br><span style=\"color:#aaa;font-size:11px\">ficha ahora: ' + plazo(c.anclaFicha, c.cierreFicha) + '</span>';\n  return s;\n};\nconst banderas = (c) => {\n  const f = [];\n  if (c.estampadoTemprano) f.push('el incumplimiento se estamp\\u00f3 ' + Math.round(c.huecoMs / 60000) + ' min ANTES de vencer su ficha');\n  if (c.fichaIncoherente) f.push('su ficha no mide siete horas h\\u00e1biles: desv\\u00eda ' + c.desvioMin + ' min');\n  if (c.gestionTrasEstampado) f.push('gestion\\u00f3 despu\\u00e9s del estampado, todav\\u00eda dentro de su plazo');\n  return f.length ? '<br><span style=\"color:#854f0b;font-size:11px\">' + f.map(esc).join(' &middot; ') + '</span>' : '';\n};\nconst TD = 'border:1px solid #e6e6e6;padding:8px;text-align:left;vertical-align:top';\nconst TH = 'border:1px solid #e6e6e6;padding:8px;text-align:left;background:#fafafa;font-weight:600';\nconst W = 'font-family:-apple-system,Segoe UI,Arial,sans-serif;font-size:15px;line-height:1.55;color:#1a1a1a;max-width:960px';\nconst H2 = 'font-size:19px;margin:0 0 4px;font-weight:600';\nconst H3 = 'font-size:16px;margin:26px 0 4px;font-weight:600';\nconst P = 'margin:0 0 10px;color:#444';\nconst ACC = 'margin:6px 0 12px;padding:9px 12px;background:#f0f7ff;border-left:3px solid #2f6fed;border-radius:3px';\nconst AMB = 'margin:6px 0 12px;padding:9px 12px;background:#faeeda;border-left:3px solid #854f0b;border-radius:3px';\nconst ROJ = 'margin:6px 0 12px;padding:9px 12px;background:#fff5f5;border-left:3px solid #c0392b;border-radius:3px';\nconst HR = '<hr style=\"margin:20px 0;border:none;border-top:1px solid #eee\">';\nconst NUEVO = '<span style=\"display:inline-block;margin-left:6px;padding:1px 6px;background:#2f6fed;color:#fff;border-radius:3px;font-size:11px;vertical-align:middle\">nuevo</span>';\nconst PIE = '<p style=\"margin:22px 0 0;color:#999;font-size:12px\">Portal 6925781 &middot; ' + V.fecha + ' ' + V.horaCL + ' &middot; solo lectura</p></div>';\nfunction porQue(e) { if (!e) return '-'; if (e.tipo === 'email') return e.est ? 'estado ' + String(e.est).toLowerCase() : 'sin estado registrado'; if (e.tipo === 'wa') return 'criterio del juez'; const f = []; if (e.dir !== 'OUTBOUND') f.push(e.dir ? 'es ' + (DIRTXT[e.dir] || e.dir) : 'sin direcci\\u00f3n registrada'); if (e.est !== 'COMPLETED') f.push(e.est ? 'estado ' + String(e.est).toLowerCase() : 'sin estado registrado'); return f.join(' y ') || 'criterio del juez'; }\nfunction queEs(e) { if (!e) return 'ver ficha'; if (e.tipo === 'email') return 'Correo'; if (e.tipo === 'wa') return 'WhatsApp'; return 'Llamada &middot; ' + esc(DISPO[e.dispo] || 'sin resultado'); }\nfunction linkEv(e) { if (!e) return 'ver ficha'; return e.tipo === 'call' ? '<a href=\"' + LKC(e.id) + '\">' + queEs(e) + '</a>' : queEs(e); }\n// La evidencia del tercero se NOMBRA: tipo, hora, id del objeto y del usuario que la registro.\nfunction tercerosTxt(c) {\n  if (!c.terceros) return '<span style=\"color:#888\">-</span>';\n  const t = (c.tercerosDet || []).map(e => linkEv(e) + ' <span style=\"color:#888\">#' + esc(e.id) + '</span> &middot; ' + hora(e.ts) + '<br><span style=\"color:#888;font-size:11px\">la registr\\u00f3 el usuario ' + esc(e.owner || 'sin propietario') + ', no el ' + esc(c.ownerResp || 'sin propietario') + '</span>');\n  return t.join('<hr style=\"border:none;border-top:1px dotted #ddd;margin:4px 0\">') + (c.terceros > t.length ? '<br><span style=\"color:#888;font-size:11px\">y ' + (c.terceros - t.length) + ' m\\u00e1s</span>' : '');\n}\nfunction tabla(cols, filas) { const o = ['<table style=\"border-collapse:collapse;width:100%;font-size:14px\"><tr>']; cols.forEach(c => o.push('<th style=\"' + TH + '\">' + c + '</th>')); o.push('</tr>'); filas.forEach(f => { o.push('<tr>'); f.forEach(v => o.push('<td style=\"' + TD + '\">' + v + '</td>')); o.push('</tr>'); }); o.push('</table>'); return o.join(''); }\nfunction masFilas(total, mostradas) { return total > mostradas ? '<p style=\"margin:6px 0 0;color:#888;font-size:13px\">y ' + (total - mostradas) + ' m\\u00e1s, en el registro de la ejecuci\\u00f3n.</p>' : ''; }\nconst TOPE = 25;\nconst nuevoPrimero = (a, b) => (esNuevo(b.cid) ? 1 : 0) - (esNuevo(a.cid) ? 1 : 0);\nconst nom = (c) => '<a href=\"' + LK(c.cid) + '\">' + esc(c.nombre) + '</a>' + (esNuevo(c.cid) ? NUEVO : '') + banderas(c);\n\nconst h = [];\nh.push('<div style=\"' + W + '\">');\nif (estado === 'ciego') {\n  h.push('<h2 style=\"' + H2 + '\">El monitoreo no pudo trabajar en esta corrida</h2>');\n  h.push('<p style=\"' + P + '\">Fallaron ' + errores.length + ' consulta' + (errores.length === 1 ? '' : 's') + ' a HubSpot. <b>No s\\u00e9 cu\\u00e1ntos SLA vencieron ni si alguno est\\u00e1 mal.</b> Este correo no dice que todo est\\u00e9 bien: dice que no puedo saberlo.</p>');\n  h.push('<p style=\"color:#999;font-size:12px;margin:0\">' + errores.map(e => esc(e.q) + ' ' + esc(e.status)).join(' &middot; ') + '</p>');\n  h.push(PIE);\n} else {\n  h.push('<h2 style=\"' + H2 + '\">Hoy entraron ' + (cEntraron !== null ? cEntraron : '?') + ' leads al ciclo de SLA</h2>');\n  h.push('<p style=\"font-size:17px;margin:0 0 6px\">De los <b>' + (cIncum + cResp) + '</b> que vencieron hoy: <b>' + cIncum + ' con incumplimiento estampado</b> &middot; <b>' + cResp + ' sin incumplimiento</b>' + (nNuevos ? ' &middot; <span style=\"color:#2f6fed\">' + nNuevos + ' novedad' + (nNuevos === 1 ? '' : 'es') + '</span>' : '') + '</p>');\n  h.push('<p style=\"margin:0 0 14px;color:#888;font-size:13px\">Los que entraron y los que vencieron no son el mismo grupo: el plazo es de siete horas h\\u00e1biles, as\\u00ed que lo que entra hoy se resuelve hoy m\\u00e1s tarde o ma\\u00f1ana.</p>');\n  h.push('<div style=\"' + ACC + '\"><b>C\\u00f3mo se elige el plazo de cada uno, sin suponer nada.</b> El estampado de un incumplimiento no prueba que el lead haya cambiado de manos, as\\u00ed que no se deduce: se mide. Por cada caso se comparan dos fechas. Si el inicio que muestra la ficha es <b>anterior</b> al incumplimiento, nadie reescribi\\u00f3 la ficha y ese es el plazo verdadero. Si es <b>igual o posterior</b>, la ficha ya fue reescrita y describe el ciclo del ejecutivo siguiente, as\\u00ed que el plazo se reconstruye restando siete horas h\\u00e1biles al incumplimiento. Cada fila declara de d\\u00f3nde sali\\u00f3 su plazo.<br>Y la <b>reasignaci\\u00f3n</b> tambi\\u00e9n se mide: es una entrada en el historial de propietario en o despu\\u00e9s del estampado. Sin esa entrada, el lead no rot\\u00f3, y la acci\\u00f3n no es devolverlo.</div>');\n  if (casosTotal > casosPedidos) h.push('<div style=\"' + AMB + '\"><b>Cupo de la corrida.</b> Hoy hay ' + casosTotal + ' casos y consult\\u00e9 las interacciones de ' + casosPedidos + '. El tope existe para que esta corrida no pueda quedarse sin memoria. Los que tienen incumplimiento van primero, y los que no entraron dicen exactamente eso, nunca aparecen como confirmados.</div>');\n  h.push('<div style=\"margin:0 0 14px;padding:12px 14px;background:#fafafa;border:1px solid #e6e6e6;border-radius:3px\">');\n  h.push('<div style=\"font-weight:600;margin-bottom:8px\">De los ' + cIncum + ' con incumplimiento, revis\\u00e9 ' + revisados + ' &middot; de esos, ' + nRotaron + ' cambiaron de due\\u00f1o</div>');\n  h.push('<div style=\"margin:3px 0\"><span style=\"color:#1e7a46;font-weight:600\">' + correctos.length + ' rotaron correctamente, con certeza</span></div>');\n  h.push('<div style=\"margin:3px 0\"><span style=\"color:#854f0b;font-weight:600\">' + revisarIncum.length + ' rotaron y quedan para revisar</span></div>');\n  h.push('<div style=\"margin:3px 0\"><span style=\"color:#c0392b;font-weight:600\">' + malReasignados.length + ' rotaron mal: hay gesti\\u00f3n en el plazo</span></div>');\n  if (estampadoFalso.length) h.push('<div style=\"margin:3px 0\"><span style=\"color:#c0392b;font-weight:600\">' + estampadoFalso.length + ' con gesti\\u00f3n en el plazo y sin rotar: el estampado sobra</span></div>');\n  if (sinRotar.length) h.push('<div style=\"margin:3px 0\"><span style=\"color:#854f0b;font-weight:600\">' + sinRotar.length + ' incumplieron y no rotaron</span></div>');\n  if (matIncum) h.push('<div style=\"margin:3px 0\"><span style=\"color:#c0392b;font-weight:600\">' + matIncum + ' cerraron matr\\u00edcula en el plazo y perdieron el lead igual</span></div>');\n  if (sinPlazoCaso.length) h.push('<div style=\"margin:3px 0\"><span style=\"color:#854f0b;font-weight:600\">' + sinPlazoCaso.length + ' sin plazo establecible</span></div>');\n  if (revisados < cIncum) h.push('<div style=\"margin:8px 0 0;color:#888;font-size:13px\">Faltan ' + (cIncum - revisados) + ' sin contacto asociado por la etiqueta de Asignaci\\u00f3n de Leads: a esos N-SLA-10 tampoco les puede escribir el veredicto.</div>');\n  h.push('</div>');\n\n  if (anomalias.length) h.push('<div style=\"' + AMB + '\"><b>' + anomalias.length + ' caso' + (anomalias.length === 1 ? '' : 's') + ' con el reloj descuadrado.</b> El incumplimiento estampado antes de que venciera la ficha, o una ficha que no mide siete horas h\\u00e1biles. Va marcado en cada fila. Es defecto del motor de c\\u00e1lculo, no del ejecutivo.</div>');\n  if (truncadas.length) h.push('<div style=\"' + ROJ + '\"><b>Lectura cortada.</b> Estas consultas devolvieron tantos registros como su tope y no hay paginaci\\u00f3n, as\\u00ed que su cifra es un piso.<br><span style=\"color:#888;font-size:12px\">' + truncadas.map(esc).join(' &middot; ') + '</span></div>');\n\n  if (matriculados.length) {\n    h.push(HR + '<h3 style=\"' + H3 + '\">' + matriculados.length + ' cerr' + (matriculados.length === 1 ? '\\u00f3' : 'aron') + ' la matr\\u00edcula dentro del plazo</h3>');\n    h.push('<p style=\"' + P + '\">Un negocio cerrado no es una llamada, un correo ni un WhatsApp, as\\u00ed que el motor no lo cuenta como gesti\\u00f3n. Pero una matr\\u00edcula dentro de la ventana es prueba de que hubo contacto.</p>');\n    h.push('<div style=\"' + ACC + '\"><b>Qu\\u00e9 hacer:</b> definir con la Direcci\\u00f3n Comercial si una matr\\u00edcula dentro del plazo cuenta como gesti\\u00f3n. Es una regla comercial, no la decide el monitoreo.</div>');\n    const mt = matriculados.slice().sort((a, b) => (inc(a) ? 0 : 1) - (inc(b) ? 0 : 1) || nuevoPrimero(a, b));\n    h.push(tabla(['Contacto', 'Desenlace', 'Plazo que ten\\u00eda', 'Matr\\u00edcula'], mt.slice(0, TOPE).map(c => [nom(c), inc(c) ? (c.reasignado ? '<b style=\"color:#c0392b\">perdi\\u00f3 el lead</b>' : 'incumplimiento sin rotar') : 'lo conserv\\u00f3', plazoCol(c), '<b style=\"color:#1e7a46\">' + hora(c.tMat) + '</b>'])));\n    h.push(masFilas(matriculados.length, Math.min(TOPE, matriculados.length)));\n  }\n\n  if (malReasignados.length) {\n    h.push(HR + '<h3 style=\"' + H3 + '\">' + malReasignados.length + ' rot' + (malReasignados.length === 1 ? '\\u00f3' : 'aron') + ' mal</h3>');\n    h.push('<p style=\"' + P + '\">El lead cambi\\u00f3 de due\\u00f1o, y hay gesti\\u00f3n del propietario responsable dentro del plazo que \\u00e9l ten\\u00eda. Las dos cosas medidas, no deducidas.</p>');\n    h.push('<div style=\"' + ACC + '\"><b>Qu\\u00e9 hacer:</b> devolver el lead al ejecutivo.</div>');\n    const ms = malReasignados.slice().sort(nuevoPrimero);\n    h.push(tabla(['Contacto', 'Plazo que ten\\u00eda', 'Gesti\\u00f3n que existe', 'Por qu\\u00e9 no la cont\\u00f3', 'Cu\\u00e1ndo', 'En la ventana hay'], ms.slice(0, TOPE).map(c => [nom(c), plazoCol(c), linkEv(c.noContada || c.ev), '<span style=\"color:#c0392b\">' + porQue(c.noContada || c.ev) + '</span>', hora((c.noContada || c.ev || {}).ts), '<span style=\"color:#888\">' + esc(c.det) + '</span>'])));\n    h.push(masFilas(malReasignados.length, Math.min(TOPE, malReasignados.length)));\n  }\n\n  if (estampadoFalso.length) {\n    h.push(HR + '<h3 style=\"' + H3 + '\">' + estampadoFalso.length + ' con gesti\\u00f3n en el plazo y sin rotar</h3>');\n    h.push('<p style=\"' + P + '\">Hay gesti\\u00f3n del propietario dentro de su plazo, y el historial no muestra ning\\u00fan cambio de due\\u00f1o en o despu\\u00e9s del estampado. <b>No hay lead que devolver: nadie se lo llev\\u00f3.</b> Lo que qued\\u00f3 mal es el registro del incumplimiento contra el ejecutivo.</p>');\n    h.push('<div style=\"' + ACC + '\"><b>Qu\\u00e9 hacer:</b> revisar por qu\\u00e9 N-SLA-10 estamp\\u00f3 el incumplimiento, y si corresponde revertirlo. No toca la asignaci\\u00f3n.</div>');\n    const fs = estampadoFalso.slice().sort(nuevoPrimero);\n    h.push(tabla(['Contacto', 'Plazo que ten\\u00eda', 'Gesti\\u00f3n que existe', 'Cu\\u00e1ndo', 'Estampado', 'En la ventana hay'], fs.slice(0, TOPE).map(c => [nom(c), plazoCol(c), linkEv(c.noContada || c.ev), hora((c.noContada || c.ev || {}).ts), hora(c.incMs), '<span style=\"color:#888\">' + esc(c.det) + '</span>'])));\n    h.push(masFilas(estampadoFalso.length, Math.min(TOPE, estampadoFalso.length)));\n  }\n\n  if (sinRotar.length) {\n    h.push(HR + '<h3 style=\"' + H3 + '\">' + sinRotar.length + ' incumpli' + (sinRotar.length === 1 ? '\\u00f3' : 'eron') + ' y no rot' + (sinRotar.length === 1 ? '\\u00f3' : 'aron')  + '</h3>');\n    h.push('<p style=\"' + P + '\">Se estamp\\u00f3 el incumplimiento, no encontr\\u00e9 gesti\\u00f3n del propietario en su plazo, y el lead sigue con el mismo due\\u00f1o. La rueda no gir\\u00f3.</p>');\n    h.push('<div style=\"' + ACC + '\"><b>Qu\\u00e9 hacer:</b> entender por qu\\u00e9 no rot\\u00f3. La \\u00faltima columna dice qu\\u00e9 tan seguro estoy de la ausencia de gesti\\u00f3n.</div>');\n    const sr = sinRotar.slice().sort(nuevoPrimero);\n    h.push(tabla(['Contacto', 'Plazo que ten\\u00eda', 'Estampado', 'Registrada a nombre de otro', 'Qu\\u00e9 puedo afirmar'], sr.slice(0, TOPE).map(c => [nom(c), plazoCol(c), hora(c.incMs), tercerosTxt(c), c.ausenciaConfirmada ? '<b>' + esc(c.certeza) + '</b>' : '<span style=\"color:#854f0b\">' + esc(c.certeza) + '</span>'])));\n    h.push(masFilas(sinRotar.length, Math.min(TOPE, sinRotar.length)));\n  }\n\n  if (revisarIncum.length) {\n    h.push(HR + '<h3 style=\"' + H3 + '\">' + revisarIncum.length + ' rotaron y quedan para revisar</h3>');\n    h.push('<p style=\"' + P + '\">El lead cambi\\u00f3 de due\\u00f1o y no vi gesti\\u00f3n del propietario responsable. La \\u00faltima columna dice exactamente por qu\\u00e9 no puedo cerrar el caso.</p>');\n    h.push('<div style=\"' + ACC + '\"><b>Qu\\u00e9 hacer:</b> abrir la ficha y mirar el historial de actividad del plazo.</div>');\n    const rs = revisarIncum.slice().sort(nuevoPrimero);\n    h.push(tabla(['Contacto', 'Plazo que ten\\u00eda', 'Registrada a nombre de otro', 'Qu\\u00e9 me falta'], rs.slice(0, TOPE).map(c => [nom(c), plazoCol(c), tercerosTxt(c), '<span style=\"color:#854f0b\">' + esc(c.certeza) + '</span>'])));\n    h.push(masFilas(revisarIncum.length, Math.min(TOPE, revisarIncum.length)));\n  }\n\n  if (sinPlazoCaso.length) {\n    h.push(HR + '<h3 style=\"' + H3 + '\">' + sinPlazoCaso.length + ' sin plazo establecible</h3>');\n    h.push('<p style=\"' + P + '\">No puedo medir nada de estos: ni la ficha ni el ticket dan una ventana. No afirmo que estuvieran bien ni mal.</p>');\n    h.push(tabla(['Contacto', 'Qu\\u00e9 falta'], sinPlazoCaso.slice(0, TOPE).map(c => [nom(c), '<span style=\"color:#854f0b\">' + esc(c.certeza) + '</span>'])));\n    h.push(masFilas(sinPlazoCaso.length, Math.min(TOPE, sinPlazoCaso.length)));\n  }\n\n  if (correctos.length) {\n    h.push(HR + '<h3 style=\"' + H3 + '\">' + correctos.length + ' rot' + (correctos.length === 1 ? '\\u00f3' : 'aron') + ' correctamente</h3>');\n    h.push('<p style=\"' + P + '\">Sin acci\\u00f3n pendiente. La \\u00faltima columna es la evidencia: consult\\u00e9 las tres fuentes dentro del plazo que se rompi\\u00f3, verifiqu\\u00e9 que no hubo matr\\u00edcula, y ninguna consulta se cort\\u00f3 ni fall\\u00f3.</p>');\n    const cs = correctos.slice().sort((a, b) => (b.cierre || 0) - (a.cierre || 0));\n    h.push(tabla(['Contacto', 'Plazo que ten\\u00eda', 'Qu\\u00e9 encontr\\u00e9 en la ventana'], cs.slice(0, TOPE).map(c => ['<a href=\"' + LK(c.cid) + '\">' + esc(c.nombre) + '</a>' + banderas(c), plazoCol(c), '<span style=\"color:#888\">' + esc(c.det) + '</span>'])));\n    h.push(masFilas(correctos.length, Math.min(TOPE, correctos.length)));\n  }\n\n  if (sinGestion.length) {\n    const conf = sinGestion.filter(c => c.ausenciaConfirmada).length;\n    h.push(HR + '<h3 style=\"' + H3 + '\">' + sinGestion.length + ' conserv' + (sinGestion.length === 1 ? '\\u00f3' : 'aron') + ' el lead sin gesti\\u00f3n en el plazo</h3>');\n    h.push('<p style=\"' + P + '\">Otra pregunta distinta: no hubo incumplimiento estampado, pero tampoco encontr\\u00e9 gesti\\u00f3n del propietario dentro de su plazo. ' + conf + ' de ' + sinGestion.length + ' con la ventana completa a la vista.</p>');\n    h.push('<div style=\"' + ACC + '\"><b>Qu\\u00e9 hacer:</b> al supervisor los confirmados.</div>');\n    const ss = sinGestion.slice().sort((a, b) => (b.ausenciaConfirmada ? 1 : 0) - (a.ausenciaConfirmada ? 1 : 0) || nuevoPrimero(a, b));\n    h.push(tabla(['Contacto', 'Plazo que ten\\u00eda', 'Registrada a nombre de otro', 'Qu\\u00e9 puedo afirmar'], ss.slice(0, TOPE).map(c => [nom(c), plazoCol(c), tercerosTxt(c), c.ausenciaConfirmada ? '<b>' + esc(c.certeza) + '</b>' : '<span style=\"color:#854f0b\">' + esc(c.certeza) + '</span>'])));\n    h.push(masFilas(sinGestion.length, Math.min(TOPE, sinGestion.length)));\n  }\n\n  if (dups.length) {\n    const dt = (dupTotal !== null ? dupTotal : dups.length);\n    h.push(HR + '<h3 style=\"' + H3 + '\">' + dt + ' contacto' + (dt === 1 ? ' tiene' : 's tienen') + ' m\\u00e1s de un ticket de asignaci\\u00f3n</h3>');\n    h.push('<p style=\"' + P + '\">Origen habitual: registros combinados. Dos tickets corren dos ciclos de SLA en paralelo y cada uno rota la rueda por su cuenta.</p>');\n    h.push('<div style=\"' + ACC + '\"><b>Qu\\u00e9 hacer:</b> dejar un solo ticket de asignaci\\u00f3n por contacto y borrar el resto.</div>');\n    const ds = dups.slice().sort((a, b) => (esNuevo(b.cid) ? 1 : 0) - (esNuevo(a.cid) ? 1 : 0) || b.n - a.n);\n    h.push(tabla(['Contacto', 'Tickets', 'Vencimiento del SLA'], ds.slice(0, TOPE).map(d => ['<a href=\"' + LK(d.cid) + '\">' + esc(d.nombre) + '</a>' + (esNuevo(d.cid) ? NUEVO : ''), '<span style=\"color:#c0392b\"><b>' + d.n + '</b></span>', d.vence ? fechaLarga(d.vence) + ' ' + soloHora(d.vence) : '-'])));\n    h.push(masFilas(dt, Math.min(TOPE, dups.length)));\n  }\n\n  if (bucles.length) {\n    h.push(HR + '<h3 style=\"' + H3 + '\">' + bucles.length + ' lead' + (bucles.length === 1 ? ' est\\u00e1' : 's est\\u00e1n') + ' girando en la rueda</h3>');\n    h.push('<p style=\"' + P + '\">Se reasignaron dos veces o m\\u00e1s. Cada vuelta le cambia el due\\u00f1o y reinicia el plazo, pero nadie lo gestiona.</p>');\n    h.push('<div style=\"' + ACC + '\"><b>Qu\\u00e9 hacer:</b> sacarlo del ciclo y asignarlo a mano a un due\\u00f1o definitivo.</div>');\n    const bs = bucles.slice().sort((a, b) => (esNuevo(b.id) ? 1 : 0) - (esNuevo(a.id) ? 1 : 0) || b.n - a.n);\n    h.push(tabla(['Lead', 'Reasignaciones', 'Estado'], bs.slice(0, TOPE).map(b => ['<a href=\"' + LKT(b.id) + '\">' + esc(b.nombre) + '</a>' + (esNuevo(b.id) ? NUEVO : ''), '<span style=\"color:#c0392b\"><b>' + b.n + '</b></span>', b.activo ? 'ciclo activo ahora' : 'en reposo'])));\n    h.push(masFilas(bucles.length, Math.min(TOPE, bucles.length)));\n  }\n\n  const salud = [];\n  if (conGestion.length) salud.push(conGestion.length + ' conservaron el lead con gesti\\u00f3n verificada');\n  if (gErrores) salud.push(gErrores + ' consulta' + (gErrores === 1 ? '' : 's') + ' de interacciones rechazada' + (gErrores === 1 ? '' : 's') + ' por la API');\n  if (nSinPlazo > 0) salud.push(nSinPlazo + ' leads sin plazo de SLA' + (dSinPlazo === null || dSinPlazo === 0 ? '' : ' (' + (dSinPlazo > 0 ? '+' : '') + dSinPlazo + ')'));\n  if (nHuerfanos > 0) salud.push(nHuerfanos + ' leads sin due\\u00f1o');\n  if (salud.length) h.push(HR + '<p style=\"margin:0;color:#666;font-size:14px\"><b>Salud del motor:</b> ' + salud.join(' &middot; ') + '</p>');\n  h.push(PIE);\n}\n\nconst partes = [];\nif (matIncum) partes.push(matIncum + ' matriculados reasignados');\nif (malReasignados.length) partes.push(malReasignados.length + ' rotaron mal');\nif (estampadoFalso.length) partes.push(estampadoFalso.length + ' estampados de m\\u00e1s');\nif (sinRotar.length) partes.push(sinRotar.length + ' sin rotar');\nif (revisarIncum.length) partes.push(revisarIncum.length + ' por revisar');\nif (sinGestion.length) partes.push(sinGestion.length + ' sin gesti\\u00f3n');\nif (dups.length) partes.push((dupTotal !== null ? dupTotal : dups.length) + ' duplicados');\nif (bucles.length) partes.push(bucles.length + ' en bucle');\nlet asunto;\nif (estado === 'ciego') asunto = 'Monitoreo SLA ciego - no hay dictamen';\nelse { asunto = 'SLA ' + (cEntraron !== null ? cEntraron : '?') + ' entraron \\u00b7 ' + cIncum + ' incumplimientos' + (partes.length ? ' \\u00b7 ' + partes.join(' \\u00b7 ') : ' \\u00b7 sin casos'); if (nNuevos) asunto = nNuevos + ' novedad' + (nNuevos === 1 ? '' : 'es') + ' \\u00b7 ' + asunto; }\nif (V.esHistorico) asunto = 'RECONSTRUCCION ' + V.fecha + ' \\u00b7 ' + asunto;\n\nreturn [{ json: {\n  hayNegocio: true, hayInfra: false, asuntoNegocio: asunto, asuntoInfra: '', htmlNegocio: h.join(''), htmlInfra: '',\n  stGuardar: !hayErr, stCorrida: V.fecha + ' ' + V.horaCL, stIncumplio: cIncum, stRespeto: cResp, stSinPlazo: nSinPlazo, stHuerfanos: nHuerfanos,\n  stAnomalos: reportados.length + bucles.length + dups.length, stFirma: firma,\n  resumen: 'estado=' + estado + ' entraron=' + (cEntraron !== null ? cEntraron : '?') + ' incumplimientos=' + cIncum + ' sinIncumplimiento=' + cResp + ' casos=' + casosTotal + '/' + casosPedidos + ' revisados=' + revisados + ' rotaron=' + nRotaron + ' ventanaReconstruida=' + nRecon + ' correctos=' + correctos.length + ' porRevisar=' + revisarIncum.length + ' rotaronMal=' + malReasignados.length + ' estampadoFalso=' + estampadoFalso.length + ' sinRotar=' + sinRotar.length + ' matriculados=' + matriculados.length + ' sinPlazo=' + sinPlazoCaso.length + ' sinGestion=' + sinGestion.length + ' conGestion=' + conGestion.length + ' anomaliasReloj=' + anomalias.length + ' bucles=' + bucles.length + ' dupTickets=' + (dupTotal !== null ? dupTotal : '?') + ' nuevos=' + nNuevos + ' relojNoCorrio=' + nSinPlazo + ' gErrores=' + gErrores + ' truncadas=' + truncadas.length + ' errores=' + errores.length\n} }];"
+   },
+   "id": "104b21cb-83d4-43aa-89dc-c9332af5ac81",
+   "name": "Dictaminar y clasificar",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1552,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "combinator": "and",
+     "conditions": [
+      {
+       "leftValue": "={{ $json.hayNegocio }}",
+       "operator": {
+        "operation": "true",
+        "singleValue": true,
+        "type": "boolean"
+       },
+       "rightValue": ""
+      }
+     ],
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 1
+     }
+    },
+    "options": {}
+   },
+   "id": "594a12ea-2df8-446a-b2b2-43505987bd98",
+   "name": "Hay caso de negocio?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1760,
+    -128
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "combinator": "and",
+     "conditions": [
+      {
+       "leftValue": "={{ $json.hayInfra }}",
+       "operator": {
+        "operation": "true",
+        "singleValue": true,
+        "type": "boolean"
+       },
+       "rightValue": ""
+      }
+     ],
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 1
+     }
+    },
+    "options": {}
+   },
+   "id": "96ed45bb-5e58-4e9e-9a86-4ec0b563750a",
+   "name": "Hay senal de infra?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    1760,
+    144
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "roman@5minutos.io",
+    "subject": "={{ $json.asuntoNegocio }}",
+    "message": "={{ $json.htmlNegocio }}",
+    "options": {
+     "appendAttribution": false,
+     "senderName": "Monitoreo SLA UAndes"
+    }
+   },
+   "id": "e323df3b-01e0-4864-93f6-2a916a29d624",
+   "name": "Correo negocio",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.2,
+   "position": [
+    1984,
+    -128
+   ],
+   "webhookId": "dd9a32cc-301a-416a-a5d9-f9da74c1eda7",
+   "credentials": {
+    "gmailOAuth2": {
+     "id": "TwQrYzIClN2z56zv",
+     "name": "Gmail account roman"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "sendTo": "roman@5minutos.io",
+    "subject": "={{ $json.asuntoInfra }}",
+    "message": "={{ $json.htmlInfra }}",
+    "options": {
+     "appendAttribution": false,
+     "senderName": "Monitoreo SLA UAndes"
+    }
+   },
+   "id": "0a54d97f-d2f4-473d-9a79-a2e6994c0b52",
+   "name": "Correo infra",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.2,
+   "position": [
+    1984,
+    144
+   ],
+   "webhookId": "2460ea8a-4822-4610-bcc7-fec0abafe38f",
+   "disabled": true,
+   "credentials": {
+    "gmailOAuth2": {
+     "id": "TwQrYzIClN2z56zv",
+     "name": "Gmail account roman"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "content": "## SOLO LECTURA\n\nNunca escribe en HubSpot: solo GET, POST /search y POST /batch/read.\n\n**Credencial:** los cuatro nodos HTTP usan el Bearer **UABLENDED Doc** (`kEJk9Qdme2RPyTsD`). NO usar \"HubSpot Bearer UANDES\": devuelve 403 en tickets.\n\n## Memoria: por que estos ajustes\n\nEl 2026-08-10 a las 20:00:42 UTC la instancia de n8n se quedo SIN MEMORIA y murieron a la vez esta corrida y decenas del verificador. n8n desactivo el verificador por caidas repetidas.\n\nCausa: este workflow abre ~300 peticiones HTTP por corrida con `fullResponse: true`, y la instancia guardaba los datos de ejecucion completos. Coincidio con la estampida de vencimientos de las 20:00.\n\nPalancas aplicadas:\n1. `saveDataSuccessExecution: none` — no retener datos de corridas exitosas. Los errores SI se guardan.\n2. `Consultar gestion` en lotes de 2 en vez de 3.\n3. Horario movido a los minutos **7 y 37**, para no coincidir nunca con los vencimientos, que caen en la hora en punto.\n\nSi vuelve a pasar, la siguiente palanca es limitar los casos por corrida en `Plan de gestion` y declararlo en el correo.\n\n**Efecto secundario:** ya no se puede leer el `resumen` de una corrida exitosa desde el registro. Se lee del correo.",
+    "height": 420,
+    "width": 470,
+    "color": 3
+   },
+   "id": "c9da3611-dbfa-4614-88aa-8ca003faed27",
+   "name": "Nota solo lectura",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    224,
+    -528
+   ]
+  },
+  {
+   "parameters": {
+    "content": "## Reglas que este monitor respeta\n\n**Cualquier llamada registrada cuenta como gestion valida**, sin importar direccion ni estado. Base: limitacion L1. Un correo que rebota tambien cuenta: el ejecutivo hizo el trabajo.\n\n**El juez aplica un criterio mas estricto que la norma** (OUTBOUND + COMPLETED, SENT). Cuando el monitor encuentra esa diferencia la reporta y la accion es DEVOLVER el lead.\n\n**Todo se trae sin filtrar** y se evalua en memoria. Filtrar en la query hace desaparecer el dato sin dejar rastro. Casos: Benjamin Barrientos `239932933010`, Nicole Negrete `240042086047`.\n\n## La regla que se pago con un error\n\n**La certeza va en una columna, no en un filtro.** Encontrar gestion es prueba positiva y vale con universo parcial. NO encontrarla no prueba nada si la ventana empezo antes de hoy (solo se traen interacciones del dia) o si alguna busqueda vino cortada en su tope.\n\nEso NO es motivo para ocultar el caso. El 2026-08-10 se probo esconderlos detras de un conteo y el monitoreo perdio su unico proposito: las decisiones que habilita son devolver ESTE lead, sacar de la rueda ESTE lead, hablar de ESTE caso. Un numero no habilita ninguna.\n\n**Todo caso se lista con nombre y enlace, siempre.** Lo que varia es la columna de que se puede afirmar de el.\n\n## Cuatro baldes\n\n1. **A devolver** — perdio el lead y hay gestion en el plazo. Prueba positiva, vale siempre.\n2. **Por revisar** — perdio el lead, no vi gestion, y no vi todo. No se afirma que estuvo bien ni mal.\n3. **Sin gestion** — conservo el lead y no se encontro gestion, con columna confirmado / no confirmado.\n4. **En bucle** — cuatro reasignaciones o mas. Sale de propiedad de ticket, no depende de las busquedas.\n\n**Manda correo en TODAS las corridas** (cada 30 min en jornada CL) y siempre con las tablas. Los casos nuevos respecto de la corrida anterior van marcados y primeros; asi la repeticion no cuesta atencion sin esconder nada.\n\n**No usa `sla_resultado_verificacion`:** N-SLA-10 la borra. **No usa `owner_saliente`:** guarda nombres, no IDs.\n\nSpec: SPEC_Monitoreo_SLA_UANDES_requirements.md",
+    "height": 480,
+    "width": 470,
+    "color": 5
+   },
+   "id": "46025bc0-a8a6-47db-bc46-0785eba545e9",
+   "name": "Nota diseno",
+   "type": "n8n-nodes-base.stickyNote",
+   "typeVersion": 1,
+   "position": [
+    1024,
+    -480
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "cachedResultName": "SLA-MON estado ultima corrida",
+     "mode": "id",
+     "value": "2Ab5fXjkwKeP4xdg"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "clave",
+       "keyValue": "ultima"
+      }
+     ]
+    },
+    "limit": 1
+   },
+   "id": "797cd710-47d9-417b-a75b-c1dad41fd2f7",
+   "name": "Leer corrida anterior",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    112,
+    0
+   ],
+   "alwaysOutputData": true,
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "operation": "upsert",
+    "dataTableId": {
+     "__rl": true,
+     "cachedResultName": "SLA-MON estado ultima corrida",
+     "mode": "id",
+     "value": "2Ab5fXjkwKeP4xdg"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "clave",
+       "keyValue": "ultima"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "matchingColumns": [
+      "clave"
+     ],
+     "value": {
+      "anomalos": "={{ $('Dictaminar y clasificar').first().json.stAnomalos }}",
+      "clave": "ultima",
+      "corrida": "={{ $('Dictaminar y clasificar').first().json.stCorrida }}",
+      "firmaCasos": "={{ $('Dictaminar y clasificar').first().json.stFirma }}",
+      "huerfanos": "={{ $('Dictaminar y clasificar').first().json.stHuerfanos }}",
+      "incumplio": "={{ $('Dictaminar y clasificar').first().json.stIncumplio }}",
+      "respeto": "={{ $('Dictaminar y clasificar').first().json.stRespeto }}",
+      "sinPlazo": "={{ $('Dictaminar y clasificar').first().json.stSinPlazo }}"
+     }
+    },
+    "options": {}
+   },
+   "id": "e2842c31-703a-4c27-9dfd-26c281a82e0a",
+   "name": "Guardar corrida",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    1760,
+    400
+   ],
+   "onError": "continueRegularOutput"
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "combinator": "and",
+     "conditions": [
+      {
+       "leftValue": "={{ $('Dictaminar y clasificar').first().json.stGuardar }}",
+       "operator": {
+        "operation": "true",
+        "singleValue": true,
+        "type": "boolean"
+       },
+       "rightValue": ""
+      }
+     ],
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "loose",
+      "version": 1
+     }
+    },
+    "options": {}
+   },
+   "id": "e4298d8a-280e-484a-bfaa-45fdac5c482f",
+   "name": "Guardar estado?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    2208,
+    -128
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "const V = $('Ventana del dia').first().json;\nconst planB = $('Plan de busquedas').all().map(i => i.json);\nconst resB = $('Consultar HubSpot').all().map(i => i.json);\nconst planA = $('Plan de asociaciones').all().map(i => i.json);\nconst resA = $('Consultar asociaciones').all().map(i => i.json);\nconst resC = $input.all().map(i => i.json);\nconst ok = (s) => s === 200 || s === 207;\nconst B = {}; planB.forEach((p, i) => { B[p.key] = ((resB[i] || {}).body) || {}; });\nconst A = {}; planA.forEach((p, i) => { A[p.key] = ((resA[i] || {}).body) || {}; });\nconst CT = {};\nresC.forEach(r => { if (!ok(r.statusCode)) return; (((r.body || {}).results) || []).forEach(x => { CT[String(x.id)] = { p: x.properties || {}, h: x.propertiesWithHistory || {} }; }); });\nconst tk2ct = {};\n(((A.assoc_tickets || {}).results) || []).forEach(x => { const to = (x.to || []).filter(t => (t.associationTypes || []).some(a => String(a.typeId) === '142'))[0] || (x.to || [])[0]; if (to) tk2ct[String(x.from.id)] = String(to.toObjectId); });\nconst toMs = (v) => { if (!v) return null; const m = new Date(v).getTime(); return isNaN(m) ? null : m; };\n\n// ==================== CALENDARIO HABIL ====================\n// Espejo de addWorkingMinutes del reloj Ttl3D6zk1z2WFTyq: misma jornada, feriados y zona.\nconst TZ = 'America/Santiago';\nconst SLA_MIN = 7 * 60;\nconst WORK_START = { hour: 9, minute: 0 };\nfunction endFor(w) { return w === 5 ? { hour: 16, minute: 0 } : { hour: 18, minute: 30 }; }\nconst FIJOS = ['01-01','05-01','05-21','06-29','07-16','08-15','09-18','09-19','10-12','10-31','11-01','12-08','12-25'];\nconst cacheF = new Map();\nconst p2 = (n) => String(n).padStart(2, '0');\nconst ymd = (y, m, d) => y + '-' + p2(m) + '-' + p2(d);\nfunction pascua(y) { const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451); return { month: Math.floor((h+l-7*m+114)/31), day: ((h+l-7*m+114)%31)+1 }; }\nfunction addD(y,m,d,n){ const t=new Date(Date.UTC(y,m-1,d)); t.setUTCDate(t.getUTCDate()+n); return { year:t.getUTCFullYear(), month:t.getUTCMonth()+1, day:t.getUTCDate() }; }\nfunction feriados(y) { if (cacheF.has(y)) return cacheF.get(y); const s = new Set(); FIJOS.forEach(x => s.add(y + '-' + x)); const e = pascua(y); const vs = addD(y, e.month, e.day, -2), ss = addD(y, e.month, e.day, -1); s.add(ymd(vs.year, vs.month, vs.day)); s.add(ymd(ss.year, ss.month, ss.day)); s.add(y + '-06-21'); cacheF.set(y, s); return s; }\nfunction partes(d) { const f = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false }); const m = {}; f.formatToParts(d).forEach(x => { if (x.type !== 'literal') m[x.type] = x.value; }); return { year:+m.year, month:+m.month, day:+m.day, hour:+m.hour, minute:+m.minute, second:+m.second }; }\nfunction diaSem(d) { const m = { Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:7 }; return m[new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short' }).format(d)]; }\nfunction esFeriado(d) { const p = partes(d); return feriados(p.year).has(ymd(p.year, p.month, p.day)); }\nfunction esHabil(d) { const w = diaSem(d); return w >= 1 && w <= 5 && !esFeriado(d); }\nfunction offMin(ms) { const p = partes(new Date(ms)); return (Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - ms) / 60000; }\nfunction aEpoch(p) { const n = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second || 0); let e = n; for (let i = 0; i < 3; i++) { const c = n - offMin(e) * 60000; if (Math.abs(c - e) < 1) { e = c; break; } e = c; } return e; }\nfunction enDia(d, hh, mm) { const p = partes(d); p.hour = hh; p.minute = mm; p.second = 0; return new Date(aEpoch(p)); }\nfunction finDiaHabilAnterior(d) { const p = partes(d); p.day -= 1; p.hour = 12; p.minute = 0; p.second = 0; let c = new Date(aEpoch(p)); while (!esHabil(c)) { p.day -= 1; c = new Date(aEpoch(p)); } const e = endFor(diaSem(c)); return enDia(c, e.hour, e.minute); }\nfunction inicioDiaHabilSiguiente(d) { const p = partes(d); p.day += 1; p.hour = 12; p.minute = 0; p.second = 0; let c = new Date(aEpoch(p)); while (!esHabil(c)) { p.day += 1; c = new Date(aEpoch(p)); } return enDia(c, WORK_START.hour, WORK_START.minute); }\nfunction restarHabiles(fin, minutos) {\n  let resta = minutos; let cur = new Date(fin.getTime()); let guardia = 0;\n  while (resta > 0 && guardia++ < 400) {\n    if (!esHabil(cur)) { cur = finDiaHabilAnterior(cur); continue; }\n    const ini = enDia(cur, WORK_START.hour, WORK_START.minute);\n    const cfg = endFor(diaSem(cur));\n    const fin2 = enDia(cur, cfg.hour, cfg.minute);\n    if (cur > fin2) cur = fin2;\n    if (cur <= ini) { cur = finDiaHabilAnterior(cur); continue; }\n    const disp = Math.floor((cur.getTime() - ini.getTime()) / 60000);\n    if (disp <= 0) { cur = finDiaHabilAnterior(cur); continue; }\n    const usa = Math.min(disp, resta);\n    cur = new Date(cur.getTime() - usa * 60000);\n    resta -= usa;\n    if (resta > 0) cur = finDiaHabilAnterior(cur);\n  }\n  return cur;\n}\n// Sumar NO es la inversa de restar cuando el ancla cae fuera de la jornada: un ancla del\n// viernes 16:04 (el viernes cierra 16:00) hace que el reloj arranque el lunes 09:00 y venza\n// el lunes 16:00, pero restar siete horas al lunes 16:00 devuelve el lunes 09:00. Por eso la\n// coherencia de la ficha se mide HACIA ADELANTE, que es la operacion que hace el reloj.\nfunction sumarHabiles(ini, minutos) {\n  let resta = minutos; let cur = new Date(ini.getTime()); let guardia = 0;\n  while (resta > 0 && guardia++ < 400) {\n    if (!esHabil(cur)) { cur = inicioDiaHabilSiguiente(cur); continue; }\n    const abre = enDia(cur, WORK_START.hour, WORK_START.minute);\n    const cfg = endFor(diaSem(cur));\n    const cierra = enDia(cur, cfg.hour, cfg.minute);\n    if (cur < abre) cur = abre;\n    if (cur >= cierra) { cur = inicioDiaHabilSiguiente(cur); continue; }\n    const disp = Math.floor((cierra.getTime() - cur.getTime()) / 60000);\n    if (disp <= 0) { cur = inicioDiaHabilSiguiente(cur); continue; }\n    const usa = Math.min(disp, resta);\n    cur = new Date(cur.getTime() + usa * 60000);\n    resta -= usa;\n    if (resta > 0) cur = inicioDiaHabilSiguiente(cur);\n  }\n  return cur;\n}\n\n// ============ ELECCION DE VENTANA POR HECHO OBSERVADO (ADR-H13 rev) ============\n// La pregunta NO es \"hubo reasignacion\", que no se observa desde el ticket. Es: la ficha\n// sigue describiendo el ciclo que se rompio? Y eso se lee de dos numeros:\n//   anclaFicha ANTERIOR al incumplimiento -> nadie reescribio el ancla -> la ficha SIRVE\n//   anclaFicha IGUAL O POSTERIOR          -> se reescribio -> ya es el ciclo siguiente\n// ADR-H16: la reasignacion es un HECHO MEDIDO del historial de propietario, no una deduccion.\nconst vistos = {};\nconst casos = [];\n[['casos_incumplio', 'incumplio'], ['casos_respeto', 'respeto']].forEach(par => {\n  const k = par[0], desenlace = par[1];\n  (((B[k] || {}).results) || []).forEach(tk => {\n    const cid = tk2ct[String(tk.id)];\n    if (!cid || !CT[cid] || vistos[String(tk.id)]) return;\n    const cp = CT[cid].p, ch = CT[cid].h;\n    const q = tk.properties || {};\n    const anclaFicha = toMs(cp.fecha_de_asignacion_al_propietario_backend);\n    const cierreFicha = toMs(cp.fecha_de_vencimiento_de_sla);\n    const incMs = toMs(q.fecha_del_ultimo_incumplimiento_del_sla);\n    let ancla, cierre, origen;\n    if (desenlace === 'incumplio' && incMs !== null) {\n      const intacta = (anclaFicha !== null && cierreFicha !== null && anclaFicha < incMs);\n      if (intacta) { ancla = anclaFicha; cierre = cierreFicha; origen = 'ficha-intacta'; }\n      else { cierre = incMs; ancla = restarHabiles(new Date(incMs), SLA_MIN).getTime(); origen = 'reconstruida'; }\n    } else { ancla = anclaFicha; cierre = cierreFicha; origen = 'ficha'; }\n    if (ancla === null || cierre === null || cierre < ancla) return;\n    vistos[String(tk.id)] = true;\n\n    const corte = (desenlace === 'incumplio' && incMs !== null) ? incMs : cierre;\n    let ownerResp = null, ownerNuevo = null;\n    ((ch.hubspot_owner_id || []).slice().sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))).forEach(hv => {\n      const t = new Date(hv.timestamp).getTime();\n      if (t < corte && hv.value) ownerResp = String(hv.value);\n      if (t >= corte && hv.value && ownerNuevo === null) ownerNuevo = String(hv.value);\n    });\n    if (ownerResp === null && origen !== 'reconstruida' && cp.hubspot_owner_id) ownerResp = String(cp.hubspot_owner_id);\n\n    // ADR-H17. Solo tiene sentido con la ficha intacta: si la ventana es reconstruida, el\n    // cierre de la ficha pertenece al ciclo SIGUIENTE y compararlo da dias de diferencia.\n    const estampadoTemprano = (origen === 'ficha-intacta' && incMs !== null && cierreFicha !== null && incMs < cierreFicha - 60000);\n    // Coherencia calculada hacia adelante, no leida de sla_calculo_confirmado (DEF-G).\n    let fichaIncoherente = false, desvioMin = 0;\n    if (anclaFicha !== null && cierreFicha !== null) {\n      const esperado = sumarHabiles(new Date(anclaFicha), SLA_MIN).getTime();\n      const desvio = Math.abs(esperado - cierreFicha);\n      if (desvio > 120000) { fichaIncoherente = true; desvioMin = Math.round(desvio / 60000); }\n    }\n    casos.push({ cid: cid, tkid: String(tk.id), desenlace: desenlace, ancla: ancla, cierre: cierre, origen: origen,\n      ownerResp: ownerResp, ownerNuevo: ownerNuevo, reasignado: ownerNuevo !== null,\n      anclaFicha: anclaFicha, cierreFicha: cierreFicha, incMs: incMs,\n      estampadoTemprano: estampadoTemprano, huecoMs: estampadoTemprano ? (cierreFicha - incMs) : 0,\n      fichaIncoherente: fichaIncoherente, desvioMin: desvioMin });\n  });\n});\n\nconst TOPE_CASOS = 120;\nconst casosTotal = casos.length;\nconst ordenados = casos.slice().sort((a, b) => (a.desenlace === 'incumplio' ? 0 : 1) - (b.desenlace === 'incumplio' ? 0 : 1));\nconst elegidos = ordenados.slice(0, TOPE_CASOS);\n\nconst OBJ = [\n  { tipo: 'call', url: 'https://api.hubapi.com/crm/v3/objects/calls/search', props: ['hs_timestamp', 'hs_call_direction', 'hs_call_status', 'hs_call_disposition', 'hubspot_owner_id'] },\n  { tipo: 'email', url: 'https://api.hubapi.com/crm/v3/objects/emails/search', props: ['hs_timestamp', 'hs_email_status', 'hs_email_direction', 'hubspot_owner_id'] },\n  { tipo: 'wa', url: 'https://api.hubapi.com/crm/v3/objects/communications/search', props: ['hs_timestamp', 'hs_communication_channel_type', 'hubspot_owner_id'] }\n];\nconst TOPE = 25;\nconst q = [];\nelegidos.forEach(c => {\n  OBJ.forEach(o => {\n    const f = [\n      { propertyName: 'associations.contact', operator: 'EQ', value: c.cid },\n      { propertyName: 'hs_timestamp', operator: 'GTE', value: String(c.ancla) },\n      { propertyName: 'hs_timestamp', operator: 'LTE', value: String(c.cierre) }\n    ];\n    q.push({ json: { key: 'g_' + c.cid + '_' + o.tipo, cid: c.cid, tipo: o.tipo, tope: TOPE, casosTotal: casosTotal, casosPedidos: elegidos.length, url: o.url, body: { filterGroups: [{ filters: f }], properties: o.props, limit: TOPE, sorts: [{ propertyName: 'hs_timestamp', direction: 'ASCENDING' }] } } });\n  });\n});\nconst ventanas = {}, porCid = {}, ventanaContacto = {};\ncasos.forEach(c => { ventanas[c.tkid] = c; porCid[c.cid] = c.tkid;\n  // UNION de las ventanas de todos los ciclos del contacto. Es lo que el lote tiene que\n  // pedirle a HubSpot: si se pide la de un solo ciclo, la actividad del otro cae fuera del\n  // rango y el monitor lo reporta como \"sin gestion de nadie\".\n  const u = ventanaContacto[c.cid];\n  if (!u) ventanaContacto[c.cid] = { ancla: c.ancla, cierre: c.cierre };\n  else { if (c.ancla < u.ancla) u.ancla = c.ancla; if (c.cierre > u.cierre) u.cierre = c.cierre; }\n});\nq.push({ json: { key: 'VENTANAS', cid: null, tipo: null, tope: 0, casosTotal: casosTotal, casosPedidos: elegidos.length, ventanas: ventanas, porCid: porCid, ventanaContacto: ventanaContacto, url: 'https://api.hubapi.com/crm/v3/objects/contacts/search', body: { filterGroups: [{ filters: [{ propertyName: 'email', operator: 'HAS_PROPERTY' }] }], limit: 1 } } });\nreturn q;"
+   },
+   "id": "9e62d84d-5cd8-4c0c-8080-259165c994e8",
+   "name": "Plan de gestion",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1408,
+    208
+   ]
+  },
+  {
+   "parameters": {
+    "method": "POST",
+    "url": "={{ $json.url }}",
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBearerAuth",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify($json.body) }}",
+    "options": {
+     "batching": {
+      "batch": {
+       "batchSize": 2,
+       "batchInterval": 1200
+      }
+     },
+     "timeout": 30000
+    }
+   },
+   "id": "7d79cf06-f143-4eb6-bbcd-ad074e73ecea",
+   "name": "Consultar gestion",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    1520,
+    360
+   ],
+   "retryOnFail": true,
+   "maxTries": 4,
+   "waitBetweenTries": 3000,
+   "onError": "continueRegularOutput",
+   "credentials": {
+    "httpBearerAuth": {
+     "id": "kEJk9Qdme2RPyTsD",
+     "name": "UABLENDED Doc"
+    }
+   }
+  },
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "monitoreo_sla_por_fecha",
+    "options": {}
+   },
+   "id": "7c1ac29b-4a35-4613-9a03-bbeacdb9d348",
+   "name": "Webhook - Corrida por fecha",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.1,
+   "position": [
+    0,
+    208
+   ],
+   "webhookId": "3de8e8cc-edab-4d49-82eb-ffc4d91ced03"
+  },
+  {
+   "id": "16ab09ca-fdfc-4eaa-9b2f-8cd5d7083d32",
+   "name": "Plan de lotes",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1360,
+    360
+   ],
+   "parameters": {
+    "jsCode": "// Consulta por LOTES en vez de una consulta por contacto.\n// Antes: 3 busquedas x 120 casos = hasta 360 por corrida, contra un limite de 5/s por\n// cuenta COMPARTIDO con el consumidor del verificador. Ahora: 3 x 5 lotes = 15.\n// La ventana propia de cada contacto NO se pierde: la consulta usa la ventana del lote y\n// el recorte fino sigue haciendose por contacto en 'Rearmar por contacto'.\n// Los contactos se ordenan por ancla antes de trocear para que la ventana de cada lote sea\n// lo mas angosta posible y no se traiga actividad de dias que no corresponden.\nconst plan = $input.all().map(i => i.json);\nconst port = plan.filter(p => p && p.key === 'VENTANAS')[0] || {};\nconst vent = port.ventanas || {}, porCid = port.porCid || {};\nconst uni = port.ventanaContacto || {};\nconst win = {}; const cids = [];\nplan.forEach(p => {\n  if (!p || !p.cid || win[p.cid]) return;\n  // Un contacto entra UNA vez por lote aunque tenga varios ciclos: su actividad se lee una\n  // sola vez. Mas ciclos no son mas peticiones, solo un rango algo mas ancho.\n  const v = uni[String(p.cid)] || vent[String(porCid[String(p.cid)])];\n  if (!v) return;\n  win[p.cid] = { ancla: v.ancla, cierre: v.cierre };\n  cids.push(String(p.cid));\n});\ncids.sort((a, b) => win[a].ancla - win[b].ancla);\nconst OBJ = [\n  { tipo: 'call', url: 'https://api.hubapi.com/crm/v3/objects/calls/search', props: ['hs_timestamp','hs_call_direction','hs_call_status','hs_call_disposition','hubspot_owner_id'] },\n  { tipo: 'email', url: 'https://api.hubapi.com/crm/v3/objects/emails/search', props: ['hs_timestamp','hs_email_status','hs_email_direction','hubspot_owner_id'] },\n  { tipo: 'wa', url: 'https://api.hubapi.com/crm/v3/objects/communications/search', props: ['hs_timestamp','hs_communication_channel_type','hubspot_owner_id'] }\n];\nconst TROZO = 25, TOPE = 200;\nconst out = [];\nfor (let i = 0; i < cids.length; i += TROZO) {\n  const g = cids.slice(i, i + TROZO);\n  let desde = Infinity, hasta = 0;\n  g.forEach(c => { if (win[c].ancla < desde) desde = win[c].ancla; if (win[c].cierre > hasta) hasta = win[c].cierre; });\n  OBJ.forEach(o => {\n    out.push({ json: { key: 'lote_' + (i / TROZO) + '_' + o.tipo, lote: i / TROZO, tipo: o.tipo, ids: g, desde: String(desde), hasta: String(hasta), tope: TOPE, url: o.url,\n      body: { filterGroups: [{ filters: [\n        { propertyName: 'associations.contact', operator: 'IN', values: g },\n        { propertyName: 'hs_timestamp', operator: 'GTE', value: String(desde) },\n        { propertyName: 'hs_timestamp', operator: 'LTE', value: String(hasta) }\n      ] }], properties: o.props, limit: TOPE, sorts: [{ propertyName: 'hs_timestamp', direction: 'ASCENDING' }] } } });\n  });\n}\nif (!out.length) out.push({ json: { key: 'noop', lote: -1, tipo: null, ids: [], tope: 0, url: 'https://api.hubapi.com/crm/v3/objects/contacts/search', body: { filterGroups: [{ filters: [{ propertyName: 'email', operator: 'HAS_PROPERTY' }] }], limit: 1 } } });\nreturn out;"
+   }
+  },
+  {
+   "id": "2a9963ad-9ac9-4f9e-b109-85e5fd77b22e",
+   "name": "Plan de atribucion",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1680,
+    360
+   ],
+   "parameters": {
+    "jsCode": "// La busqueda por lote devuelve la actividad pero no a que contacto pertenece cada una.\n// Se resuelve con el batch read de asociaciones v4, que admite 100 entradas por llamada:\n// se PAGINA, nunca se recorta. Mismo patron que el consumidor del verificador.\nconst lotes = $('Plan de lotes').all().map(i => i.json);\nconst res = $input.all().map(i => i.json);\nconst URLS = {\n  call: 'https://api.hubapi.com/crm/v4/associations/calls/contacts/batch/read',\n  email: 'https://api.hubapi.com/crm/v4/associations/emails/contacts/batch/read',\n  wa: 'https://api.hubapi.com/crm/v4/associations/communications/contacts/batch/read'\n};\nconst ids = { call: [], email: [], wa: [] };\nlotes.forEach((p, i) => {\n  if (!p || !p.tipo) return;\n  const r = res[i] || {};\n  if (typeof r.total !== 'number') return;\n  (r.results || []).forEach(x => ids[p.tipo].push(String(x.id)));\n});\nconst out = [];\n['call','email','wa'].forEach(t => {\n  const l = Array.from(new Set(ids[t]));\n  if (!l.length) { out.push({ json: { key: 'atr_' + t + '_vacio', tipo: t, vacio: true, url: URLS[t], body: { inputs: [{ id: '0' }] } } }); return; }\n  for (let i = 0; i < l.length; i += 100) {\n    out.push({ json: { key: 'atr_' + t + '_' + (i / 100), tipo: t, vacio: false, url: URLS[t], body: { inputs: l.slice(i, i + 100).map(id => ({ id: id })) } } });\n  }\n});\nreturn out;"
+   }
+  },
+  {
+   "id": "ed3c2ee2-1812-4f63-a075-f935193b61a6",
+   "name": "Consultar atribucion",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.3,
+   "position": [
+    1840,
+    360
+   ],
+   "parameters": {
+    "authentication": "genericCredentialType",
+    "genericAuthType": "httpBearerAuth",
+    "jsonBody": "={{ JSON.stringify($json.body) }}",
+    "method": "POST",
+    "options": {
+     "batching": {
+      "batch": {
+       "batchInterval": 1200,
+       "batchSize": 2
+      }
+     },
+     "response": {
+      "response": {
+       "fullResponse": true,
+       "neverError": true
+      }
+     },
+     "timeout": 30000
+    },
+    "sendBody": true,
+    "specifyBody": "json",
+    "url": "={{ $json.url }}"
+   },
+   "onError": "continueRegularOutput",
+   "retryOnFail": true,
+   "maxTries": 4,
+   "waitBetweenTries": 3000,
+   "credentials": {
+    "httpBearerAuth": {
+     "id": "kEJk9Qdme2RPyTsD",
+     "name": "UABLENDED Doc"
+    }
+   }
+  },
+  {
+   "id": "6ec06976-2370-479f-9463-942dc39215dd",
+   "name": "Rearmar por contacto",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    2000,
+    360
+   ],
+   "parameters": {
+    "jsCode": "// Devuelve los resultados en EXACTAMENTE el formato que 'Dictaminar y clasificar' ya espera:\n// un item por (contacto, tipo), en el orden de 'Plan de gestion', con pairedItem apuntando\n// a su indice. Asi el nodo que dictamina y clasifica no se toca.\n// Un lote que fallo o que se corto en su tope NO se convierte en cero interacciones: se\n// devuelve como fallo, para que la columna de certeza diga que no se pudo ver, que es la\n// regla que este monitor paga con un error propio (nota de diseno).\nconst planG = $('Plan de gestion').all().map(i => i.json);\nconst lotes = $('Plan de lotes').all().map(i => i.json);\nconst resS = $('Consultar gestion').all().map(i => i.json);\nconst planA = $('Plan de atribucion').all().map(i => i.json);\nconst resA = $input.all().map(i => i.json);\nconst ok = (s) => s === 200 || s === 207;\n\nconst dueno = {};\nconst atrFallo = {};\nplanA.forEach((p, i) => {\n  const r = resA[i] || {};\n  if (!ok(r.statusCode)) { if (!p.vacio) atrFallo[p.tipo] = true; return; }\n  (((r.body || {}).results) || []).forEach(x => {\n    const a = String((x.from || {}).id);\n    (x.to || []).forEach(t => { if (!dueno[a]) dueno[a] = []; dueno[a].push(String(t.toObjectId)); });\n  });\n});\n\nconst porK = {}, falloK = {};\nlotes.forEach((p, i) => {\n  if (!p || !p.tipo) return;\n  const r = resS[i] || {};\n  const bad = (typeof r.total !== 'number');\n  const trunc = (!bad && (r.results || []).length >= (p.tope || 200));\n  const dentro = {};\n  (p.ids || []).forEach(cid => { dentro[cid] = true; });\n  (p.ids || []).forEach(cid => {\n    const k = cid + '|' + p.tipo;\n    if (bad) { falloK[k] = (r.error && (r.error.message || r.error.description)) || r.message || 'la respuesta del lote no trajo el campo total'; return; }\n    if (trunc) { falloK[k] = 'la lectura del lote se corto en ' + p.tope + ' interacciones'; return; }\n    if (atrFallo[p.tipo]) { falloK[k] = 'no se pudo atribuir la actividad del lote a cada contacto'; return; }\n    if (!porK[k]) porK[k] = [];\n  });\n  if (bad || trunc || atrFallo[p.tipo]) return;\n  (r.results || []).forEach(x => {\n    (dueno[String(x.id)] || []).forEach(cid => {\n      if (!dentro[cid]) return;\n      const k = cid + '|' + p.tipo;\n      if (falloK[k]) return;\n      if (!porK[k]) porK[k] = [];\n      porK[k].push(x);\n    });\n  });\n});\n\n// Varios ciclos del mismo contacto comparten UNA lectura del lote. Se entrega entera en la\n// ULTIMA entrada del plan para ese par (contacto, tipo) y vacia en las anteriores. Encaja\n// con como 'Dictaminar' la consume: el conteo por contacto lo ASIGNA —gana el ultimo— y la\n// actividad la ACUMULA sumando. Asi el conteo queda en su valor real y la actividad no se\n// cuenta una vez por ciclo, que inflaria el conteo de terceros. Se sigue emitiendo un item\n// por entrada del plan: emitir menos le haria creer que faltaron consultas.\nconst ultimo = {};\nplanG.forEach((p, idx) => { if (p && p.cid) ultimo[String(p.cid) + '|' + p.tipo] = idx; });\n\nconst out = [];\nplanG.forEach((p, idx) => {\n  if (!p || !p.cid) return;\n  const k = String(p.cid) + '|' + p.tipo;\n  if (falloK[k]) { out.push({ json: { error: { message: falloK[k] } }, pairedItem: idx }); return; }\n  const arr = porK[k] || [];\n  const mios = (ultimo[k] === idx) ? arr : [];\n  out.push({ json: { total: arr.length, results: mios }, pairedItem: idx });\n});\nreturn out;"
+   }
+  }
+ ],
+ "nodeGroups": [],
+ "activeVersion": null,
+ "meta": {
+  "aiBuilderAssisted": true,
+  "builderVariant": "mcp"
+ }
+}
